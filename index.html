@@ -2448,6 +2448,84 @@ kbd {
   color: #b91c1c;
 }
 
+/* International Exam Sprint Center (`exams`) */
+.exam-track-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.exam-track-card {
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 2px solid var(--color-border);
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.exam-track-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--exam-accent, #4f46e5);
+}
+
+.exam-track-card.active {
+  border-color: var(--exam-accent, #4f46e5);
+  background: var(--exam-tint, #eef2ff);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+}
+
+.exam-hero {
+  border-radius: 18px;
+  padding: 20px 22px;
+  background: linear-gradient(135deg, #ffffff 0%, var(--exam-tint, #eef2ff) 100%);
+  border: 2px solid var(--exam-accent, #4f46e5);
+  margin-bottom: 18px;
+}
+
+.exam-paper-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.exam-paper-card {
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1.5px solid var(--color-border);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.exam-score-callout {
+  margin: 16px 0;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: #eef2ff;
+  border: 2px solid #6366f1;
+  text-align: left;
+}
+
+.timer-pill {
+  background: #eef2ff;
+  color: #3730a3;
+  border: 1.5px solid #a5b4fc;
+  font-family: var(--font-mono);
+  font-weight: 800;
+}
+
+.timer-pill.urgent {
+  background: #fee2e2;
+  color: #b91c1c;
+  border-color: #f87171;
+}
+
+
 
 
 
@@ -2636,7 +2714,7 @@ kbd {
         '<text x="34" y="188" fill="#1e3a8a" font-size="13" font-weight="800">键盘版格式刷</text>' +
         '<text x="34" y="206" fill="#64748b" font-size="11">C 吸取格式 · V 无限连刷</text>' +
         '<rect x="225" y="128" width="190" height="90" rx="10" fill="#ffffff" stroke="#93c5fd"/>' +
-        '<rect x="239" y="142" width="96" height="26" rx="6" fill="#2563eb"/>' +
+        '<rect x="239" y="142" width="126" height="26" rx="6" fill="#2563eb"/>' +
         '<text x="251" y="159" fill="#ffffff" font-size="12" font-weight="700">Alt + Shift + ↑/↓</text>' +
         '<text x="239" y="188" fill="#1e3a8a" font-size="13" font-weight="800">上下整段/整行移位</text>' +
         '<text x="239" y="206" fill="#64748b" font-size="11">调表格行顺序神键</text>' +
@@ -3004,6 +3082,159 @@ kbd {
         '<text x="444" y="154" fill="#15803d" font-size="14" font-weight="800">万能兜底公式</text>' +
         '<text x="444" y="178" fill="#14532d" font-size="12" font-weight="700">=IFERROR(原公式, "-")</text>' +
         '<text x="444" y="200" fill="#166534" font-size="11">注意：先排完真Bug再包IFERROR</text>' +
+        '</svg>'
+    },
+
+    /* ----------------------------------------------------------------------
+       CODING LANGUAGES & EXAMS (5 Visuals)
+       ---------------------------------------------------------------------- */
+    'code-cpp-pointer': {
+      title: '图解示范 · C++ 指针 `*p`、引用 `&x` 与「传值 vs 传址」',
+      caption: '传值只是复制一份新盒子（函数里改了外面不动）；传指针 *p 或引用 int &x 则是直接拿着原房间门牌号去修改本尊！',
+      svg: '<svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, Microsoft YaHei, sans-serif">' +
+        '<rect width="640" height="240" rx="14" fill="#f0f9ff"/>' +
+        '<rect x="20" y="22" width="284" height="196" rx="10" fill="#ffffff" stroke="#fca5a5"/>' +
+        '<text x="36" y="46" fill="#be123c" font-size="13" font-weight="800">传值 void f(int a)：只改了副本盒子</text>' +
+        '<rect x="40" y="68" width="106" height="68" rx="8" fill="#dbeafe" stroke="#2563eb"/>' +
+        '<text x="54" y="92" fill="#1e3a8a" font-size="12" font-weight="800">原变量 x</text>' +
+        '<text x="54" y="114" fill="#1d4ed8" font-size="15" font-weight="800">值 = 10</text>' +
+        '<text x="54" y="128" fill="#64748b" font-size="10">地址 0x100</text>' +
+        '<rect x="176" y="68" width="108" height="68" rx="8" fill="#fee2e2" stroke="#dc2626"/>' +
+        '<text x="190" y="92" fill="#991b1b" font-size="12" font-weight="800">形参副本 a</text>' +
+        '<text x="190" y="114" fill="#dc2626" font-size="15" font-weight="800">10 → 99</text>' +
+        '<text x="190" y="128" fill="#64748b" font-size="10">地址 0x208</text>' +
+        '<text x="36" y="170" fill="#64748b" font-size="12">函数返回后副本销毁，外面 x 依然是 10！</text>' +
+        '<rect x="332" y="22" width="288" height="196" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>' +
+        '<text x="348" y="46" fill="#0369a1" font-size="13" font-weight="800">传引用 int &amp;r 或指针 *p：直改原盒子</text>' +
+        '<rect x="352" y="68" width="110" height="68" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>' +
+        '<text x="366" y="92" fill="#14532d" font-size="12" font-weight="800">原变量 x</text>' +
+        '<text x="366" y="114" fill="#15803d" font-size="15" font-weight="800">10 → 99</text>' +
+        '<text x="366" y="128" fill="#64748b" font-size="10">地址 0x100</text>' +
+        '<rect x="492" y="68" width="108" height="68" rx="8" fill="#fef3c7" stroke="#f59e0b"/>' +
+        '<text x="504" y="92" fill="#92400e" font-size="12" font-weight="800">指针 p = &amp;x</text>' +
+        '<text x="504" y="114" fill="#b45309" font-size="12.5" font-weight="800">存 0x100</text>' +
+        '<text x="504" y="128" fill="#64748b" font-size="10">*p 即访问本尊</text>' +
+        '<path d="M492 102 L468 102" stroke="#16a34a" stroke-width="2.5"/>' +
+        '<polygon points="470,97 462,102 470,107" fill="#16a34a"/>' +
+        '<text x="348" y="170" fill="#0369a1" font-size="12" font-weight="700">APCS 必考：swap(int &amp;a, int &amp;b) 才能真交换！</text>' +
+        '<text x="348" y="192" fill="#64748b" font-size="11">小口诀：&amp; 取地址，* 解引用取房间里的东西</text>' +
+        '</svg>'
+    },
+    'code-js-async': {
+      title: '图解示范 · JavaScript 事件循环与 `async / await` Promise 流转',
+      caption: 'JS 主线程遇到异步请求不会干等卡死页面，而是先放进 Promise 队列执行同步代码，再先跑微任务（.then/await），最后跑宏任务（setTimeout）。',
+      svg: '<svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, Microsoft YaHei, sans-serif">' +
+        '<rect width="640" height="240" rx="14" fill="#fefce8"/>' +
+        '<rect x="20" y="22" width="184" height="196" rx="10" fill="#ffffff" stroke="#eab308" stroke-width="1.5"/>' +
+        '<text x="34" y="48" fill="#854d0e" font-size="13" font-weight="800">1. 同步调用栈（先执行）</text>' +
+        '<rect x="34" y="66" width="156" height="36" rx="6" fill="#fef9c3" stroke="#ca8a04"/>' +
+        '<text x="44" y="89" fill="#713f12" font-size="12" font-weight="700">console.log("1. 开始")</text>' +
+        '<rect x="34" y="114" width="156" height="36" rx="6" fill="#fef9c3" stroke="#ca8a04"/>' +
+        '<text x="44" y="137" fill="#713f12" font-size="12" font-weight="700">发起 fetch() / Promise</text>' +
+        '<rect x="34" y="162" width="156" height="36" rx="6" fill="#fef9c3" stroke="#ca8a04"/>' +
+        '<text x="44" y="185" fill="#713f12" font-size="12" font-weight="700">console.log("2. 结尾")</text>' +
+        '<path d="M212 120 L236 120" stroke="#ca8a04" stroke-width="3"/>' +
+        '<polygon points="234,114 244,120 234,126" fill="#ca8a04"/>' +
+        '<rect x="248" y="22" width="184" height="196" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>' +
+        '<text x="262" y="48" fill="#1d4ed8" font-size="13" font-weight="800">2. 微任务队列（紧接着）</text>' +
+        '<rect x="262" y="68" width="156" height="58" rx="6" fill="#eff6ff" stroke="#3b82f6"/>' +
+        '<text x="272" y="90" fill="#1e40af" font-size="12" font-weight="800">Promise.then()</text>' +
+        '<text x="272" y="110" fill="#1d4ed8" font-size="11">以及 await 之后的代码</text>' +
+        '<rect x="262" y="142" width="156" height="58" rx="6" fill="#dcfce7" stroke="#16a34a"/>' +
+        '<text x="272" y="166" fill="#15803d" font-size="12" font-weight="800">三状态流转：</text>' +
+        '<text x="272" y="186" fill="#166534" font-size="11">Pending → Fulfilled/Rejected</text>' +
+        '<path d="M440 120 L464 120" stroke="#64748b" stroke-width="3"/>' +
+        '<polygon points="462,114 472,120 462,126" fill="#64748b"/>' +
+        '<rect x="476" y="22" width="144" height="196" rx="10" fill="#ffffff" stroke="#cbd5e1"/>' +
+        '<text x="490" y="48" fill="#475569" font-size="13" font-weight="800">3. 宏任务（最后）</text>' +
+        '<rect x="490" y="70" width="116" height="52" rx="6" fill="#f1f5f9" stroke="#94a3b8"/>' +
+        '<text x="500" y="92" fill="#334155" font-size="12" font-weight="700">setTimeout(..., 0)</text>' +
+        '<text x="500" y="110" fill="#64748b" font-size="10.5">晚于所有 Promise</text>' +
+        '<text x="490" y="160" fill="#b45309" font-size="11" font-weight="700">避坑：并发请用</text>' +
+        '<text x="490" y="178" fill="#0f172a" font-size="11" font-weight="800">Promise.all([...])</text>' +
+        '</svg>'
+    },
+    'code-java-oop': {
+      title: '图解示范 · Java `.equals()` 内存对比与「多态动态绑定」',
+      caption: '== 比的是两个引用是不是同一个内存门牌号；比字符串内容必须用 .equals()！父类型引用指向子类对象时运行子类重写方法。',
+      svg: '<svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, Microsoft YaHei, sans-serif">' +
+        '<rect width="640" height="240" rx="14" fill="#fff1f2"/>' +
+        '<rect x="20" y="22" width="290" height="196" rx="10" fill="#ffffff" stroke="#fca5a5" stroke-width="1.5"/>' +
+        '<text x="36" y="46" fill="#be123c" font-size="13" font-weight="800">1. == vs .equals()（AP CS A 必考！）</text>' +
+        '<rect x="36" y="64" width="118" height="44" rx="6" fill="#eff6ff" stroke="#2563eb"/>' +
+        '<text x="46" y="84" fill="#1e3a8a" font-size="11.5" font-weight="700">s1 = new String("hi")</text>' +
+        '<text x="46" y="100" fill="#64748b" font-size="10.5">指向堆地址 0xA1</text>' +
+        '<rect x="174" y="64" width="120" height="44" rx="6" fill="#eff6ff" stroke="#2563eb"/>' +
+        '<text x="184" y="84" fill="#1e3a8a" font-size="11.5" font-weight="700">s2 = new String("hi")</text>' +
+        '<text x="184" y="100" fill="#64748b" font-size="10.5">指向堆地址 0xB9</text>' +
+        '<rect x="36" y="124" width="258" height="36" rx="6" fill="#fee2e2"/>' +
+        '<text x="48" y="147" fill="#dc2626" font-size="12" font-weight="800">s1 == s2 → false（地址不同）</text>' +
+        '<rect x="36" y="168" width="258" height="36" rx="6" fill="#dcfce7"/>' +
+        '<text x="48" y="191" fill="#15803d" font-size="12" font-weight="800">s1.equals(s2) → true（内容相同）</text>' +
+        '<rect x="328" y="22" width="292" height="196" rx="10" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>' +
+        '<text x="344" y="46" fill="#1d4ed8" font-size="13" font-weight="800">2. OOP 继承与多态（编译看左，运行看右）</text>' +
+        '<rect x="344" y="64" width="260" height="44" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>' +
+        '<text x="356" y="90" fill="#0f172a" font-size="12.5" font-weight="800">Animal a = new Dog();</text>' +
+        '<rect x="344" y="122" width="124" height="80" rx="6" fill="#fef3c7" stroke="#f59e0b"/>' +
+        '<text x="354" y="144" fill="#92400e" font-size="11.5" font-weight="800">编译看左边 Animal</text>' +
+        '<text x="354" y="166" fill="#78350f" font-size="10.5">只能调用父类声明</text>' +
+        '<text x="354" y="182" fill="#78350f" font-size="10.5">拥有的方法签名</text>' +
+        '<rect x="480" y="122" width="124" height="80" rx="6" fill="#dcfce7" stroke="#16a34a"/>' +
+        '<text x="490" y="144" fill="#15803d" font-size="11.5" font-weight="800">运行看右边 Dog</text>' +
+        '<text x="490" y="166" fill="#166534" font-size="10.5">a.speak() 实际</text>' +
+        '<text x="490" y="182" fill="#166534" font-size="10.5">执行 Dog 的重写!</text>' +
+        '</svg>'
+    },
+    'code-sql-join': {
+      title: '图解示范 · SQL `INNER JOIN` vs `LEFT JOIN` 与语句执行顺序',
+      caption: 'INNER JOIN 只留两张表都匹配成功的交集；LEFT JOIN 保留左表全部记录，右表没匹配到时填 NULL（注意右表过滤条件别错放进 WHERE！）。',
+      svg: '<svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, Microsoft YaHei, sans-serif">' +
+        '<rect width="640" height="240" rx="14" fill="#f0fdfa"/>' +
+        '<rect x="20" y="22" width="186" height="196" rx="10" fill="#ffffff" stroke="#5eead4"/>' +
+        '<text x="34" y="46" fill="#0f766e" font-size="13" font-weight="800">INNER JOIN（交集）</text>' +
+        '<circle cx="92" cy="106" r="38" fill="#cbd5e1" fill-opacity="0.4" stroke="#64748b"/>' +
+        '<circle cx="132" cy="106" r="38" fill="#cbd5e1" fill-opacity="0.4" stroke="#64748b"/>' +
+        '<ellipse cx="112" cy="106" rx="18" ry="33" fill="#0d9488"/>' +
+        '<text x="34" y="172" fill="#334155" font-size="11.5">只输出左右都能对齐的行</text>' +
+        '<text x="34" y="192" fill="#64748b" font-size="11">未下过单的用户会被丢弃</text>' +
+        '<rect x="220" y="22" width="196" height="196" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>' +
+        '<text x="234" y="46" fill="#0f766e" font-size="13" font-weight="800">LEFT JOIN（保左全量）</text>' +
+        '<circle cx="298" cy="106" r="38" fill="#14b8a6" fill-opacity="0.85" stroke="#0f766e" stroke-width="2"/>' +
+        '<circle cx="338" cy="106" r="38" fill="#e2e8f0" fill-opacity="0.4" stroke="#64748b"/>' +
+        '<text x="234" y="172" fill="#0f766e" font-size="11.5" font-weight="700">左表 100% 保留不丢人</text>' +
+        '<text x="234" y="192" fill="#64748b" font-size="11">右表没订单的列填 NULL</text>' +
+        '<rect x="430" y="22" width="190" height="196" rx="10" fill="#ffffff" stroke="#99f6e4"/>' +
+        '<text x="444" y="46" fill="#0f766e" font-size="13" font-weight="800">SQL 实际执行顺序</text>' +
+        '<text x="444" y="76" fill="#0f172a" font-size="11.5" font-weight="700">1. FROM / JOIN（先连表）</text>' +
+        '<text x="444" y="100" fill="#0f172a" font-size="11.5" font-weight="700">2. WHERE（分组前筛行）</text>' +
+        '<text x="444" y="124" fill="#0f172a" font-size="11.5" font-weight="700">3. GROUP BY（聚合分组）</text>' +
+        '<text x="444" y="148" fill="#0d9488" font-size="11.5" font-weight="800">4. HAVING（分组后筛组）</text>' +
+        '<text x="444" y="172" fill="#0f172a" font-size="11.5" font-weight="700">5. SELECT → ORDER BY</text>' +
+        '<text x="444" y="198" fill="#dc2626" font-size="10.5">聚合过滤 COUNT 必须用 HAVING!</text>' +
+        '</svg>'
+    },
+    'exam-apcs-guide': {
+      title: '🇹🇼 台湾 APCS 检定计分架构与 4+ 级分通关路线',
+      caption: 'APCS 分为「观念题」（C 语法追踪、递归与复杂度，1~5 级分）与「实作题」（4 道渐进算法编程题，1~5 级分），4 级分以上是申请顶尖资工系黄金门票。',
+      svg: '<svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, Microsoft YaHei, sans-serif">' +
+        '<rect width="640" height="240" rx="14" fill="#eef2ff"/>' +
+        '<rect x="20" y="22" width="276" height="196" rx="10" fill="#ffffff" stroke="#818cf8" stroke-width="1.5"/>' +
+        '<rect x="20" y="22" width="276" height="30" rx="10" fill="#4f46e5"/>' +
+        '<text x="34" y="42" fill="#ffffff" font-size="12.5" font-weight="800">第一科：观念题（C 语系读程追踪）</text>' +
+        '<text x="36" y="76" fill="#1e1b4b" font-size="12" font-weight="700">• 递归函式呼叫栈与回传值追踪</text>' +
+        '<text x="36" y="102" fill="#1e1b4b" font-size="12" font-weight="700">• 阵列索引偏移、指标与传值/传址</text>' +
+        '<text x="36" y="128" fill="#1e1b4b" font-size="12" font-weight="700">• 位元运算 &amp; | ^ &lt;&lt; 与短路求值</text>' +
+        '<text x="36" y="154" fill="#1e1b4b" font-size="12" font-weight="700">• 嵌套回圈次数估算（3~5 级分水岭）</text>' +
+        '<rect x="36" y="172" width="244" height="32" rx="6" fill="#eef2ff"/>' +
+        '<text x="46" y="192" fill="#4338ca" font-size="11.5" font-weight="800">满级分 5 级分 · 大学资工系采计重点</text>' +
+        '<rect x="312" y="22" width="308" height="196" rx="10" fill="#ffffff" stroke="#818cf8" stroke-width="1.5"/>' +
+        '<rect x="312" y="22" width="308" height="30" rx="10" fill="#0284c7"/>' +
+        '<text x="326" y="42" fill="#ffffff" font-size="12.5" font-weight="800">第二科：实作题（4 题递进拿分路线）</text>' +
+        '<rect x="326" y="64" width="280" height="28" rx="5" fill="#dcfce7"/><text x="336" y="82" fill="#15803d" font-size="11.5" font-weight="800">P1 送分模拟：条件判断 + sort → 必拿 100 分</text>' +
+        '<rect x="326" y="98" width="280" height="28" rx="5" fill="#dbeafe"/><text x="336" y="116" fill="#1e40af" font-size="11.5" font-weight="800">P2 矩阵/贪心：二维坐标模拟（拿 3 级关键）</text>' +
+        '<rect x="326" y="132" width="280" height="28" rx="5" fill="#fef3c7"/><text x="336" y="150" fill="#92400e" font-size="11.5" font-weight="800">P3 演算法：前缀和 / 二分 / BFS（冲 4 级分）</text>' +
+        '<rect x="326" y="166" width="280" height="36" rx="5" fill="#fce7f3"/><text x="336" y="182" fill="#9d174d" font-size="11.5" font-weight="800">P4 压轴：动态规划 DP / 图论（部分测资也要拿！）</text>' +
+        '<text x="336" y="197" fill="#be185d" font-size="10.5">铁律：先拿满 P1+P2 与 P3/P4 部分测资分 + 开 long long</text>' +
         '</svg>'
     }
   };
@@ -8227,6 +8458,2829 @@ kbd {
   </script>
   <script>
 /* ==========================================================================
+   大学通关斩 UniQuest · 4 Practical Programming Languages Expansion
+   C/C++, JavaScript/TypeScript, Java, SQL (Lv.0 -> Lv.3 BOSS + Workbenches)
+   ========================================================================== */
+
+(function (global) {
+  'use strict';
+
+  var Data = global.UniQuestData;
+  if (!Data) return;
+
+  var EXTRA_SUBJECTS = [
+    /* ======================================================================
+       1. C / C++
+       ====================================================================== */
+    {
+      id: 'cpp',
+      name: 'C / C++',
+      shortName: 'C++',
+      icon: '⚡',
+      accent: '#0284c7',
+      accentDark: '#0369a1',
+      tint: '#e0f2fe',
+      unitTitle: '第 1 单元 · C/C++ 基础与指针底层原理',
+      unitSubtitle: '大一计算机专业课、全国计算机二级、台湾 APCS 与算法竞赛通用主力语言',
+      guidebook: {
+        title: 'C/C++ 内存、STL 与防 TLE 速查手册',
+        visualId: 'code-cpp-pointer',
+        sections: [
+          {
+            heading: '1. 类型精度与整型溢出防线',
+            points: [
+              'int 上限约 2.1×10^9；一旦做乘法或前缀和可能超 20 亿，必须改用 long long（约 9×10^18）',
+              '整数相除会直接截断小数（如 5 / 2 == 2），要保留小数需写成 5.0 / 2 或 (double)a / b'
+            ]
+          },
+          {
+            heading: '2. 指针 * 与引用 &（传值 vs 传址）',
+            points: [
+              '普通参数 void f(int x) 只复制副本；加引用 void f(int &x) 才能真正修改外面的原变量',
+              '指针 p = &x 存放变量地址，*p 读写该地址里的真实值'
+            ]
+          },
+          {
+            heading: '3. STL 高频容器三剑客与加速读写',
+            points: [
+              'vector<int> 动态数组、unordered_map<string, int> 哈希字典、sort(v.begin(), v.end()) O(N log N) 排序',
+              '竞赛读入 10 万行前加：ios::sync_with_stdio(false); cin.tie(nullptr); 并用 "\\n" 替代 endl'
+            ]
+          }
+        ]
+      },
+      units: [
+        {
+          id: 'cpp-u1',
+          tier: 1,
+          badge: '🌱 Lv.1 零基础筑基',
+          title: '第 1 单元 · C/C++ 核心语法、内存与指针',
+          subtitle: '看懂 C/C++ 变量类型、分支循环与最常考的传值 vs 传引用机制',
+          lessons: [
+            {
+              id: 'cpp-0',
+              code: '0.0',
+              title: '零基础认识 C++：类型与输入输出',
+              desc: 'int / double · cin 与 cout · 整数除法陷阱',
+              xp: 25,
+              isChest: false,
+              questions: [
+                {
+                  id: 'cpp-0-q1',
+                  type: 'code_output',
+                  badge: 'C++ 新手村 · 整数除法',
+                  prompt: '在 C++ 中，两个 int 整数直接相除会发生什么？下面代码最终输出是：',
+                  filename: 'intro.cpp',
+                  code: '#include <iostream>\nusing namespace std;\nint main() {\n    int a = 7, b = 2;\n    cout << a / b << "\\n";\n}',
+                  options: ['3.5', '3', '4', '编译报错'],
+                  answer: 1,
+                  explain: 'C++ 里「整数 ÷ 整数」结果还是整数，小数部分直接被无情截断丢弃（7 / 2 == 3）！想要 3.5 需写 7.0 / 2。'
+                },
+                {
+                  id: 'cpp-0-q2',
+                  type: 'code_fill',
+                  badge: 'C++ 语法填空 · 标准输入输出',
+                  prompt: '补全这段读入两个整数并输出和的 C++ 标准输入输出代码：',
+                  filename: 'io.cpp',
+                  langLabel: 'C++ 17',
+                  template: 'int x, y;\n___0___ >> x >> y;\n___1___ << x + y << "\\n";',
+                  blanks: [
+                    { accept: ['cin', 'std::cin'], hint: 'Console Input 标准输入流对象', placeholder: '输入流' },
+                    { accept: ['cout', 'std::cout'], hint: 'Console Output 标准输出流对象', placeholder: '输出流' }
+                  ],
+                  wordBank: ['cin', 'cout', 'scanf', 'print', 'endl'],
+                  explain: '记住箭头方向形象法：`cin >>`（把键盘流向变量）和 `cout <<`（把数据流向屏幕）。'
+                },
+                {
+                  id: 'cpp-0-q3',
+                  type: 'choice',
+                  badge: '防溢出基础意识',
+                  prompt: '题目给出两个正整数范围均可达 `10^9`，程序要计算 `a * b` 的乘积，变量应该声明为什么类型？',
+                  options: [
+                    'float（单精度浮点数即可满足）',
+                    'long long',
+                    'int（普通整型上限足够容纳结果）',
+                    'char（字符型占用内存最少）'
+                  ],
+                  answer: 1,
+                  explain: '10^9 × 10^9 = 10^18，远超 `int` 上限（2.14×10^9），必须用 64 位 `long long`（最大约 9.22×10^18）！'
+                }
+              ]
+            },
+            {
+              id: 'cpp-1',
+              code: '1.1',
+              title: '分支、循环与数组越界避坑',
+              desc: '== vs = · 数组下标 0~n-1 · 循环边界',
+              xp: 35,
+              isChest: false,
+              questions: [
+                {
+                  id: 'cpp-1-q1',
+                  type: 'code_output',
+                  badge: 'C++ 逻辑追踪',
+                  prompt: '仔细跟踪循环边界与累加条件，这段代码打印的结果是？',
+                  filename: 'loop.cpp',
+                  code: 'int sum = 0;\nfor (int i = 1; i <= 5; i++) {\n    if (i % 2 == 0) continue;\n    sum += i;\n}\ncout << sum;',
+                  options: ['15', '6', '9', '10'],
+                  answer: 2,
+                  explain: '`continue` 会跳过偶数 `2` 和 `4`，因此只累加奇数 `1 + 3 + 5 = 9`。'
+                },
+                {
+                  id: 'cpp-1-q2',
+                  type: 'debug_line',
+                  badge: 'C/C++ 头号事故定位',
+                  prompt: '这段读取 5 个元素并倒序输出的代码隐藏了一个经典崩溃隐患，点击出错的那一行：',
+                  filename: 'bounds.cpp',
+                  langLabel: 'C++ Bug',
+                  code: 'int arr[5] = {10, 20, 30, 40, 50};\nfor (int i = 5; i >= 0; i--) {\n    cout << arr[i] << " ";\n}',
+                  bugLine: 2,
+                  options: [
+                    '第 1 行大括号花括号初始化语法不支持固定长度数组',
+                    '第 2 行 i = 5 越界（仅合法 0~4）',
+                    '第 3 行必须使用 endl 换行否则控制台永远无输出',
+                    '第 2 行循环递减写成 i-- 应该改为 --i 才能编译'
+                  ],
+                  answer: 1,
+                  explain: '长度为 5 的数组合法下标只有 `0, 1, 2, 3, 4`！访问 `arr[5]` 属于数组越界（Undefined Behavior），APCS 与 OJ 判题常直接 RE 或输出垃圾值。'
+                },
+                {
+                  id: 'cpp-1-q3',
+                  type: 'choice',
+                  badge: '高频笔误诊断',
+                  prompt: '在 `if (score = 100)` 里少写了一个等号变成单等号 `=`，在 C++ 中会发生什么危险行为？',
+                  options: [
+                    '所有现代编译器必然直接报错阻止程序运行',
+                    '把 100 赋给 score 且恒真',
+                    '自动当作双等号 `==` 来比较两边的数值',
+                    '只比较两者内存地址而不比较实际数值大小'
+                  ],
+                  answer: 1,
+                  explain: '赋值表达式 `score = 100` 的返回值是非零的 `100`，在 C++ 布尔语境下恒为 `true`！写成 `100 == score` 可让编译器帮拦截笔误。'
+                }
+              ]
+            },
+            {
+              id: 'cpp-2',
+              code: '1.2',
+              title: '指针、引用 `&` 与传值 vs 传址',
+              desc: '理解 C/C++ 最核心的内存地址机制',
+              xp: 45,
+              isChest: false,
+              questions: [
+                {
+                  id: 'cpp-2-q1',
+                  type: 'code_output',
+                  visualId: 'code-cpp-pointer',
+                  badge: 'APCS 高频考题 · 传值 vs 传引用',
+                  prompt: '观察函数 `addOne` 与 `addTen` 的参数写法差异，程序最终输出两个数字是？',
+                  filename: 'ref.cpp',
+                  code: 'void f1(int a) { a += 1; }\nvoid f2(int &b) { b += 10; }\nint main() {\n    int x = 5, y = 5;\n    f1(x);\n    f2(y);\n    cout << x << " " << y;\n}',
+                  options: ['6 15', '5 15', '6 5', '5 5'],
+                  answer: 1,
+                  explain: '`f1` 是传值（只改了副本 `a`），外面 `x` 依然是 `5`；`f2` 加了引用符号 `&b` 直接操作 `y` 本尊，所以 `y` 变成 `15`！'
+                },
+                {
+                  id: 'cpp-2-q2',
+                  type: 'code_fill',
+                  badge: '指针实操填空',
+                  prompt: '补全用指针间接修改变量 `score` 数值的代码（先取地址，再解引用赋值）：',
+                  filename: 'ptr.cpp',
+                  langLabel: 'C++ Pointer',
+                  template: 'int score = 60;\nint *p = ___0___score;\n___1___p = 95;',
+                  blanks: [
+                    { accept: ['&'], hint: '取变量内存地址的符号', placeholder: '取地址' },
+                    { accept: ['*'], hint: '通过指针访问并修改目标值', placeholder: '解引用' }
+                  ],
+                  wordBank: ['&', '*', '->', '::'],
+                  explain: '记住口诀：「声明时 `*p` 是说这是个指针；赋值时 `&score` 取地址；改值时 `*p = 95` 按地址找到原房间修改」。'
+                },
+                {
+                  id: 'cpp-2-q3',
+                  type: 'choice',
+                  badge: '算法性能优化',
+                  prompt: '在 C++ 函数里传入一个存有 50 万个整数的 `vector<int>` 且函数内只读取不修改，最标准的工程参数写法是？',
+                  options: [
+                    '`void solve(vector<int> v)`（按值传递更加安全）',
+                    '`const vector<int> &v`',
+                    '`vector<int> *v = NULL`（使用空指针默认接收）',
+                    '`static vector<int> v`（改成静态局部变量）'
+                  ],
+                  answer: 1,
+                  explain: '加 `&` 避免把 50 万个元素整份拷贝一遍（从 O(N) 变 O(1) 零拷贝），加 `const` 防止函数内部不小心改坏原数组！'
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'cpp-u2',
+          tier: 2,
+          badge: '⚙️ Lv.2 STL 与算法实战',
+          title: '第 2 单元 · STL 标准库、递归与复杂度',
+          subtitle: '用 vector、map、sort 替代手写轮子，并看懂递归与 O(N log N) 边界',
+          lessons: [
+            {
+              id: 'cpp-3',
+              code: '2.1',
+              title: 'STL 三剑客：vector、map 与 sort',
+              desc: '动态扩容 · 降序排序 · 词频统计',
+              xp: 55,
+              isChest: false,
+              questions: [
+                {
+                  id: 'cpp-3-q1',
+                  type: 'code_fill',
+                  badge: 'STL 排序填空',
+                  prompt: '要把动态数组 `vector<int> nums` 从小到大排序，补全 `sort` 的起止迭代器：',
+                  filename: 'stl_sort.cpp',
+                  langLabel: 'C++ STL',
+                  template: 'sort(nums.___0___(), nums.___1___());',
+                  blanks: [
+                    { accept: ['begin'], hint: '指向容器第一个元素的迭代器', placeholder: '起点' },
+                    { accept: ['end'], hint: '指向末尾之后位置的哨兵迭代器', placeholder: '终点' }
+                  ],
+                  wordBank: ['begin', 'end', 'start', 'size', 'front'],
+                  explain: 'C++ STL 算法统一采用「左闭右开」区间：`[nums.begin(), nums.end())`。要从大到小排可传入 `greater<int>()`！'
+                },
+                {
+                  id: 'cpp-3-q2',
+                  type: 'code_output',
+                  badge: 'STL 容器特性',
+                  prompt: '在 `map<string, int> cnt;` 中访问一个从未插入过的键 `cnt["AI"]` 并自增，会发生什么，输出是？',
+                  filename: 'stl_map.cpp',
+                  code: 'map<string, int> cnt;\ncnt["AI"]++;\ncnt["AI"] += 2;\ncout << cnt["AI"];',
+                  options: ['报错抛出 KeyError', '输出 3', '输出垃圾随机值', '输出 2'],
+                  answer: 1,
+                  explain: 'C++ `map` 在下标访问未出现的 key 时会自动插入默认值 `0`！因此可直接 `cnt[word]++` 统计词频，非常方便（但查询前若只想判断存在请用 `.count()` 或 `.find()` 以免误插空键）。'
+                },
+                {
+                  id: 'cpp-3-q3',
+                  type: 'choice',
+                  badge: '竞赛防超时 TLE',
+                  prompt: '数据量 N = 100,000（10 万），在 1 秒时间限制下，哪个时间复杂度的算法大概率会超时（TLE）？',
+                  options: [
+                    'O(N) 单层线性扫描',
+                    'O(N^2) 双重嵌套循环',
+                    'O(N log N) 快速排序',
+                    'O(log N) 二分查找'
+                  ],
+                  answer: 1,
+                  explain: '现代评测机 1 秒约执行 10^8 次基本操作。当 N=10^5 时，N^2 = 10^10（约需 100 秒）必超时；O(N log N) 约 1.7×10^6 次毫秒级稳过！'
+                }
+              ]
+            },
+            {
+              id: 'cpp-4',
+              code: '2.2',
+              title: '递归追踪与二分查找防溢出',
+              desc: '台湾 APCS 观念题 & 面试手撕高频',
+              xp: 60,
+              isChest: false,
+              questions: [
+                {
+                  id: 'cpp-4-q1',
+                  type: 'code_output',
+                  badge: 'APCS 经典题型 · 递归追踪',
+                  prompt: '在纸上画出呼叫栈树，调用 `f(4)` 最终返回什么数字？',
+                  filename: 'recursion.cpp',
+                  code: 'int f(int n) {\n    if (n <= 1) return 1;\n    return f(n - 1) + n;\n}\n// 调用 f(4)',
+                  options: ['6', '10', '4', '9'],
+                  answer: 1,
+                  explain: '`f(4) = f(3)+4 = f(2)+3+4 = f(1)+2+3+4 = 1+2+3+4 = 10`。做 APCS 观念题习惯从底层 `f(1)` 往上回代最不容易错！'
+                },
+                {
+                  id: 'cpp-4-q2',
+                  type: 'choice',
+                  badge: '二分查找经典工程坑',
+                  prompt: '写二分查找计算中点时，为什么老手宁愿写 `mid = L + (R - L) / 2` 也不写 `(L + R) / 2`？',
+                  options: [
+                    '`(L + R) / 2` 会让二进制位右移结果变小数',
+                    '当 L、R 接近 20 亿时 L + R 会直接整型溢出',
+                    '`L + (R - L) / 2` 在单核 CPU 上运行速度更快 10 倍',
+                    '因为 C++20 标准已经正式废弃了 `(L + R)` 加法语法'
+                  ],
+                  answer: 1,
+                  explain: '当 `L = 1.5×10^9, R = 2×10^9` 时，`L + R` 超过 int 最大值变成负数，导致下标越界崩溃！写成 `L + (R - L) / 2` 数学等价且永不溢出。'
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'cpp-u3',
+          tier: 3,
+          badge: '🔥 Lv.3 BOSS 终极考核',
+          title: '第 3 单元 · C++ 竞赛与工程排雷 BOSS',
+          subtitle: '综合考查 I/O 提速、边界溢出与野指针生命周期',
+          lessons: [
+            {
+              id: 'cpp-boss',
+              code: 'BOSS',
+              title: 'BOSS 考核：百万数据防超时与内存排雷',
+              desc: '通过全部 3 道硬核排查即可拿下 C/C++ 架构勋章',
+              xp: 100,
+              isBoss: true,
+              isChest: false,
+              questions: [
+                {
+                  id: 'cpp-boss-q1',
+                  type: 'debug_line',
+                  badge: 'C++ BOSS · I/O 超时排雷',
+                  prompt: '算法复杂度只有 O(N)，但读入 50 万个整数并输出却莫名超时（TLE），点击导致缓慢刷盘的罪魁祸首行：',
+                  filename: 'fast_io.cpp',
+                  langLabel: 'Performance',
+                  code: 'int n; cin >> n;\nfor (int i = 0; i < n; i++) {\n    int x; cin >> x;\n    cout << x * 2 << endl;\n}',
+                  bugLine: 4,
+                  options: [
+                    '第 2 行使用 i < n 而没有写成前置自增 ++i',
+                    '第 4 行每次输出都用 endl 强制刷新缓冲区',
+                    '第 1 行没有把 n 声明为全局常量导致栈溢出',
+                    '第 3 行在循环体内部声明局部变量 x 触发内存泄漏'
+                  ],
+                  answer: 1,
+                  explain: '`endl` 不只是换行，还会强制刷新输出缓冲区（Flush）！50 万次刷盘比计算本身慢几十倍，应改用 `"\\n"` 并关闭 stdio 同步！'
+                },
+                {
+                  id: 'cpp-boss-q2',
+                  type: 'code_fill',
+                  badge: 'C++ BOSS · 关闭同步加速模板',
+                  prompt: '补全 C++ 处理十万级输入输出时的标准两行提速指令：',
+                  filename: 'template.cpp',
+                  langLabel: 'C++ Speedup',
+                  template: 'ios::___0___(false);\ncin.___1___(nullptr);',
+                  blanks: [
+                    { accept: ['sync_with_stdio'], hint: '解除 C++ iostream 与 C stdio 绑定', placeholder: '函数名' },
+                    { accept: ['tie'], hint: '解除 cin 与 cout 的自动绑定刷新', placeholder: '成员函数' }
+                  ],
+                  wordBank: ['sync_with_stdio', 'tie', 'flush', 'speedup', 'unlink'],
+                  explain: '加上这两句后 `cin/cout` 速度几乎追平 `scanf/printf`，但注意解绑后不要混用 `scanf` 和 `cin`！'
+                },
+                {
+                  id: 'cpp-boss-q3',
+                  type: 'choice',
+                  badge: 'C++ BOSS · 悬挂指针',
+                  prompt: '函数中创建局部变量 `int local = 42;` 并 `return &local;` 返回它的地址，外面读取这个指针为什么危险？',
+                  options: [
+                    '局部变量放在静态区会永久占用程序全部可用内存',
+                    '函数返回后局部变量栈帧被销毁，变成悬挂指针',
+                    'C++ 编译器根本不允许函数返回值类型带星号 `*`',
+                    '取局部整型变量的地址会导致所有全局变量清零'
+                  ],
+                  answer: 1,
+                  explain: '局部变量位于函数栈帧中，函数结束即释放。返回其地址会得到「悬挂指针」，应直接返回值（移动语义）或使用智能指针 `std::unique_ptr`。'
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+
+    /* ======================================================================
+       2. JavaScript / TypeScript
+       ====================================================================== */
+    {
+      id: 'js',
+      name: 'JS / TS',
+      shortName: 'JS/TS',
+      icon: '🟨',
+      accent: '#ca8a04',
+      accentDark: '#a16207',
+      tint: '#fef9c3',
+      unitTitle: '第 1 单元 · JavaScript / TypeScript 现代全栈实战',
+      unitSubtitle: '网页前端、微信小程序、Node.js 全栈与 AI 应用开发唯一浏览器原生语言',
+      guidebook: {
+        title: 'JS / TS 异步、类型与防坑速查手册',
+        visualId: 'code-js-async',
+        sections: [
+          {
+            heading: '1. 变量与严格相等铁律',
+            points: [
+              '默认用 const，需要重新赋值才用 let，彻底淘汰会变量提升污染作用域的 var',
+              '永远用 ===（严格相等，同时比类型和值），避免 "0" == false 为 true 的隐式转换奇葩'
+            ]
+          },
+          {
+            heading: '2. 现代数组与异步三件套',
+            points: [
+              'arr.map() 映射新数组、arr.filter() 过滤筛选、...展开运算符浅拷贝不可变更新状态',
+              'async function 里 await 一个 Promise，外层务必用 try { ... } catch (err) 接住网络报错'
+            ]
+          },
+          {
+            heading: '3. TypeScript 与安全取值 ?.',
+            points: [
+              'interface User { id: number; name: string; role?: string } 在编译期拦住 80% 拼写和空值错',
+              'user?.profile?.avatar ?? "默认头像"（可选链 + 空值合并）告别 Cannot read properties of undefined'
+            ]
+          }
+        ]
+      },
+      units: [
+        {
+          id: 'js-u1',
+          tier: 1,
+          badge: '🌱 Lv.1 零基础筑基',
+          title: '第 1 单元 · 现代 ES6+ 与异步事件循环',
+          subtitle: '告别过时写法，直接掌握前端工程天天用的 const、map/filter 与 async/await',
+          lessons: [
+            {
+              id: 'js-0',
+              code: '0.0',
+              title: '零基础认识 JS：const 与模板字符串',
+              desc: 'const / let · `${}` 插值 · 严格相等 ===',
+              xp: 25,
+              isChest: false,
+              questions: [
+                {
+                  id: 'js-0-q1',
+                  type: 'code_output',
+                  badge: 'JS 类型陷阱',
+                  prompt: '在 JavaScript 中，双等号 `==` 和三等号 `===` 区别巨大！这段代码输出什么？',
+                  filename: 'eq.js',
+                  code: 'console.log(5 == "5");\nconsole.log(5 === "5");',
+                  options: ['true 和 true', 'true 和 false', 'false 和 false', 'false 和 true'],
+                  answer: 1,
+                  explain: '`==` 会偷偷把 `"5"` 转成数字 `5`（结果 true）；`===` 先看类型（数字 vs 字符串不同），直接安全返回 `false`！工程里请一律写 `===`。'
+                },
+                {
+                  id: 'js-0-q2',
+                  type: 'code_fill',
+                  badge: 'ES6 模板字符串填空',
+                  prompt: '补全反引号模板字符串，动态拼接用户名 `name` 和积分 `xp`：',
+                  filename: 'greet.js',
+                  langLabel: 'JavaScript',
+                  template: 'const msg = `欢迎 ${___0___}，当前拥有 ${___1___} 积分`;',
+                  blanks: [
+                    { accept: ['name'], hint: '第一个插入用户名变量', placeholder: '变量1' },
+                    { accept: ['xp'], hint: '第二个插入积分变量', placeholder: '变量2' }
+                  ],
+                  wordBank: ['name', 'xp', 'user', 'score'],
+                  explain: '用反引号 `` ` `` 配 `${变量}`（类似 Python 的 f-string），比一堆 `+` 号拼字符串清爽十倍！'
+                }
+              ]
+            },
+            {
+              id: 'js-1',
+              code: '1.1',
+              title: '数组高阶方法与不可变更新',
+              desc: 'map · filter · 箭头函数',
+              xp: 35,
+              isChest: false,
+              questions: [
+                {
+                  id: 'js-1-q1',
+                  type: 'code_output',
+                  badge: 'ES6 链式数据处理',
+                  prompt: '前端渲染列表最常用 `filter + map`，下面代码最终打印出什么？',
+                  filename: 'list.js',
+                  code: 'const nums = [1, 2, 3, 4];\nconst res = nums.filter(x => x % 2 === 0).map(x => x * 10);\nconsole.log(res);',
+                  options: ['[10, 20, 30, 40]', '[20, 40]', '[2, 4]', '[10, 30]'],
+                  answer: 1,
+                  explain: '`filter` 先保留偶数 `[2, 4]`，`map` 再把每一项乘 10 变成新数组 `[20, 40]`，原数组 `nums` 保持不变！'
+                },
+                {
+                  id: 'js-1-q2',
+                  type: 'choice',
+                  badge: 'React/Vue 状态禁忌',
+                  prompt: '用 `const user = { name: "Ada" };` 声明对象后，想修改属性而不报错且保持不可变拷贝，正确做法是？',
+                  options: [
+                    '直接把 user = { name: "Bob" } 整行重新赋值覆盖',
+                    '`{ ...user, name: "Bob" }`',
+                    '因为用 const 声明，属性 name 绝对不可能通过任何方式改变',
+                    '必须先执行 `JSON.parse(user)` 再把属性值强行改写'
+                  ],
+                  answer: 1,
+                  explain: '`{ ...user, name: "Bob" }` 使用对象展开运算符生成全新对象，既有新值又不直接突变旧对象，是 React/Vue 标准写法！'
+                }
+              ]
+            },
+            {
+              id: 'js-2',
+              code: '1.2',
+              title: '解构赋值与 async/await 异步请求',
+              desc: '事件循环 · fetch 接口错误处理',
+              xp: 45,
+              isChest: false,
+              questions: [
+                {
+                  id: 'js-2-q1',
+                  type: 'code_fill',
+                  visualId: 'code-js-async',
+                  badge: '现代全栈必备 · 异步填空',
+                  prompt: '补全请求后端 JSON 接口的函数（注意只有标记了异步关键字的函数里才能暂停等待 Promise）：',
+                  filename: 'api.js',
+                  langLabel: 'JS Async',
+                  template: '___0___ function loadUser(id) {\n  const res = ___1___ fetch(`/api/users/${id}`);\n  return res.json();\n}',
+                  blanks: [
+                    { accept: ['async'], hint: '声明异步函数关键字', placeholder: '关键字1' },
+                    { accept: ['await'], hint: '等待 Promise 解析完毕的关键字', placeholder: '关键字2' }
+                  ],
+                  wordBank: ['async', 'await', 'defer', 'yield', 'sync'],
+                  explain: '`async` 函数内用 `await` 让异步代码写起来像同步代码一样好读，底层依然不阻塞页面 UI 渲染！'
+                },
+                {
+                  id: 'js-2-q2',
+                  type: 'code_output',
+                  badge: '经典笔试题 · 事件循环',
+                  prompt: '理解同步栈、微任务 Promise 与宏任务 setTimeout 的先后顺序，控制台打印顺序是？',
+                  filename: 'loop.js',
+                  code: 'console.log("A");\nsetTimeout(() => console.log("B"), 0);\nPromise.resolve().then(() => console.log("C"));\nconsole.log("D");',
+                  options: ['A -> B -> C -> D', 'A -> D -> C -> B', 'A -> D -> B -> C', 'A -> C -> D -> B'],
+                  answer: 1,
+                  explain: '先跑完当前同步代码（A, D）→ 清空所有微任务 Promise（C）→ 最后取下一个宏任务 setTimeout（B）！'
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'js-u2',
+          tier: 2,
+          badge: '⚙️ Lv.2 TypeScript 与工程防护',
+          title: '第 2 单元 · TypeScript 类型系统与空值护栏',
+          subtitle: '大型前端与 Node 后端标配：用类型检查把运行时崩溃消灭在写代码时',
+          lessons: [
+            {
+              id: 'js-3',
+              code: '2.1',
+              title: 'TS 接口、可选链 ?. 与空值合并 ??',
+              desc: 'interface 契约 · 防 undefined 白屏',
+              xp: 55,
+              isChest: false,
+              questions: [
+                {
+                  id: 'js-3-q1',
+                  type: 'code_output',
+                  badge: 'JS/TS 防御性取值',
+                  prompt: '注意 `||` 和 `??` 在面对数字 `0` 时的关键差异！下面代码输出什么？',
+                  filename: 'nullish.ts',
+                  code: 'const count = 0;\nconsole.log(count || 10);\nconsole.log(count ?? 10);',
+                  options: ['0 和 0', '10 和 0', '10 和 10', '0 和 10'],
+                  answer: 1,
+                  explain: '`||` 把 `0` 和 `""` 都当假值，会把有效折扣/库存 `0` 错吞成 `10`！而 `??`（空值合并）只在遇到 `null` 或 `undefined` 时才用备胎值！'
+                },
+                {
+                  id: 'js-3-q2',
+                  type: 'code_fill',
+                  badge: 'TypeScript 接口与可选链',
+                  prompt: '定义一个可省头像 URL 的接口字段，并安全读取深层城市字段防止报错：',
+                  filename: 'types.ts',
+                  langLabel: 'TypeScript',
+                  template: 'interface User { name: string; avatar___0___: string; }\nconst city = resp___1___address?.city ?? "未知";',
+                  blanks: [
+                    { accept: ['?'], hint: '表示接口字段可选（可有可无）的符号', placeholder: '可选符' },
+                    { accept: ['?.'], hint: '遇到 null/undefined 自动短路返回而不报错的链式操作符', placeholder: '可选链' }
+                  ],
+                  wordBank: ['?', '?.', '!', '::', '??'],
+                  explain: '接口加 `?` 表示可选字段；取值加 `?.` 只要前一层是空就安全返回 `undefined`，彻底告别页面白屏崩溃！'
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'js-u3',
+          tier: 3,
+          badge: '🔥 Lv.3 BOSS 终极考核',
+          title: '第 3 单元 · 全栈联调与异步竞态 BOSS',
+          subtitle: '处理 fetch 状态码隐蔽坑、并发提速与内存闭包泄漏',
+          lessons: [
+            {
+              id: 'js-boss',
+              code: 'BOSS',
+              title: 'BOSS 考核：生产前端联调与并发排雷',
+              desc: '闯过 3 关即可解锁 JS/TS 全栈勋章',
+              xp: 100,
+              isBoss: true,
+              isChest: false,
+              questions: [
+                {
+                  id: 'js-boss-q1',
+                  type: 'debug_line',
+                  badge: 'JS BOSS · fetch() 404 不进 catch',
+                  prompt: '这段前端调用提交表单接口，遇到服务器返回 500 或 404 时却依然走到成功分支！点击缺乏状态拦截的关键行：',
+                  filename: 'submit.js',
+                  langLabel: 'Fetch Bug',
+                  code: 'async function save(data) {\n  const res = await fetch("/api/save", { method: "POST" });\n  const json = await res.json();\n  return json;\n}',
+                  bugLine: 2,
+                  options: [
+                    '第 1 行 async 函数绝对不能在内部使用 return 返回解析后的 JSON 对象',
+                    '第 2 行未判 `res.ok`，404/500 不抛错',
+                    '第 3 行必须写成 JSON.parse(res) 否则无法读取任何接口数据',
+                    '第 4 行返回前必须手动调用 res.close() 关闭 HTTP 连接'
+                  ],
+                  answer: 1,
+                  explain: '浏览器原生 `fetch()` 只在断网时抛异常！HTTP 404/500 都会正常返回 Promise，务必加上 `if (!res.ok) throw new Error(res.status)`！'
+                },
+                {
+                  id: 'js-boss-q2',
+                  type: 'choice',
+                  badge: 'JS BOSS · 并发请求优化',
+                  prompt: '首页打开需要请求「用户信息、通知列表、推荐课程」3 个互相独立的接口（各耗时 500ms），哪种写法总耗时只需 ~500ms 而非 1500ms？',
+                  options: [
+                    '连续写三行 `await fetchA(); await fetchB(); await fetchC();`',
+                    '`await Promise.all([fetchA(), fetchB(), fetchC()])`',
+                    '把三个接口放进 `forEach(async fn => await fn())` 里遍历',
+                    '用 `setTimeout(..., 500)` 依次延迟触发三次网络请求'
+                  ],
+                  answer: 1,
+                  explain: '连续三个 `await` 是串行排队（1.5 秒）；用 `Promise.all([...])` 同时发出 3 个请求，总时间只取决于最慢的那一个（0.5 秒）！'
+                },
+                {
+                  id: 'js-boss-q3',
+                  type: 'choice',
+                  badge: 'JS BOSS · 常见闭包陷阱',
+                  prompt: '为什么不要直接在 React/原生数组的 `.forEach(async item => { ... })` 后面以为数据已经全部写完了？',
+                  options: [
+                    '因为 forEach 方法内部禁止出现任何 await 关键字否则语法报错',
+                    'forEach 不会等待内部 async 回调，代码会直接往下跑',
+                    'forEach 每次执行完都会清空原数组导致后续代码读取为空',
+                    'JavaScript 数组只能用传统 for 循环才能调用异步请求函数'
+                  ],
+                  answer: 1,
+                  explain: '`forEach` 会把所有异步任务发射出去就立刻返回！想要真正按顺序等待请用 `for (const item of list)`，想要并发等待请用 `Promise.all(list.map(...))`。'
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+
+    /* ======================================================================
+       3. Java
+       ====================================================================== */
+    {
+      id: 'java',
+      name: 'Java',
+      shortName: 'Java',
+      icon: '☕',
+      accent: '#dc2626',
+      accentDark: '#b91c1c',
+      tint: '#fee2e2',
+      unitTitle: '第 1 单元 · Java 面向对象与后端工程基石',
+      unitSubtitle: '美国 AP CS A 官方考试语言、大厂后端 Spring Boot 与安卓生态主力军',
+      guidebook: {
+        title: 'Java 强类型、OOP 与 AP CS A 速查手册',
+        visualId: 'code-java-oop',
+        sections: [
+          {
+            heading: '1. 比较字符串铁律（== vs .equals()）',
+            points: [
+              '基本类型 int/double 用 == 比值；引用类型 String / Integer 比内容必须用 a.equals(b)',
+              '防空指针技巧：把确定非空的常量放前面，写成 "ok".equals(status)'
+            ]
+          },
+          {
+            heading: '2. 面向对象四大特征与集合',
+            points: [
+              '封装（private 字段 + getter/setter）、继承（extends + super）、多态（父类引用指向子类重写方法）',
+              '高频集合：List<String> list = new ArrayList<>(); 与 Map<String, Integer> map = new HashMap<>();'
+            ]
+          },
+          {
+            heading: '3. 后端避坑要点',
+            points: [
+              '遍历 ArrayList 时千万别直接用正序下标 remove(i) 删元素，会跳过紧邻的下一个元素（要用 Iterator 或倒序删）',
+              '高并发场景别拿 HashMap 当全局变量直接读写，要改用 ConcurrentHashMap'
+            ]
+          }
+        ]
+      },
+      units: [
+        {
+          id: 'java-u1',
+          tier: 1,
+          badge: '🌱 Lv.1 零基础筑基',
+          title: '第 1 单元 · Java 核心语法、字符串与 OOP',
+          subtitle: '彻底搞懂强类型、.equals()、继承多态与 ArrayList',
+          lessons: [
+            {
+              id: 'java-0',
+              code: '0.0',
+              title: '零基础认识 Java：类、入口与强类型',
+              desc: 'main 方法 · int 与 String · println',
+              xp: 25,
+              isChest: false,
+              questions: [
+                {
+                  id: 'java-0-q1',
+                  type: 'code_output',
+                  badge: 'Java 类型与拼接',
+                  prompt: 'Java 遇到字符串 `+` 数字时按从左到右顺序计算，下面两行输出分别是？',
+                  filename: 'Main.java',
+                  code: 'System.out.println(1 + 2 + "Java");\nSystem.out.println("Java" + 1 + 2);',
+                  options: ['3Java 和 Java3', '3Java 和 Java12', '12Java 和 Java12', '编译报错类型不匹配'],
+                  answer: 1,
+                  explain: '第 1 行先算 `1 + 2 = 3`，再拼 `"Java"` 得 `3Java`；第 2 行 `"Java" + 1` 先变成字符串 `"Java1"`，再拼 `2` 得 `Java12`！'
+                },
+                {
+                  id: 'java-0-q2',
+                  type: 'code_fill',
+                  badge: 'Java 程序入口填空',
+                  prompt: '补全所有 Java 独立程序启动时 JVM 必找的标准主入口方法签名：',
+                  filename: 'Hello.java',
+                  langLabel: 'Java 17',
+                  template: 'public class Hello {\n  public ___0___ void ___1___(String[] args) {\n    System.out.println("Hi!");\n  }\n}',
+                  blanks: [
+                    { accept: ['static'], hint: '无需实例化对象即可被 JVM 直接调用的修饰符', placeholder: '静态修饰' },
+                    { accept: ['main'], hint: '主方法名', placeholder: '入口名' }
+                  ],
+                  wordBank: ['static', 'main', 'final', 'void', 'run'],
+                  explain: '`public static void main(String[] args)` 是全天下 Java 初学者背下的第一句黄金咒语！'
+                }
+              ]
+            },
+            {
+              id: 'java-1',
+              code: '1.1',
+              title: 'String .equals() 铁律与 ArrayList 坑',
+              desc: '字符串不可变 · 遍历删除漏元素真题',
+              xp: 40,
+              isChest: false,
+              questions: [
+                {
+                  id: 'java-1-q1',
+                  type: 'code_output',
+                  visualId: 'code-java-oop',
+                  badge: 'Java / AP CS A 必考',
+                  prompt: '这段比较两个字符串的代码最终输出什么？',
+                  filename: 'StrTest.java',
+                  code: 'String a = new String("AI");\nString b = new String("AI");\nSystem.out.println((a == b) + " " + a.equals(b));',
+                  options: ['true true', 'false true', 'false false', 'true false'],
+                  answer: 1,
+                  explain: '`new String()` 在堆内存中开辟了两个不同对象，`a == b` 比地址是 `false`；`.equals()` 比字符内容则是 `true`！'
+                },
+                {
+                  id: 'java-1-q2',
+                  type: 'code_output',
+                  badge: 'AP CS A 真题原形 · 正序删 List',
+                  prompt: '正序遍历 `ArrayList` 并直接调用 `remove(i)` 删除所有 `"x"`，由于后方元素自动左移填坑，最终列表还剩什么？',
+                  filename: 'RemoveBug.java',
+                  code: 'ArrayList<String> list = new ArrayList<>(Arrays.asList("x", "x", "y"));\nfor (int i = 0; i < list.size(); i++) {\n    if (list.get(i).equals("x")) list.remove(i);\n}\nSystem.out.println(list);',
+                  options: ['[y]', '[x, y]', '[]', '抛出 ConcurrentModificationException'],
+                  answer: 1,
+                  explain: '删掉 `i=0` 的 `"x"` 后，第 2 个 `"x"` 立刻左移到索引 `0`；循环紧接着执行 `i++` 跳到了 `i=1`（也就是 `"y"`），完美漏掉了第二个 `"x"`！正序删要 `i--` 或改用倒序遍历！'
+                }
+              ]
+            },
+            {
+              id: 'java-2',
+              code: '1.2',
+              title: '封装、继承与多态动态绑定',
+              desc: 'Override 重写 · 编译看左运行看右',
+              xp: 45,
+              isChest: false,
+              questions: [
+                {
+                  id: 'java-2-q1',
+                  type: 'code_output',
+                  badge: 'OOP 多态实战追踪',
+                  prompt: '父类变量持有子类实例时，调用被重写的方法会打印什么？',
+                  filename: 'Poly.java',
+                  code: 'class Animal { void say() { System.out.print("?"); } }\nclass Cat extends Animal { void say() { System.out.print("Meow"); } }\nAnimal p = new Cat();\np.say();',
+                  options: ['?', 'Meow', '编译报错类型不兼容', '?Meow'],
+                  answer: 1,
+                  explain: '多态动态绑定：虽然声明类型是 `Animal`，但实际在堆里创建的是 `Cat`，运行期会自动执行子类重写的 `Meow`！'
+                },
+                {
+                  id: 'java-2-q2',
+                  type: 'choice',
+                  badge: 'AP CS A & 工程规范',
+                  prompt: '给子类构造器第一行写 `super(name);` 有什么作用？',
+                  options: [
+                    '把当前子类对象降级转换成普通父类实例',
+                    '调用父类的构造方法初始化继承来的字段',
+                    '强制立即触发 JVM 垃圾回收器释放父类内存',
+                    '禁止其他所有类再继承当前这个子类'
+                  ],
+                  answer: 1,
+                  explain: '子类对象体内包裹着父类字段（常为 `private`），必须放在子类构造方法首行通过 `super(...)` 委托父类完成初始化。'
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'java-u2',
+          tier: 2,
+          badge: '⚙️ Lv.2 集合、异常与后端框架',
+          title: '第 2 单元 · HashMap 与企业级防御编程',
+          subtitle: '掌握后端天天用的 HashMap、Optional 空指针防护与异常捕获',
+          lessons: [
+            {
+              id: 'java-3',
+              code: '2.1',
+              title: 'HashMap 高频方法与 NPE 防御',
+              desc: 'getOrDefault · 常量放前面 · try/catch',
+              xp: 55,
+              isChest: false,
+              questions: [
+                {
+                  id: 'java-3-q1',
+                  type: 'diagnose',
+                  badge: '线上头号崩溃 NullPointerException 防御',
+                  prompt: '后端校验请求参数 `role` 是否等于 `"ADMIN"`，左右两行代码哪一行绝对不会因为 `role == null` 而当场崩溃？',
+                  badLabel: 'NPE 隐患写法',
+                  badText: 'if (role.equals("ADMIN")) { ... }',
+                  goodLabel: '防御性安全写法',
+                  goodText: 'if ("ADMIN".equals(role)) { ... }',
+                  options: [
+                    '当 role 为 null 时左边会直接抛出空指针异常，右边安全返回 false',
+                    '右边写法会在运行时把字符串常量 "ADMIN" 的值自动改写为 null',
+                    '左边写法在 Java 17 编译器里已经会直接报语法错误禁止编译',
+                    '两种写法运行完全等价，右边只是个人代码风格好看而已'
+                  ],
+                  answer: 0,
+                  explain: '字符串字面量 `"ADMIN"` 永远不为 null，把它放在 `.equals()` 左边叫 Yoda 防御写法，永不 NPE！'
+                },
+                {
+                  id: 'java-3-q2',
+                  type: 'code_fill',
+                  badge: 'Java Map 统计模板填空',
+                  prompt: '用 `HashMap` 统计单词出现次数，查不到时安全返回默认值 `0`：',
+                  filename: 'WordCount.java',
+                  langLabel: 'Java Collections',
+                  template: 'map.___0___(word, map.___1___(word, 0) + 1);',
+                  blanks: [
+                    { accept: ['put'], hint: '向 HashMap 写入键值对的方法', placeholder: '写入' },
+                    { accept: ['getOrDefault'], hint: '查不到键时返回指定默认值的安全读取方法', placeholder: '安全读取' }
+                  ],
+                  wordBank: ['put', 'getOrDefault', 'set', 'get', 'add'],
+                  explain: '`map.getOrDefault(key, 0)` 避免每次先判 `containsKey`，一行搞定计数！'
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'java-u3',
+          tier: 3,
+          badge: '🔥 Lv.3 BOSS 终极考核',
+          title: '第 3 单元 · Java 后端高频事故 BOSS',
+          subtitle: '挑战 Integer 缓存陷阱、增强 for 删除异常与资金精度 BigDecimal',
+          lessons: [
+            {
+              id: 'java-boss',
+              code: 'BOSS',
+              title: 'BOSS 考核：大厂 Java 面试与生产排雷',
+              desc: '通关即可获得 Java 工程认证徽章',
+              xp: 100,
+              isBoss: true,
+              isChest: false,
+              questions: [
+                {
+                  id: 'java-boss-q1',
+                  type: 'code_output',
+                  badge: 'Java BOSS · Integer 缓存坑',
+                  prompt: '知名大厂面试必考：`100` 和 `200` 装箱成 `Integer` 用 `==` 比较为什么表现不同？输出是：',
+                  filename: 'CacheTrap.java',
+                  code: 'Integer a = 100, b = 100;\nInteger c = 200, d = 200;\nSystem.out.println((a == b) + " " + (c == d));',
+                  options: ['true true', 'true false', 'false false', 'false true'],
+                  answer: 1,
+                  explain: 'Java 默认只缓存 `-128 ~ 127` 之间的 Integer 对象！`200` 超出缓存池会各新建对象导致 `c == d` 为 `false`，所以包装类比大小一律用 `.equals()`！'
+                },
+                {
+                  id: 'java-boss-q2',
+                  type: 'choice',
+                  badge: 'Java BOSS · 金融金额类型',
+                  prompt: '在支付/电商订单系统里存储用户余额（分、元计算），绝对不能用 `double` / `float` 而应该选用哪个类？',
+                  options: [
+                    'Integer（只记录小数点后的角分数值）',
+                    'BigDecimal',
+                    'Short（占用字节最少传输更快）',
+                    'AtomicBoolean'
+                  ],
+                  answer: 1,
+                  explain: '`double` 二进制无法精确表示 `0.1`（`0.1 + 0.2 == 0.30000000000000004`），资金账目必须使用 `new BigDecimal("0.1")` 字符串构造！'
+                },
+                {
+                  id: 'java-boss-q3',
+                  type: 'debug_line',
+                  badge: 'Java BOSS · 并发修改异常',
+                  prompt: '下面遍历订单列表并剔除金额为 0 的记录，一运行就炸出 `ConcurrentModificationException`，点击引发异常的操作行：',
+                  filename: 'CleanOrders.java',
+                  langLabel: 'Java Bug',
+                  code: 'List<Integer> list = new ArrayList<>(Arrays.asList(10, 0, 20));\nfor (Integer x : list) {\n    if (x == 0) list.remove(x);\n}',
+                  bugLine: 3,
+                  options: [
+                    '第 1 行 Arrays.asList 不允许再向外层包裹 ArrayList 构造器',
+                    '第 3 行在增强 for 循环内直接调用 list.remove() 破坏修改计数',
+                    '第 2 行增强 for 循环里的循环变量只能写基本类型 int',
+                    '第 3 行判断整数相等应该写成 x.equals(0) 否则永远不成立'
+                  ],
+                  answer: 1,
+                  explain: 'Java 的 fail-fast 机制检测到增强 `for-each` 迭代中集合 `modCount` 被直接篡改会立刻抛异常！生产请直接写 `list.removeIf(x -> x == 0);`！'
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+
+    /* ======================================================================
+       4. SQL 数据库
+       ====================================================================== */
+    {
+      id: 'sql',
+      name: 'SQL 数据库',
+      shortName: 'SQL',
+      icon: '🗄️',
+      accent: '#0d9488',
+      accentDark: '#0f766e',
+      tint: '#ccfbf1',
+      unitTitle: '第 1 单元 · SQL 查询、多表连接与数据分析',
+      unitSubtitle: '后端研发、数据分析师、产品经理与实习面经 100% 必考的数据沟通语言',
+      guidebook: {
+        title: 'SQL 查询顺序、JOIN 与防删库速查手册',
+        visualId: 'code-sql-join',
+        sections: [
+          {
+            heading: '1. 查询语句真实执行顺序',
+            points: [
+              '书写顺序：SELECT → FROM → JOIN → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT',
+              '实际执行顺序：FROM → JOIN → WHERE（筛原始行）→ GROUP BY → HAVING（筛分组后聚合值）→ SELECT → ORDER BY'
+            ]
+          },
+          {
+            heading: '2. WHERE 与 HAVING 的核心区别',
+            points: [
+              'WHERE 在分组前过滤每一行，后面绝对不能直接写 SUM() / COUNT()',
+              'HAVING 在 GROUP BY 分组之后对组结果过滤，例如 HAVING COUNT(*) >= 3'
+            ]
+          },
+          {
+            heading: '3. INNER JOIN vs LEFT JOIN & 生产安全',
+            points: [
+              'LEFT JOIN 想保留左表全部人时，右表的额外过滤条件要写在 ON 后面，写进 WHERE 会把右表 NULL 行过滤掉退化成 INNER JOIN',
+              '更新/删除前务必先写 SELECT 确认 WHERE 条件命中条数，严禁无 WHERE 执行 DELETE / UPDATE'
+            ]
+          }
+        ]
+      },
+      units: [
+        {
+          id: 'sql-u1',
+          tier: 1,
+          badge: '🌱 Lv.1 零基础筑基',
+          title: '第 1 单元 · SQL 核心查询、分组与多表连接',
+          subtitle: '从零写出干净的 SELECT、GROUP BY 统计与防丢数 LEFT JOIN',
+          lessons: [
+            {
+              id: 'sql-0',
+              code: '0.0',
+              title: '零基础认识 SQL：查列、过滤与排序',
+              desc: 'SELECT · WHERE · ORDER BY · LIMIT',
+              xp: 25,
+              isChest: false,
+              questions: [
+                {
+                  id: 'sql-0-q1',
+                  type: 'code_fill',
+                  badge: 'SQL 入门填空 · 查前三名',
+                  prompt: '从 `students` 表查出 `major = "AI"` 专业成绩最高的前 3 名同学姓名与分数：',
+                  filename: 'top3.sql',
+                  langLabel: 'SQL',
+                  template: 'SELECT name, score FROM students\n___0___ major = "AI"\n___1___ BY score DESC LIMIT 3;',
+                  blanks: [
+                    { accept: ['WHERE', 'where'], hint: '过滤行的条件子句', placeholder: '条件' },
+                    { accept: ['ORDER', 'order'], hint: '按某列降序排列的排序子句', placeholder: '排序' }
+                  ],
+                  wordBank: ['WHERE', 'ORDER', 'GROUP', 'HAVING', 'SORT'],
+                  explain: '记住标准结构：`SELECT 列 FROM 表 WHERE 行过滤 ORDER BY 排序列 DESC/ASC LIMIT 条数`！'
+                },
+                {
+                  id: 'sql-0-q2',
+                  type: 'choice',
+                  badge: 'NULL 空值大坑',
+                  prompt: '在 SQL 中想找出 `phone` 字段为空值（NULL）的所有未登记用户，应该怎么写条件？',
+                  options: [
+                    '`WHERE phone = NULL`',
+                    '`WHERE phone IS NULL`',
+                    '`WHERE phone == ""`',
+                    '`WHERE phone != "NULL"`'
+                  ],
+                  answer: 1,
+                  explain: '在 SQL 三值逻辑中，`NULL = NULL` 的结果是 UNKNOWN（假）！判断空值必须写 `IS NULL` 或 `IS NOT NULL`！'
+                }
+              ]
+            },
+            {
+              id: 'sql-1',
+              code: '1.1',
+              title: 'GROUP BY 分组聚合与 HAVING 过滤',
+              desc: 'COUNT(*) vs COUNT(列) · HAVING 区别',
+              xp: 35,
+              isChest: false,
+              questions: [
+                {
+                  id: 'sql-1-q1',
+                  type: 'debug_line',
+                  badge: 'SQL 语法事故 · WHERE 错放聚合',
+                  prompt: '统计各学院学生人数并只保留「人数 ≥ 50」的学院，下面语句运行时直接报错，点击出错行：',
+                  filename: 'group_bug.sql',
+                  langLabel: 'SQL Bug',
+                  code: 'SELECT dept, COUNT(*) AS cnt\nFROM students\nWHERE COUNT(*) >= 50\nGROUP BY dept;',
+                  bugLine: 3,
+                  options: [
+                    '第 1 行在 SELECT 中使用了别名 AS cnt 会干扰后续分组',
+                    '第 3 行聚合过滤须改用 GROUP BY 后的 HAVING',
+                    '第 4 行必须加上 DESC 降序关键字否则分组结果无序报错',
+                    '第 2 行表名 students 前面必须带上数据库前缀才能聚合'
+                  ],
+                  answer: 1,
+                  explain: '`WHERE` 发生在分组之前，那时还没算出 `COUNT(*)` 呢！过滤分组后的聚合指标必须用 `GROUP BY dept HAVING COUNT(*) >= 50`！'
+                },
+                {
+                  id: 'sql-1-q2',
+                  type: 'choice',
+                  badge: '细节考量 · NULL 计数差异',
+                  prompt: '某 10 行订单表中有 2 行的优惠券字段 `coupon` 为 `NULL`，执行 `SELECT COUNT(*), COUNT(coupon) FROM orders` 返回结果是？',
+                  options: ['10 和 10', '10 和 8', '8 和 8', '10 和 2'],
+                  answer: 1,
+                  explain: '`COUNT(*)` 统计总行数（含 NULL）= 10；`COUNT(字段名)` 自动跳过 NULL 只计非空值 = 8！写 `COUNT(DISTINCT user_id)` 还能一键去重计数！'
+                }
+              ]
+            },
+            {
+              id: 'sql-2',
+              code: '1.2',
+              title: 'INNER JOIN 与 LEFT JOIN 多表关联',
+              desc: '保留全部用户不丢数 · 防一对多膨胀',
+              xp: 45,
+              isChest: false,
+              questions: [
+                {
+                  id: 'sql-2-q1',
+                  type: 'code_fill',
+                  visualId: 'code-sql-join',
+                  badge: '多表左连接填空',
+                  prompt: '查询「所有注册用户」及其订单总金额（哪怕某个新用户从未下过单也要保留在结果中显示 0）：',
+                  filename: 'user_orders.sql',
+                  langLabel: 'SQL Join',
+                  template: 'SELECT u.id, COALESCE(SUM(o.amount), 0)\nFROM users u\n___0___ JOIN orders o ___1___ u.id = o.user_id\nGROUP BY u.id;',
+                  blanks: [
+                    { accept: ['LEFT', 'left', 'LEFT OUTER'], hint: '保留左表全部记录的连接关键词', placeholder: '连接类型' },
+                    { accept: ['ON', 'on'], hint: '指定两表关联键的关键字', placeholder: '关联词' }
+                  ],
+                  wordBank: ['LEFT', 'ON', 'INNER', 'WHERE', 'RIGHT'],
+                  explain: '`LEFT JOIN ... ON ...` 保住左表全量用户，再用 `COALESCE(..., 0)` 把无订单产生的 `NULL` 转成 `0`！'
+                },
+                {
+                  id: 'sql-2-q2',
+                  type: 'choice',
+                  badge: '数据分析面经高频题',
+                  prompt: '`SELECT a.* FROM users a LEFT JOIN orders b ON a.id = b.user_id WHERE b.status = "PAID"` 会出现什么隐蔽问题？',
+                  options: [
+                    '左表 NULL 行会被 WHERE 滤掉退化成内连接',
+                    '会把未支付的用户订单金额自动清零并触发数据库死锁',
+                    'SQL 语法引擎不允许在 LEFT JOIN 之后编写任何 WHERE 子句',
+                    '会导致结果集中所有用户的记录重复翻倍输出两遍'
+                  ],
+                  answer: 0,
+                  explain: '左连接未匹配行右表全为 `NULL`，`WHERE b.status = "PAID"` 会把它们全砍掉！正确做法是把右表条件放进 `ON ... AND b.status = "PAID"`！'
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'sql-u2',
+          tier: 2,
+          badge: '⚙️ Lv.2 窗口函数与索引提速',
+          title: '第 2 单元 · 窗口函数 TOP-N 与慢查询优化',
+          subtitle: '大厂面试最爱考的「分组取 Top 1」窗口函数与索引失效排雷',
+          lessons: [
+            {
+              id: 'sql-3',
+              code: '2.1',
+              title: '窗口函数 ROW_NUMBER() OVER() 实战',
+              desc: '各部门薪资第一 · 不坍缩行数',
+              xp: 60,
+              isChest: false,
+              questions: [
+                {
+                  id: 'sql-3-q1',
+                  type: 'code_fill',
+                  badge: '大厂 SQL 必考 · 分组排名',
+                  prompt: '为每个学院分别按成绩从高到低生成不跳号排名（大一第一、第二……），补全窗口函数：',
+                  filename: 'rank.sql',
+                  langLabel: 'SQL Window',
+                  template: 'SELECT dept, name, score,\n  ROW_NUMBER() ___0___ (___1___ BY dept ORDER BY score DESC) AS rk\nFROM students;',
+                  blanks: [
+                    { accept: ['OVER', 'over'], hint: '开启窗口计算的关键字', placeholder: '窗口词' },
+                    { accept: ['PARTITION', 'partition'], hint: '按指定列划分窗口分区的关键字', placeholder: '分区词' }
+                  ],
+                  wordBank: ['OVER', 'PARTITION', 'GROUP', 'WITHIN', 'BY'],
+                  explain: '`GROUP BY` 会把多行压成一行，而 `ROW_NUMBER() OVER(PARTITION BY 分组列 ORDER BY 排序列)` 既保留原始明细又能贴出组内名次！'
+                },
+                {
+                  id: 'sql-3-q2',
+                  type: 'choice',
+                  badge: '数据库索引避坑',
+                  prompt: '已在千万级订单表 `created_at` 列建好 B+ 树索引，以下哪个查询条件会让索引大概率失效变成全表慢扫描？',
+                  options: [
+                    '`WHERE created_at >= "2026-01-01"`',
+                    '`WHERE YEAR(created_at) = 2026`',
+                    '`WHERE created_at BETWEEN "2026-01-01" AND "2026-12-31"`',
+                    '`WHERE created_at = "2026-05-01"`'
+                  ],
+                  answer: 1,
+                  explain: '对索引列套用函数计算（如 `YEAR(created_at)`）或前置通配符 `LIKE "%abc"` 会让 B+ 树索引无法直接定位，应改成范围区间比较！'
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'sql-u3',
+          tier: 3,
+          badge: '🔥 Lv.3 BOSS 终极考核',
+          title: '第 3 单元 · 生产防误删与大厂面经 BOSS',
+          subtitle: '守住线上数据底线，拿下 SQL 数据库大师认证',
+          lessons: [
+            {
+              id: 'sql-boss',
+              code: 'BOSS',
+              title: 'BOSS 考核：删库防线与复杂统计排雷',
+              desc: '通关即可获得 SQL 数据库认证徽章',
+              xp: 100,
+              isBoss: true,
+              isChest: false,
+              questions: [
+                {
+                  id: 'sql-boss-q1',
+                  type: 'diagnose',
+                  badge: 'SQL BOSS · 生产运维铁律',
+                  prompt: '准备在线上数据库执行批量清理 100 条测试订单，对比左右操作流程，哪一步能防止「删库跑路」惨案？',
+                  badLabel: '危险裸奔操作',
+                  badText: '直接手敲 UPDATE orders SET status = 0; 忘记写完 WHERE 子句就回车提交。',
+                  goodLabel: '安全事务护栏',
+                  goodText: '先用 SELECT COUNT(*) 验条件；开启 BEGIN 事务 → 更新 → 核对影响行数无误后再 COMMIT。',
+                  options: [
+                    '先开启事务且先用 SELECT 核对命中范围再 COMMIT',
+                    '每次执行删除前只把数据库登录账号的密码改短方便重试',
+                    '把 DELETE 换成 TRUNCATE TABLE 认为这样可以方便撤销回滚',
+                    '用 root 超级管理员账号直连主库并关闭所有事务日志加快速度'
+                  ],
+                  answer: 0,
+                  explain: '安全铁律：`SELECT` 验好条件行数 → `BEGIN` 开事务 → 执行改/删 → 核对行数相符才 `COMMIT`（不符立刻 `ROLLBACK`）！记住 `TRUNCATE` 通常无法回滚！'
+                },
+                {
+                  id: 'sql-boss-q2',
+                  type: 'choice',
+                  badge: 'SQL BOSS · 重复记录排查',
+                  prompt: '想一句 SQL 找出 `users` 表里所有重名出现超过 1 次的 `email` 及重复次数，正确写法是？',
+                  options: [
+                    '`SELECT email FROM users WHERE COUNT(email) > 1`',
+                    '`GROUP BY email HAVING COUNT(*) > 1`',
+                    '`SELECT DISTINCT email FROM users ORDER BY COUNT(*) DESC`',
+                    '`SELECT email FROM users GROUP BY id WHERE COUNT(*) > 1`'
+                  ],
+                  answer: 1,
+                  explain: '先按 `email` 分组，再用 `HAVING COUNT(*) > 1` 筛出重复组，3 秒揪出脏数据重复邮箱！'
+                },
+                {
+                  id: 'sql-boss-q3',
+                  type: 'choice',
+                  badge: 'SQL BOSS · 排序与 NULL',
+                  prompt: '做「各部门总销售额」统计时，若希望同时在结果第一行显示「没有任何销售额记录的新部门（总额显示 0）」，应该如何组合连接和聚合？',
+                  options: [
+                    'departments INNER JOIN sales ON ... 并使用 SUM(amount)',
+                    'departments LEFT JOIN sales + COALESCE(SUM, 0)',
+                    'sales LEFT JOIN departments ON ... 并使用 COUNT(*)',
+                    'SELECT DISTINCT dept FROM sales HAVING SUM(amount) >= 0'
+                  ],
+                  answer: 1,
+                  explain: '永远把全量维度表（`departments`）放在 `LEFT JOIN` 左边，再用 `COALESCE(SUM(amount), 0)` 把没成交的空值转成 0！'
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ];
+
+  // Flatten lessons & append to Data.SUBJECTS
+  EXTRA_SUBJECTS.forEach(function (sub) {
+    var flat = [];
+    sub.units.forEach(function (u) {
+      flat = flat.concat(u.lessons);
+    });
+    sub.lessons = flat;
+    Data.SUBJECTS.push(sub);
+  });
+
+  /* ------------------------------------------------------------------------
+     24 Practical Programming Language Flashcards (6 per language)
+     ------------------------------------------------------------------------ */
+  var LANG_FLASHCARDS = [
+    // C/C++
+    {
+      id: 'fc-cpp-1', level: 'basic', subjectId: 'cpp', subjectLabel: 'C / C++',
+      term: 'long long 防整型溢出 (10^9 × 10^9)',
+      subtitle: 'int 上限约 21 亿，超过立刻溢出变成负数',
+      scenarioTitle: '竞赛实战：计算 10 万个数之和或矩形面积 a × b',
+      badLabel: '直接写 int sum = 0; int area = a * b;',
+      badDemo: 'a=100000, b=100000 时 int 溢变成随机负数，WA 掉大半测资！',
+      goodLabel: '改用 long long 且乘法前强转 (long long)a * b',
+      goodDemo: '上限飙升到 9×10^18，稳拿所有大数据测试点！',
+      backTitle: '小细节：1LL * a * b 更简短',
+      backDesc: '如果 a 和 b 原先定义成了 int，相乘瞬间已经溢出了，必须先写 1LL * a * b 把运算升成 64 位！',
+      backExample: 'long long ans = 1LL * a * b;'
+    },
+    {
+      id: 'fc-cpp-2', level: 'basic', subjectId: 'cpp', subjectLabel: 'C / C++',
+      term: '引用传参 & vs 值传参',
+      subtitle: '加 & 操作原变量，不加 & 只改副本',
+      scenarioTitle: 'APCS 必考：写 swap(a, b) 函数或在递归中传递大数组',
+      badLabel: 'void swap(int a, int b) 或 void dfs(vector<int> g)',
+      badDemo: 'swap 完外面完全没换；每次递归把整个 vector 复制一遍直接超时！',
+      goodLabel: 'void swap(int &a, int &b) 与 const vector<int> &g',
+      goodDemo: '既能直接修改原变量，大数组传递更是 O(1) 零拷贝！',
+      backTitle: '指针与引用区分口诀',
+      backDesc: '& 在声明处（int &r = x）是「别名引用」；在表达式右侧（p = &x）是「取内存地址」。',
+      backExample: 'void add(int &x) { x += 10; }'
+    },
+    {
+      id: 'fc-cpp-3', level: 'pro', subjectId: 'cpp', subjectLabel: 'C / C++',
+      term: 'ios::sync_with_stdio(false) + "\\n"',
+      subtitle: '解绑 cin/cout 同步 + 拒绝 endl 刷盘提速 10 倍',
+      scenarioTitle: 'APCS/CSP 读入 20 万行数据时程序莫名其妙超时 TLE',
+      badLabel: '默认 cin/cout 配每行写 cout << ans << endl;',
+      badDemo: '每次 endl 强制刷盘清空缓冲区，时间全浪费在 I/O 上。',
+      goodLabel: 'main 开头关闭 sync_with_stdio(false); cin.tie(nullptr); 换行写 "\\n"',
+      goodDemo: '几十万行输入输出 0.05 秒轻松跑完！',
+      backTitle: '唯一注意事项',
+      backDesc: '关了同步之后，同一个程序里千万不要把 scanf/printf 和 cin/cout 混着写，否则输出顺序会错乱。',
+      backExample: 'ios::sync_with_stdio(false); cin.tie(nullptr);'
+    },
+    {
+      id: 'fc-cpp-4', level: 'pro', subjectId: 'cpp', subjectLabel: 'C / C++',
+      term: 'std::sort + vector<int> 自定义排序',
+      subtitle: 'O(N log N) 一行排序 · 左闭右开 [begin, end)',
+      scenarioTitle: '题目要求对 10 万条学生成绩先按总分降序、同分按学号升序',
+      badLabel: '手写 O(N^2) 冒泡排序，十万数据直接超时',
+      badDemo: '循环 10^10 次直接 TLE 零分。',
+      goodLabel: 'sort(v.begin(), v.end(), cmp) 传比较器 Lambda',
+      goodDemo: '代码简洁且复杂度仅为 O(N log N)！',
+      backTitle: 'Lambda 比较器记住严格弱序',
+      backDesc: '相等时必须返回 false（只写 > 或 <，千万不能写 >= 或 <=，否则大数组可能崩溃！）。',
+      backExample: 'sort(v.begin(), v.end(), [](int a, int b){ return a > b; });'
+    },
+    {
+      id: 'fc-cpp-5', level: 'basic', subjectId: 'cpp', subjectLabel: 'C / C++',
+      term: '数组越界 & 字符串结尾 \\0',
+      subtitle: '开 arr[n] 下标最大只能到 n-1，多开几个兜底',
+      scenarioTitle: '本地跑得挺好，一提交评测系统就报 RE（Runtime Error）或错答案',
+      badLabel: 'N 最大 1000 就卡着只开 int a[1000]，还从下标 1 写到 1000',
+      badDemo: '访问 a[1000] 踩坏相邻内存变量，出现莫名其妙的灵异 Bug！',
+      goodLabel: '数组长度习惯性比题目上限多开 10（如 const int MAXN = 1005）',
+      goodDemo: '用下标 1..N 也能安全容纳，彻底远离边界踩内存！',
+      backTitle: '现代 C++ 更推荐 std::vector',
+      backDesc: '用 vector<int> a(n + 5, 0) 动态按需开大小并自动清零初始化。',
+      backExample: 'vector<int> dp(n + 1, 0);'
+    },
+    {
+      id: 'fc-cpp-6', level: 'pro', subjectId: 'cpp', subjectLabel: 'C / C++',
+      term: '二分中点 L + (R - L) / 2 防溢出',
+      subtitle: '看似一样的数学式子，极限值决定 AC 还是死循环',
+      scenarioTitle: '答案范围在 0 ~ 2×10^9 之间二分答案时程序卡死超时',
+      badLabel: 'int mid = (L + R) / 2;',
+      badDemo: 'L + R 超过 21 亿变成负数，除以 2 也是负数下标！',
+      goodLabel: 'int mid = L + (R - L) / 2;',
+      goodDemo: '先算差值再除 2，永远不越过 R 边界，零溢出风险！',
+      backTitle: 'STL 现成二分函数也很香',
+      backDesc: '已排序数组里查找第一个 >= x 的位置用 lower_bound，第一个 > x 用 upper_bound。',
+      backExample: 'int idx = lower_bound(v.begin(), v.end(), target) - v.begin();'
+    },
+    // JS/TS
+    {
+      id: 'fc-js-1', level: 'basic', subjectId: 'js', subjectLabel: 'JS / TS',
+      term: '严格相等 === vs == & const/let',
+      subtitle: '杜绝隐式类型转换奇葩行为，默认用 const',
+      scenarioTitle: '表单判断输入数量是否为 0 或比较后端传来的数字与字符串 ID',
+      badLabel: '使用 var a = 0; if (input == false)',
+      badDemo: '"" == 0 和 "0" == false 居然全都是 true！逻辑漏洞百出。',
+      goodLabel: '一律使用 const + === 严格相等',
+      goodDemo: '类型和值必须同时匹配，逻辑清晰零意外！',
+      backTitle: '为什么用 const 存对象还能改属性？',
+      backDesc: 'const 锁死的是「变量绑定本身不能指向别的对象」，对象内部内容建议用 { ...obj } 拷贝更新。',
+      backExample: 'const ok = (Number(val) === 0);'
+    },
+    {
+      id: 'fc-js-2', level: 'basic', subjectId: 'js', subjectLabel: 'JS / TS',
+      term: '数组链式处理 filter / map / reduce',
+      subtitle: '现代前端列表渲染与状态转换核心三件套',
+      scenarioTitle: '把接口返回的一百条学生记录筛选出及格者并提取姓名列表',
+      badLabel: '开空数组然后写长长的 for(i=0; i<len; i++) push 逻辑',
+      badDemo: '不小心容易写出改坏原数组的副作用代码。',
+      goodLabel: 'list.filter(s => s.score >= 60).map(s => s.name)',
+      goodDemo: '声明式链式管道，一眼看懂业务意图且不污染原数组！',
+      backTitle: '查找单条别用 filter()[0]',
+      backDesc: '找第一个符合条件的对象直接用 .find()，找到即停效率更高！',
+      backExample: 'const target = users.find(u => u.id === 102);'
+    },
+    {
+      id: 'fc-js-3', level: 'pro', subjectId: 'js', subjectLabel: 'JS / TS',
+      term: '事件循环：同步 → 微任务 → 宏任务',
+      subtitle: 'Promise.then / await 永远插队在 setTimeout 前面',
+      scenarioTitle: '面试手写题与排查页面先弹窗还是先拿到异步状态',
+      badLabel: '以为 setTimeout(fn, 0) 会立刻执行在 Promise 前面',
+      badDemo: '时序预期完全颠倒，写 UI 状态更新经常撞竞态 Bug。',
+      goodLabel: '牢记顺序：主线程同步 → 微任务 (Promise/await) → 宏任务 (setTimeout)',
+      goodDemo: '精准预测任意异步组合执行轨迹！',
+      backTitle: '多接口并发加速看 Promise.all',
+      backDesc: '互不依赖的多个异步请求放进 Promise.all([]) 并行发出，响应时间直接减半！',
+      backExample: 'const [u, posts] = await Promise.all([getUser(), getPosts()]);'
+    },
+    {
+      id: 'fc-js-4', level: 'pro', subjectId: 'js', subjectLabel: 'JS / TS',
+      term: '可选链 ?. 与空值合并 ??',
+      subtitle: '彻底消灭 Cannot read properties of undefined 页面白屏',
+      scenarioTitle: '读取深层嵌套字段 user.profile.city，有时接口没返回 profile，或库存是数字 0',
+      badLabel: 'const city = user.profile.city || "默认";',
+      badDemo: 'profile 一旦为 null 直接白屏崩掉；或者有效数字 0 被 || 吞成默认值！',
+      goodLabel: 'const city = user?.profile?.city ?? "默认";',
+      goodDemo: '中途遇到 null/undefined 安全短路，而且 ?? 会妥善保留数字 0 和空串 ""！',
+      backTitle: 'React / Vue 项目必备护身符',
+      backDesc: '配合 TypeScript 编译期检查，前端线上崩溃率可骤降一大半。',
+      backExample: 'const stock = item?.detail?.count ?? 0;'
+    },
+    {
+      id: 'fc-js-5', level: 'pro', subjectId: 'js', subjectLabel: 'JS / TS',
+      term: 'fetch() 404/500 必须手动检查 !res.ok',
+      subtitle: 'fetch 只在断网时进 catch，HTTP 报错码依然走正常流程',
+      scenarioTitle: '接口返回 500 报错页，前端却直接 await res.json() 解析崩溃',
+      badLabel: 'try { const r = await fetch(url); const d = await r.json(); } catch {}',
+      badDemo: '服务器挂了返回 HTML 500 页，JSON 解析爆出 SyntaxError 却不知原因！',
+      goodLabel: 'if (!res.ok) throw new Error("HTTP " + res.status);',
+      goodDemo: '统一截获 4xx / 5xx 错误状态码并精准提示用户！',
+      backTitle: '顺便设置超时控制 AbortController',
+      backDesc: '生产 fetch 请求最好配 AbortSignal.timeout(8000) 防止弱网无限转圈。',
+      backExample: 'if (!res.ok) throw new Error(`HTTP ${res.status}`);'
+    },
+    {
+      id: 'fc-js-6', level: 'pro', subjectId: 'js', subjectLabel: 'JS / TS',
+      term: 'TypeScript interface 与联合类型',
+      subtitle: '把字段拼错和类型传混拦截在敲代码的这一秒',
+      scenarioTitle: '多人协作接口返回 20 个字段，自己写着写着就把 userName 拼成了 username',
+      badLabel: '纯 JS 盲写属性名，上线点击某个隐藏按钮才发现 undefined 报错',
+      badDemo: '测试很难测到所有分支，上线后用户帮我们测出 Bug。',
+      goodLabel: '用 interface Order 与 type Status = "pending" | "paid" 限定枚举值',
+      goodDemo: '编辑器自动补全所有属性名，拼错一个字母立刻标红波浪线！',
+      backTitle: '少用 any，实在未知用 unknown',
+      backDesc: '满屏写 any 等于把 TypeScript 关掉了；不确定外部 JSON 结构用 unknown 并做校验。',
+      backExample: 'type Status = "idle" | "loading" | "error";'
+    },
+    // Java
+    {
+      id: 'fc-java-1', level: 'basic', subjectId: 'java', subjectLabel: 'Java',
+      term: 'String & Integer 比较永远用 .equals()',
+      subtitle: '== 比较堆内存地址，只有基本类型 int/double 才能用 ==',
+      scenarioTitle: 'AP CS A 与校招必考：new String("hi") == new String("hi") 返回 false',
+      badLabel: 'if (userInput == "yes") 或 if (id1 == id2) // Integer 超过 127！',
+      badDemo: '用户输入字符串和常量池地址不同，if 判断永远进不去！',
+      goodLabel: 'if ("yes".equals(userInput)) 与 Objects.equals(id1, id2)',
+      goodDemo: '既比较真实内容，又把常量放左边或用 Objects.equals 防空指针！',
+      backTitle: 'Java Integer -128~127 缓存梗',
+      backDesc: '100 == 100 为 true 但 200 == 200 为 false，面试官最爱考这个陷阱！',
+      backExample: 'Objects.equals(a, b) // null 安全比相等'
+    },
+    {
+      id: 'fc-java-2', level: 'basic', subjectId: 'java', subjectLabel: 'Java',
+      term: 'ArrayList 遍历删除防漏删/崩溃',
+      subtitle: '正序 remove(i) 会漏元素，for-each remove() 会抛异常',
+      scenarioTitle: '清理 ArrayList 里所有负数或空字符串元素',
+      badLabel: '正序 for(i=0; i<list.size(); i++) list.remove(i); 或增强 for 删',
+      badDemo: '正序删除后元素左移导致紧挨着的下一个元素被跳过；增强 for 直接爆炸！',
+      goodLabel: '用 list.removeIf(x -> x == 0) 或倒序 for(int i = n-1; i >= 0; i--)',
+      goodDemo: '安全干净不漏删、零异常！',
+      backTitle: 'AP CS A 最爱考的循环变体',
+      backDesc: '如果 AP CS A 卷子考正序 for 循环删列表，必须盯紧到底有没有做 i-- 补偿！',
+      backExample: 'list.removeIf(item -> item.isEmpty());'
+    },
+    {
+      id: 'fc-java-3', level: 'basic', subjectId: 'java', subjectLabel: 'Java',
+      term: 'Java 多态：编译看左，运行看右',
+      subtitle: 'Animal a = new Dog(); a.speak() 实际执行 Dog 重写的方法',
+      scenarioTitle: '理解面向对象接口解耦与 Spring 依赖注入的基石',
+      badLabel: '以为声明写 Animal 就会执行父类的旧实现方法',
+      badDemo: '看不懂框架里面向接口 List / PaymentService 编程为什么能生效。',
+      goodLabel: '父类/接口负责定契约（编译看左），真实子类负责干具体活（运行看右）',
+      goodDemo: '随时替换支付宝/微信支付实现类而不改主流程业务代码！',
+      backTitle: '记得加上 @Override 注解',
+      backDesc: '在子类重写方法头上加 @Override，一旦方法名写错编译器会马上帮你报错。',
+      backExample: '@Override public void pay() { ... }'
+    },
+    {
+      id: 'fc-java-4', level: 'pro', subjectId: 'java', subjectLabel: 'Java',
+      term: '常量在前防空指针 `"OK".equals(s)`',
+      subtitle: '消灭线上 70% 的 NullPointerException (NPE)',
+      scenarioTitle: '从前端或数据库查出的字段有时是 null，直接调方法会崩',
+      badLabel: 'if (status.equals("PAID"))',
+      badDemo: '一旦某条历史数据 status 是 null，整段请求立刻 NPE 500 报错。',
+      goodLabel: 'if ("PAID".equals(status)) 或使用 Optional.ofNullable()',
+      goodDemo: '哪怕 status 是 null 也只会稳稳返回 false，绝不崩程序！',
+      backTitle: 'Java 8+ 推荐配合 Optional',
+      backDesc: '多层链式取值用 Optional.ofNullable(u).map(User::getCity).orElse("未知")。',
+      backExample: 'if ("ADMIN".equals(user.getRole())) { ... }'
+    },
+    {
+      id: 'fc-java-5', level: 'pro', subjectId: 'java', subjectLabel: 'Java',
+      term: 'BigDecimal 精确处理金额（拒用 double）',
+      subtitle: 'double 连 0.1 + 0.2 都算不准，财务结算必用 BigDecimal',
+      scenarioTitle: '电商计算商品优惠价与多笔订单分账汇总',
+      badLabel: 'double total = 0.1 + 0.2; 或 new BigDecimal(0.1)',
+      badDemo: '0.30000000000000004 分账丢 1 分钱，对账死活平不了！',
+      goodLabel: 'new BigDecimal("0.1") 字符串构造 + RoundingMode.HALF_UP 四舍五入',
+      goodDemo: '精确到分毫厘不差！',
+      backTitle: 'BigDecimal 比较大小别用 equals()',
+      backDesc: '1.0 和 1.00 用 BigDecimal.equals() 会返回 false，比数值请用 compareTo() == 0！',
+      backExample: 'a.compareTo(b) == 0'
+    },
+    {
+      id: 'fc-java-6', level: 'pro', subjectId: 'java', subjectLabel: 'Java',
+      term: 'try-with-resources 自动关闭连接流',
+      subtitle: '防止数据库连接/文件句柄泄漏拖垮服务器',
+      scenarioTitle: '读取大文件或手动操作 JDBC Connection 时中途报错',
+      badLabel: '手动在 try 尾巴写 conn.close()，一抛异常直接跳过没关掉',
+      badDemo: '跑几天连接池耗尽，整台后台服务全部卡死拒接请求！',
+      goodLabel: 'try (BufferedReader br = new BufferedReader(...)) { ... }',
+      goodDemo: '不管正常结束还是报错退出，JVM 都会自动 100% 关闭释放资源！',
+      backTitle: '只要实现 AutoCloseable 都能放括号里',
+      backDesc: '文件流、Socket、JDBC ResultSet 统统适用这个优雅语法。',
+      backExample: 'try (var conn = ds.getConnection()) { ... }'
+    },
+    // SQL
+    {
+      id: 'fc-sql-1', level: 'basic', subjectId: 'sql', subjectLabel: 'SQL 数据库',
+      term: 'WHERE vs HAVING（分组前 vs 分组后）',
+      subtitle: 'WHERE 筛单行记录，HAVING 筛 GROUP BY 聚合结果',
+      scenarioTitle: '查出「消费总额超过 5000 元的 VIP 客户」',
+      badLabel: 'SELECT uid, SUM(amt) FROM orders WHERE SUM(amt) > 5000 GROUP BY uid',
+      badDemo: '直接语法报错：Invalid use of group function！',
+      goodLabel: 'SELECT uid, SUM(amt) FROM orders GROUP BY uid HAVING SUM(amt) > 5000',
+      goodDemo: '先用 WHERE 筛有效状态，再 GROUP BY，最后用 HAVING 过滤聚合值！',
+      backTitle: '记住 SQL 执行顺序就能推出来',
+      backDesc: 'FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT。',
+      backExample: 'WHERE status="PAID" GROUP BY uid HAVING COUNT(*) >= 3'
+    },
+    {
+      id: 'fc-sql-2', level: 'basic', subjectId: 'sql', subjectLabel: 'SQL 数据库',
+      term: 'NULL 判断只能用 IS NULL（!= 无效）',
+      subtitle: '在 SQL 三值逻辑里，任何东西等于 NULL 都是未知假',
+      scenarioTitle: '统计还没填写推荐人的用户数或筛选某状态不等于 CANCEL 的记录',
+      badLabel: 'WHERE referrer_id = NULL 或 WHERE status != "CANCEL" (会漏掉 NULL 行！)',
+      badDemo: '查出 0 条数据，或者把 status 为 NULL 的记录悄悄弄丢！',
+      goodLabel: 'WHERE referrer_id IS NULL；判断非特定值记得配 OR status IS NULL',
+      goodDemo: '配合 COALESCE(col, 0) 安全转成 0 或默认值！',
+      backTitle: 'COUNT(*) vs COUNT(列名) 也受影响',
+      backDesc: 'COUNT(*) 算全部行，COUNT(列名) 会自动跳过 NULL 不算。',
+      backExample: 'SELECT COALESCE(phone, "未填写") FROM users;'
+    },
+    {
+      id: 'fc-sql-3', level: 'pro', subjectId: 'sql', subjectLabel: 'SQL 数据库',
+      term: 'LEFT JOIN 条件放 WHERE 退化大坑',
+      subtitle: '右表过滤条件错写进 WHERE，会把左表没匹配的用户全砍掉',
+      scenarioTitle: '查询所有用户 + 他们在 2026 年的下单总金额（没下单也要显示 0）',
+      badLabel: 'FROM users u LEFT JOIN orders o ON u.id=o.uid WHERE o.year = 2026',
+      badDemo: '没下单用户 o.year 是 NULL，WHERE 一过滤全被删光，退化成 INNER JOIN！',
+      goodLabel: 'FROM users u LEFT JOIN orders o ON u.id=o.uid AND o.year = 2026',
+      goodDemo: '在连接时先筛选右表 2026 订单，左表所有人依然稳稳保留！',
+      backTitle: '数据校验好习惯',
+      backDesc: '写完 LEFT JOIN 后第一时间对比总行数是否至少等于左表总人数！',
+      backExample: 'LEFT JOIN orders o ON u.id = o.uid AND o.status = "PAID"'
+    },
+    {
+      id: 'fc-sql-4', level: 'pro', subjectId: 'sql', subjectLabel: 'SQL 数据库',
+      term: '窗口函数 ROW_NUMBER() OVER(PARTITION BY)',
+      subtitle: '不坍缩行数，一行算出「每个部门/班级 Top N」',
+      scenarioTitle: '大厂面经第一名高频题：取每个学科成绩前三名学生完整信息',
+      badLabel: '用 GROUP BY 发现只能拿出 MAX(score)，拿不到那个第一名同学的姓名！',
+      badDemo: '要么硬写复杂低效的相关子查询，代码又慢又绕。',
+      goodLabel: '子查询用 ROW_NUMBER() OVER(PARTITION BY dept ORDER BY score DESC) AS rk，外层 WHERE rk <= 3',
+      goodDemo: '同时拿到学生全部字段且各部门独立排名，10 秒搞定！',
+      backTitle: '三大排名函数分清同分情况',
+      backDesc: 'ROW_NUMBER(1,2,3)、RANK(并列跳号1,1,3)、DENSE_RANK(并列不跳号1,1,2)。',
+      backExample: 'RANK() OVER(PARTITION BY dept ORDER BY score DESC)'
+    },
+    {
+      id: 'fc-sql-5', level: 'pro', subjectId: 'sql', subjectLabel: 'SQL 数据库',
+      term: 'B+ 树索引防失效三原则',
+      subtitle: '别对索引列做函数计算、隐式类型转换或左模糊 %abc',
+      scenarioTitle: '千万行订单表明明建了索引，查询却要跑 15 秒',
+      badLabel: 'WHERE YEAR(create_time) = 2026 或 WHERE phone = 13800138000 (varchar 没加引号)',
+      badDemo: '触发全表扫描，把数据库 CPU 直接干到 100%！',
+      goodLabel: '改成范围查询 create_time >= "2026-01-01" AND create_time < "2027-01-01"；加引号对齐类型',
+      goodDemo: '索引毫秒级精确命中！',
+      backTitle: '用 EXPLAIN 看执行计划',
+      backDesc: '上线前在 SQL 前加个 EXPLAIN，看到 type=ALL 就是危险的全表扫描信号！',
+      backExample: 'WHERE phone = "13800138000" AND create_time >= "2026-01-01"'
+    },
+    {
+      id: 'fc-sql-6', level: 'pro', subjectId: 'sql', subjectLabel: 'SQL 数据库',
+      term: '安全改删铁律：SELECT 验范围 + BEGIN 事务',
+      subtitle: '防止「手滑少写 WHERE 一键删全表」的终极护栏',
+      scenarioTitle: '清理线上 120 条过期测试账户记录',
+      badLabel: '在客户端直接选中一半 UPDATE/DELETE 语句点运行',
+      badDemo: '一秒清零千万生产客户数据，只能恢复凌晨冷备，全员通宵！',
+      goodLabel: '先跑 SELECT COUNT(*) 验条件；再用 BEGIN; DELETE ...; 确认 Rows Affected 无误后 COMMIT;',
+      goodDemo: '一旦发现影响行数不对立刻 ROLLBACK，零损失！',
+      backTitle: '连生产库最好开启 Safe Updates 模式',
+      backDesc: 'MySQL 里 SET SQL_SAFE_UPDATES = 1; 会直接禁止无主键条件的误删改。',
+      backExample: 'BEGIN; DELETE FROM users WHERE id IN (101, 102); -- 确认后 COMMIT;'
+    }
+  ];
+  Data.FLASHCARDS = Data.FLASHCARDS.concat(LANG_FLASHCARDS);
+
+  /* ------------------------------------------------------------------------
+     4 New Workplace Workbenches
+     ------------------------------------------------------------------------ */
+  var LANG_WORKBENCHES = [
+    {
+      id: 'wb-cpp', subjectId: 'cpp', code: '工单 #06', role: 'C++ 算法 / APCS 竞赛冲刺选手', duration: '预计实战 25 分钟',
+      title: 'C++ 高并发竞赛 I/O 加速与高精度成绩排名引擎',
+      scenario: '处理十万名考生分数数据：读入姓名、两科成绩及特长加分，需在 1 秒内完成降序排序、防整数乘法溢出、零拷贝引用传递，并以稳定结构化方式输出榜首与分段统计。',
+      steps: [
+        '在 main 开头关闭 stdio 同步与 cin/cout 绑定，全局输出改用 "\\n" 禁用 endl',
+        '用 long long 接收总分与平方和中间运算，杜绝超 2.1×10^9 整型溢出',
+        '定义 struct Student 并为 sort() 编写严格弱序比较器（相等必须返回 false）',
+        '所有查询辅助函数对只读容器统一采用 const vector<Student>& 零拷贝传参'
+      ],
+      artifactTitle: 'C++ 高速竞赛 & 工程基础模板 (main.cpp)',
+      artifactCode: '#include <bits/stdc++.h>\nusing namespace std;\nstruct Stu { string name; long long score; int id; };\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    int n; if (!(cin >> n)) return 0;\n    vector<Stu> a(n);\n    for (int i = 0; i < n; i++) cin >> a[i].name >> a[i].score >> a[i].id;\n    sort(a.begin(), a.end(), [](const Stu &x, const Stu &y) {\n        if (x.score != y.score) return x.score > y.score;\n        return x.id < y.id;\n    });\n    for (const auto &s : a) cout << s.name << " " << s.score << "\\n";\n    return 0;\n}',
+      bossLessonId: 'cpp-boss'
+    },
+    {
+      id: 'wb-js', subjectId: 'js', code: '工单 #07', role: '前端 / Node.js 全栈工程师', duration: '预计实战 20 分钟',
+      title: 'TypeScript 安全 API 聚合层与并发防报错面板',
+      scenario: '学校教务看板页面需要同时拉取「课表、成绩、公告」3 个后台接口。要求缩短一半以上白屏耗时、拦截 404/500 状态异常，并用空值合并与可选链保护深层字段显示。',
+      steps: [
+        '使用 TypeScript interface 明确定义接口返回数据结构与可选字段 ?',
+        '封装 safeFetchJSON() 在读取 .json() 前严格检验 if (!res.ok) 抛出可读异常',
+        '将 3 个独立请求放进 Promise.all() 并行拉取并配置 AbortSignal.timeout(8000)',
+        '展示数字类字段（如学分 0）时一律使用 ?? 而非 || 防止 0 被错误替换'
+      ],
+      artifactTitle: 'TypeScript 并发安全请求模板 (dashboard.ts)',
+      artifactCode: 'interface Summary { credits?: number; profile?: { major?: string }; }\nasync function fetchJson<T>(url: string): Promise<T> {\n  const res = await fetch(url, { signal: AbortSignal.timeout(8000) });\n  if (!res.ok) throw new Error(`HTTP ${res.status}`);\n  return res.json() as Promise<T>;\n}\nexport async function loadDashboard() {\n  const [sum, notice] = await Promise.all([\n    fetchJson<Summary>("/api/summary"),\n    fetchJson<string[]>("/api/notices")\n  ]);\n  return { major: sum?.profile?.major ?? "未分流", credits: sum?.credits ?? 0, notice };\n}',
+      bossLessonId: 'js-boss'
+    },
+    {
+      id: 'wb-java', subjectId: 'java', code: '工单 #08', role: 'Java 后端开发工程师', duration: '预计实战 25 分钟',
+      title: '电商订单防 NPE 校验与精确资金结算服务',
+      scenario: '订单结算模块曾因 double 精度丢失及列表遍历删元素抛 ConcurrentModificationException 引发线上故障。你需要按生产规范重构状态校验、金额累加和集合清理逻辑。',
+      steps: [
+        '将所有金额字段从 double 替换为 BigDecimal（字符串构造 + HALF_UP 舍入）',
+        '状态与用户字段判等改写为常量在前（"PAID".equals(status)）或 Objects.equals',
+        '用 list.removeIf(item -> item.getAmount().compareTo(BigDecimal.ZERO) <= 0) 替代手写删元素',
+        'IO/数据库资源操作全部收拢进 try-with-resources 确保 100% 自动关闭'
+      ],
+      artifactTitle: 'Java 生产级结算校验片段 (OrderService.java)',
+      artifactCode: 'import java.math.*;\nimport java.util.*;\npublic class OrderService {\n    public BigDecimal settle(List<BigDecimal> items, String status) {\n        if (!"PAID".equals(status) || items == null) return BigDecimal.ZERO;\n        items.removeIf(amt -> amt == null || amt.compareTo(BigDecimal.ZERO) <= 0);\n        BigDecimal sum = BigDecimal.ZERO;\n        for (BigDecimal amt : items) sum = sum.add(amt);\n        return sum.setScale(2, RoundingMode.HALF_UP);\n    }\n}',
+      bossLessonId: 'java-boss'
+    },
+    {
+      id: 'wb-sql', subjectId: 'sql', code: '工单 #09', role: '数据分析师 / 数据开发工程师', duration: '预计实战 20 分钟',
+      title: '多维度留存榜单与各部门 Top 3 绩优报表 SQL',
+      scenario: '运营总监要求一份「全员覆盖、不漏掉零消费新用户」的季度汇总表，以及每个分院成绩前三名的明细榜单。要求不写退化的 WHERE 右表条件且能毫秒级命中索引。',
+      steps: [
+        '主表放左边执行 LEFT JOIN，将右表时间/状态限定条件精确放进 ON 子句中',
+        '使用 COALESCE(SUM(o.amount), 0) 将无订单用户的空结果转化为 0',
+        '用 ROW_NUMBER() OVER(PARTITION BY dept ORDER BY score DESC) 求出各分院内排名',
+        '日期过滤改为半开区间 >= / < 避免函数包裹索引列，写删改前严格走事务核对'
+      ],
+      artifactTitle: '生产级部门 Top 3 与零消费兜底查询 (report.sql)',
+      artifactCode: '-- 1. 各院成绩 Top 3（窗口函数）\nWITH ranked AS (\n  SELECT dept, name, score,\n         ROW_NUMBER() OVER (PARTITION BY dept ORDER BY score DESC) AS rk\n  FROM students\n)\nSELECT dept, name, score, rk FROM ranked WHERE rk <= 3;\n\n-- 2. 全量用户今年消费额（保留 0 元用户）\nSELECT u.id, u.name, COALESCE(SUM(o.amount), 0) AS total_amt\nFROM users u\nLEFT JOIN orders o ON u.id = o.user_id AND o.created_at >= "2026-01-01"\nGROUP BY u.id, u.name;',
+      bossLessonId: 'sql-boss'
+    }
+  ];
+  Data.WORKBENCH_PROJECTS = Data.WORKBENCH_PROJECTS.concat(LANG_WORKBENCHES);
+
+  /* ------------------------------------------------------------------------
+     4 New Hardcore Drills + 4 Achievements
+     ------------------------------------------------------------------------ */
+  var LANG_DRILLS = [
+    {
+      id: 'pro-drill-7',
+      level: '🔥 职场/竞赛高阶',
+      title: '硬核 7 · C++ 隐式提升陷阱与二分边界溢出',
+      goal: '两段看似极其正常的代码在 10 亿级大数据评测集上同时 WA 与死循环：',
+      code: 'int a = 100000, b = 100000;\nlong long area = a * b;            // 陷阱 A\nint mid = (1500000000 + 1800000000) / 2; // 陷阱 B',
+      question: '为什么明明左边写了 `long long area` 依然得到了错误结果？',
+      options: [
+        'int * int 先溢再赋值，(L+R) 同样超出 int 上限',
+        'C++ 的 long long 只能在 main 函数外声明全局变量时才有效',
+        '十万乘以十万的结果实际上已经超过了 64 位整数存储极限',
+        '只有使用 double 浮点乘法才能在现代 CPU 上避免位数截断'
+      ],
+      answer: 0,
+      explain: '赋值号右边的 `a * b` 在转换成 `long long` 之前就已经按 32 位 `int` 算溢出了！必须写成 `1LL * a * b` 和 `L + (R - L) / 2`！'
+    },
+    {
+      id: 'pro-drill-8',
+      level: '🔥 职场/前端高阶',
+      title: '硬核 8 · JavaScript Async/Await 微任务拆解顺序',
+      goal: '把 async 函数里的 `await` 拆成等价 Promise 回调看透执行序：',
+      code: 'async function fn() {\n  console.log("1");\n  await Promise.resolve();\n  console.log("2");\n}\nconsole.log("0");\nfn();\nconsole.log("3");',
+      question: '控制台精确打印出哪一串数字序列？',
+      options: ['0 -> 1 -> 2 -> 3', '0 -> 1 -> 3 -> 2', '1 -> 0 -> 3 -> 2', '0 -> 3 -> 1 -> 2'],
+      answer: 1,
+      explain: '进入 `fn()` 后，在遇到 `await` 前的 `console.log("1")` 都是同步执行的！随后挂起把 `"2"` 放进微任务队列，先打印同步的 `"3"` 再回来打 `"2"`！'
+    },
+    {
+      id: 'pro-drill-9',
+      level: '🔥 职场/面试高阶',
+      title: '硬核 9 · Java 集合对象引用泄露与不可变副本',
+      goal: '后端将 `private final List<String> tags` 通过 `getTags()` 返回后，发现外部调用者偷偷往里 `add("hack")` 篡改了内部状态！',
+      code: 'public List<String> getTags() {\n    return this.tags; // 危险！暴露了内部可变列表引用\n}',
+      question: 'Java 10+ 中最简洁阻止外部调用者通过 `getTags().add(...)` 修改内部状态的写法是？',
+      options: [
+        '把成员字段 `tags` 的修饰符从 `final` 改成 `static`',
+        '返回 `List.copyOf(this.tags)`',
+        '在 `getTags()` 方法签名上额外加上 `final` 修饰符',
+        '调用 `tags.toString()` 后再手动用逗号切分重新转回列表'
+      ],
+      answer: 1,
+      explain: '`final` 只保证 `tags` 变量不换新列表，不阻止向里面 `add()`！返回 `List.copyOf(this.tags)`（或 `Collections.unmodifiableList`）生成只读防御性拷贝彻底锁死内部状态。'
+    },
+    {
+      id: 'pro-drill-10',
+      level: '🔥 职场/数据高阶',
+      title: '硬核 10 · SQL LEFT JOIN 隐式退化排查',
+      goal: '产品经理要看「每个渠道的注册人数和本月付费订单数」（含 0 单新渠道），实习生写了：',
+      code: 'SELECT c.name, COUNT(o.id) AS paid_cnt\nFROM channels c\nLEFT JOIN orders o ON c.id = o.channel_id\nWHERE o.status = "PAID" AND o.created_at >= "2026-12-01"\nGROUP BY c.name;',
+      question: '上线后老板质问「为什么上个月刚开的新渠道完全没出现在报表里？」，正确改法是？',
+      options: [
+        '将第 3 行的 `LEFT JOIN` 改成 `RIGHT JOIN` 以优先展示订单状态',
+        '将 WHERE 里对右表 o 的过滤移入 ON ... AND ...',
+        '把第 1 行的 `COUNT(o.id)` 替换成 `COUNT(*)` 即可显示零单渠道',
+        '把第 4 行的 `o.status = "PAID"` 改成 `o.status LIKE "%PAID%"`'
+      ],
+      answer: 1,
+      explain: '当右表过滤写在 `WHERE` 里时，没订单产生 `NULL` 的新渠道在过滤阶段直接被整行扔掉了！把 `o.status` 和时间条件挪到 `ON` 后，新渠道才得以保留并统计为 0！'
+    }
+  ];
+  Data.PRO_DRILLS = Data.PRO_DRILLS.concat(LANG_DRILLS);
+
+  var LANG_ACHIEVEMENTS = [
+    { id: 'badge-pro-cpp', icon: '⚡', title: 'C/C++ 底层与竞赛先锋', desc: '通关 C/C++ Lv.3 BOSS 考核', ruleText: '通关 cpp-boss' },
+    { id: 'badge-pro-js', icon: '🟨', title: 'JS/TS 现代全栈达人', desc: '通关 JS/TS Lv.3 BOSS 考核', ruleText: '通关 js-boss' },
+    { id: 'badge-pro-java', icon: '☕', title: 'Java 企业级架构新星', desc: '通关 Java Lv.3 BOSS 考核', ruleText: '通关 java-boss' },
+    { id: 'badge-pro-sql', icon: '🗄️', title: 'SQL 数据洞察大师', desc: '通关 SQL Lv.3 BOSS 考核', ruleText: '通关 sql-boss' }
+  ];
+  Data.ACHIEVEMENTS = Data.ACHIEVEMENTS.concat(LANG_ACHIEVEMENTS);
+})(window);
+
+  </script>
+  <script>
+/* ==========================================================================
+   大学通关斩 UniQuest · International Exams & Certifications Sprint Center
+   Taiwan APCS, AP CS A, IELTS Academic, CSP-J/S & AWS/MOS Certifications
+   ========================================================================== */
+
+(function (global) {
+  'use strict';
+
+  var Data = global.UniQuestData;
+  if (!Data) return;
+
+  var EXAMS = [
+    /* ----------------------------------------------------------------------
+       1. 台湾 APCS 大学程式设计先修检测
+       ---------------------------------------------------------------------- */
+    {
+      id: 'apcs',
+      name: '台湾 APCS 检定',
+      shortName: 'APCS',
+      region: '🇹🇼 台湾',
+      icon: '🇹🇼',
+      accent: '#4f46e5',
+      tint: '#eef2ff',
+      tagline: '大学程式设计先修检测：观念题追踪 + 实作题 P1~P4 分级攻略，台湾资工系/电机系申请核心凭证',
+      scaleDesc: '观念题 1~5 级分 · 实作题 1~5 级分（4 级分以上为顶大资工核心门槛）',
+      visualId: 'exam-apcs-guide',
+      scoreBands: [
+        { minPct: 90, label: 'APCS 5 级分（满级顶标）', desc: '观念追踪精准且具备 P3/P4 演算法破题能力，稳达顶大资工标准！' },
+        { minPct: 72, label: 'APCS 4 级分（高标门槛）', desc: '基础题稳拿且前缀和/复杂度敏锐，已跨过多数重点大学 APCS 组门槛。' },
+        { minPct: 50, label: 'APCS 3 级分（均标实力）', desc: 'P1/P2 模拟与基础观念扎实，冲刺 4 级分需补强前缀和、二分与 DP。' },
+        { minPct: 25, label: 'APCS 2 级分（起步阶段）', desc: '建议先刷完 C/C++ Lv.1 指针与循环边界，再刷 APCS 高频词卡。' },
+        { minPct: 0, label: 'APCS 1 级分（萌新起步）', desc: '从 C/C++ 0.0 与条件循环开始打基础，刷 1 周即可冲上 3 级分！' }
+      ],
+      papers: [
+        {
+          id: 'apcs-concept',
+          title: 'APCS 观念题全真模拟（C/C++ 追踪与复杂度）',
+          subtitle: '聚焦官方最常考：递归呼叫栈、位元运算、传值/传址、二维阵列与短路求值',
+          durationMin: 20,
+          questions: [
+            {
+              id: 'apcs-c-q1',
+              type: 'code_output',
+              visualId: 'exam-apcs-guide',
+              badge: 'APCS 观念题 · 递归追踪',
+              prompt: 'APCS 观念题必考双分支递归追踪！执行下面程式调用 `g(5)` 最终输出数字是？',
+              filename: 'apcs_rec.c',
+              code: 'int g(int n) {\n    if (n <= 1) return 1;\n    if (n % 2 == 0) return g(n / 2) + 1;\n    return g(n - 1) + 2;\n}\n// cout << g(5);',
+              options: ['5', '6', '4', '7'],
+              answer: 0,
+              explain: '`g(5) = g(4)+2 = (g(2)+1)+2 = (g(1)+1)+1+2 = 1+1+1+2 = 5`。逐层代入写清返回值即可零失误！'
+            },
+            {
+              id: 'apcs-c-q2',
+              type: 'code_output',
+              badge: 'APCS 观念题 · 短路求值陷阱',
+              prompt: '利用 `&&` 与 `||` 的「短路求值」特性，下面 C 语言代码运行后打印 `a b` 的结果是？',
+              filename: 'short_circuit.c',
+              code: 'int a = 0, b = 5;\nint res = (a++ && ++b) || (b += 2);\nprintf("%d %d", a, b);',
+              options: ['1 8', '1 7', '0 7', '1 6'],
+              answer: 1,
+              explain: '`a++` 先取旧值 `0`（假），因此 `&&` 右边的 `++b` 直接被跳过不执行！`a` 变成 `1`，接着算 `||` 右侧 `b += 2` 使 `b` 变成 `7`！'
+            },
+            {
+              id: 'apcs-c-q3',
+              type: 'code_output',
+              badge: 'APCS 观念题 · 位元运算',
+              prompt: 'APCS 常考用位元运算判断奇偶与二次幂，下面算式的十进制输出是？',
+              filename: 'bitwise.c',
+              code: 'int x = 12; // 二进制 1100\nint y = 10; // 二进制 1010\nprintf("%d %d", (x & y), (1 << 4));',
+              options: ['8 8', '8 16', '14 16', '2 32'],
+              answer: 1,
+              explain: '`1100 & 1010 = 1000`（十进制 `8`）；`1 << 4` 表示 `1` 往左移 4 位即 `2^4 = 16`！'
+            },
+            {
+              id: 'apcs-c-q4',
+              type: 'code_output',
+              badge: 'APCS 观念题 · 阵列索引嵌套',
+              prompt: '下面阵列把 `a[i]` 的输出当成下一层下标（套娃索引），打印结果是什么？',
+              filename: 'arr_chain.c',
+              code: 'int a[5] = {2, 4, 1, 0, 3};\nprintf("%d", a[a[a[2]]]);',
+              options: ['4', '3', '1', '0'],
+              answer: 1,
+              explain: '由内往外拆解：`a[2] = 1` → `a[1] = 4` → `a[4] = 3`！这类套娃下标题是历届 APCS 观念题常客。'
+            },
+            {
+              id: 'apcs-c-q5',
+              type: 'code_output',
+              badge: 'APCS 观念题 · 传值 vs 指标',
+              prompt: '观察参数分别传入指标 `*p` 与普通值 `y`，函数执行完回到 main 输出？',
+              filename: 'ptr_trace.c',
+              code: 'void calc(int *p, int y) {\n    *p = *p + y;\n    y = 99;\n}\nint main() {\n    int m = 10, n = 5;\n    calc(&m, n);\n    printf("%d %d", m, n);\n}',
+              options: ['15 99', '15 5', '10 5', '10 99'],
+              answer: 1,
+              explain: '`*p` 顺着 `&m` 地址修改了外面的 `m`（变成 `15`）；`y` 是传值副本，改 `y = 99` 对外面的 `n` 毫无影响（仍是 `5`）！'
+            },
+            {
+              id: 'apcs-c-q6',
+              type: 'choice',
+              badge: 'APCS 观念题 · 嵌套循环复杂度',
+              prompt: '外层 `for (i = 1; i <= n; i *= 2)`、内层 `for (j = 0; j < n; j++)`，这段双层循环的总时间复杂度为？',
+              options: ['O(n^2)', 'O(n log n)', 'O(n)', 'O(log n)'],
+              answer: 1,
+              explain: '外层每次乘 2 共跑 `log2(n)` 次，内层每次跑 `n` 次，乘起来就是 `O(n log n)`（并非一看到两层循环就是 O(n^2)！）。'
+            }
+          ]
+        },
+        {
+          id: 'apcs-impl',
+          title: 'APCS 实作题 P1~P4 分级攻略与代码填空',
+          subtitle: '模拟排序 P1 · 矩阵边界 P2 · 前缀和与 BFS P3 · 0/1 背包 DP P4',
+          durationMin: 30,
+          questions: [
+            {
+              id: 'apcs-i-q1',
+              type: 'choice',
+              badge: 'APCS 实作 P1~P2 策略',
+              prompt: '面对历届 APCS 实作第 2 题（如「矩阵旋转/翻转」或「数字路径模拟」），哪项实战习惯最能避免调试 40 分钟却爆数组边界？',
+              options: [
+                '把所有小函数全部塞进 200 行 main 里写在一起',
+                '画好坐标转移对照表后再写成独立函数',
+                '为了省空间直接把二维数组上下左右边界卡死不开余量',
+                '不写暴力模拟先去直接猜是否存在数学封闭解公式'
+              ],
+              answer: 1,
+              explain: 'APCS P2 矩阵旋转（`newA[c][R-1-r]`）与方向数组 `dr/dc` 把每一步写清成小函数并多开 2 格边界最稳！'
+            },
+            {
+              id: 'apcs-i-q2',
+              type: 'code_fill',
+              badge: 'APCS 实作 P3 · 前缀和 O(1) 区间求和',
+              prompt: '遇到 Q = 200,000 次询问区间 `[L, R]` 和，每次循环累加必超时！补全前缀和预处理 `pref[i]` 与 `O(1)` 查询式（下标从 1 开始）：',
+              filename: 'prefix_sum.cpp',
+              langLabel: 'C++ APCS P3',
+              template: 'pref[i] = pref[i - 1] + a[i];\nlong long query = pref[R] - pref[___0___];',
+              blanks: [
+                { accept: ['L - 1', 'L-1'], hint: '减去 L 左边的前缀和下标', placeholder: '减数下标' }
+              ],
+              wordBank: ['L - 1', 'L', 'L + 1', 'R - 1'],
+              explain: '`pref[R] - pref[L - 1]` 是 APCS 第 3 题提速核心公式（1 秒内处理几十万次区间查询，注意开 `long long`！）。'
+            },
+            {
+              id: 'apcs-i-q3',
+              type: 'code_fill',
+              badge: 'APCS 实作 P4 · 0/1 背包状态转移',
+              prompt: '冲刺 APCS 实作压轴第 4 题 4~5 级分，一维滚动数组 0/1 背包必须逆序枚举容量 `w` 并补全转移公式（物品重 `wt`、价值 `val`）：',
+              filename: 'knapsack.cpp',
+              langLabel: 'C++ DP P4',
+              template: 'for (int w = W; w >= wt; w--) {\n    dp[w] = max(dp[w], dp[___0___] + ___1___);\n}',
+              blanks: [
+                { accept: ['w - wt', 'w-wt'], hint: '放入当前物品前的剩余容量', placeholder: '前驱容量' },
+                { accept: ['val'], hint: '加上当前物品的价值', placeholder: '价值变量' }
+              ],
+              wordBank: ['w - wt', 'val', 'w + wt', 'wt'],
+              explain: '逆序遍历 `w = W` 到 `wt` 保证每件物品最多被选 1 次（正序则变成完全背包可无限选）；`dp[w] = max(不选, 选它: dp[w-wt]+val)`！'
+            },
+            {
+              id: 'apcs-i-q4',
+              type: 'choice',
+              badge: 'APCS 实作 P3 · 最短路选型',
+              prompt: '给定一个 N×M 网格迷宫（每走一格代价都是 1，有墙 `#` 阻挡），求从起点到终点的最少步数，应首选哪个算法？',
+              options: [
+                'DFS 深度优先搜索随便走一条路立刻返回',
+                'BFS 广度优先搜索（队列按层扩展）',
+                '暴力全排列所有空白格子的遍历顺序',
+                '只靠 sort() 对网格坐标从左上到右下排序'
+              ],
+              answer: 1,
+              explain: '无权图/网格求最少步数，BFS 第一次触达终点时天然保证是最短步数！别用 DFS 瞎搜（DFS 搜到往往不是最短且易超时）。'
+            },
+            {
+              id: 'apcs-i-q5',
+              type: 'debug_line',
+              badge: 'APCS 实作惨案 · 局部部分分丢失',
+              prompt: '明明思路全对，一交上 APCS 评测机前 60% 测资全 AC，后 40% 大测资却全错（WA），点击下面代码中导致隐蔽溢出的关键行：',
+              filename: 'apcs_p3.cpp',
+              langLabel: 'APCS Bug',
+              code: 'int n, k; cin >> n >> k;\nvector<int> a(n + 1, 0);\nfor (int i = 1; i <= n; i++) cin >> a[i];\nint ans = 0; // a[i] 最大 10^9, n 最大 10^5\nfor (int i = 1; i <= n; i++) ans += a[i];',
+              bugLine: 4,
+              options: [
+                '第 2 行 vector<int> 多开了 n+1 个元素占用过多内存',
+                '第 4 行 ans 用 int 加总十万个大数会溢出',
+                '第 3 行从下标 1 开始读入数组违背了 C++ 标准语法规范',
+                '第 1 行不能在同一行连续用 cin >> n >> k 读入两个整数'
+              ],
+              answer: 1,
+              explain: '「不开 long long 见祖宗」是 APCS 实作掉级分第一元凶！只要加总、前缀和、乘法可能破 20 亿，累加变量 `ans` 一律声明 `long long`！'
+            },
+            {
+              id: 'apcs-i-q6',
+              type: 'choice',
+              badge: 'APCS 实作考场时间策略',
+              prompt: '如果只剩最后 20 分钟且第 4 题正解需要复杂线段树没把握写完，APCS 最聪明的拿分策略是？',
+              options: [
+                '硬刚完全不熟悉的线段树直到考试结束铃响交白卷',
+                '先拿下 P4 的暴力/小数据子任务部分分',
+                '直接提前交卷节省电脑电力和考场时间',
+                '回头删掉第 1 题代码重新换一种更酷的写法'
+              ],
+              answer: 1,
+              explain: 'APCS 实作按子任务（Subtask）给分！哪怕不会满分正解，写一段暴力搜索或特殊性质通常就能白捡 20%~40% 分数，往往刚好把你推上 4 级分！'
+            }
+          ]
+        }
+      ]
+    },
+
+    /* ----------------------------------------------------------------------
+       2. 🇺🇸 AP Computer Science A
+       ---------------------------------------------------------------------- */
+    {
+      id: 'ap-csa',
+      name: 'AP CS A',
+      shortName: 'AP CSA',
+      region: '🇺🇸 美国',
+      icon: '🇺🇸',
+      accent: '#2563eb',
+      tint: '#eff6ff',
+      tagline: 'College Board 官方 Java 大学先修考试：满分 5 分可免修美国/海外名校大一 CS 学分',
+      scaleDesc: '1~5 分制（MCQ 40 题占 50% + FRQ 手写代码 4 大题占 50%）',
+      scoreBands: [
+        { minPct: 83, label: 'AP CS A 预测 5 分（满分可换名校学分）', desc: 'Java 细节、ArrayList 遍历坑与 OOP 多态掌握极稳！' },
+        { minPct: 67, label: 'AP CS A 预测 4 分（优秀达标）', desc: '具备大多数大学学分抵免资格，再巩固下 2D 数组边界即可冲 5 分。' },
+        { minPct: 50, label: 'AP CS A 预测 3 分（合格线）', desc: '核心逻辑过关，注意 String 不可变与整数截断题！' },
+        { minPct: 0, label: 'AP CS A 需巩固基础（1~2 分）', desc: '建议先通关左侧「☕ Java」0.0~1.2 再回来模考。' }
+      ],
+      papers: [
+        {
+          id: 'apcsa-mock',
+          title: 'AP CS A 必考真题核心模考卷',
+          subtitle: '覆盖 MCQ 经典陷阱：整数截断、String 不可变、ArrayList 删元素与继承多态',
+          durationMin: 20,
+          questions: [
+            {
+              id: 'apcsa-q1',
+              type: 'code_output',
+              badge: 'AP CS A Unit 1 · 类型强转坑',
+              prompt: 'College Board 每年必考的整数除法与括号优先级！表达式结果是？',
+              filename: 'Casting.java',
+              code: 'double ans = (double) (5 / 2) + 5 / 2.0;\nSystem.out.println(ans);',
+              options: ['5.0', '4.5', '4.0', '2.5'],
+              answer: 1,
+              explain: '`(5 / 2)` 先按整数相除得 `2`，再强转成 `2.0`；右半边 `5 / 2.0` 自动提升成 `2.5`；相加得 `4.5`！注意括号位置区别！'
+            },
+            {
+              id: 'apcsa-q2',
+              type: 'code_output',
+              badge: 'AP CS A Unit 2 · String 不可变性',
+              prompt: 'Java 的 String 是不可变（Immutable）对象！下面两句调用后打印出什么？',
+              filename: 'Strings.java',
+              code: 'String s = "college";\ns.toUpperCase();\nString sub = s.substring(1, 4);\nSystem.out.println(sub);',
+              options: ['OLL', 'oll', 'olle', 'COL'],
+              answer: 1,
+              explain: '第一，`s.toUpperCase()` 没重新赋值回给 `s`，所以 `s` 依然是小写 `"college"`；第二，`substring(1, 4)` 左闭右开取索引 `1, 2, 3` 即 `"oll"`！'
+            },
+            {
+              id: 'apcsa-q3',
+              type: 'code_fill',
+              badge: 'AP CS A Unit 7 · 修复 ArrayList 遍历删除',
+              prompt: '为了防止正序删除 `ArrayList` 时跳过紧邻的下一个元素，请在 FRQ 手写代码里补全最稳的「倒序遍历删除」下标边界：',
+              filename: 'ListRemove.java',
+              langLabel: 'AP CS A FRQ',
+              template: 'for (int i = list.size() - 1; i ___0___ 0; i___1___) {\n  if (list.get(i) < 0) list.remove(i);\n}',
+              blanks: [
+                { accept: ['>='], hint: '包含第 0 号元素的边界条件', placeholder: '比较符' },
+                { accept: ['--'], hint: '从尾部往 0 递减', placeholder: '步进' }
+              ],
+              wordBank: ['>=', '--', '>', '++', '<='],
+              explain: '倒序删元素只会让「已经检查过的右侧元素」左移，不会动到左侧尚未检查的元素！AP CS A FRQ 必拿分模板！'
+            },
+            {
+              id: 'apcsa-q4',
+              type: 'code_output',
+              visualId: 'code-java-oop',
+              badge: 'AP CS A Unit 9 · 继承与方法重写',
+              prompt: '下面 `Base b = new Sub(); b.act();` 调用时，会输出哪一串字符？',
+              filename: 'PolyTest.java',
+              code: 'class Base {\n  void act() { System.out.print("B"); step(); }\n  void step() { System.out.print("1"); }\n}\nclass Sub extends Base {\n  void step() { System.out.print("2"); }\n}\n// Base b = new Sub(); b.act();',
+              options: ['B1', 'B2', 'B', '编译失败'],
+              answer: 1,
+              explain: '极经典的 AP 压轴题：`Sub` 继承了 `act()`，但在 `act()` 内部调 `step()` 时会发生动态绑定——因为 `this` 真实身份是 `Sub`，所以打出了 `B2`！'
+            },
+            {
+              id: 'apcsa-q5',
+              type: 'choice',
+              badge: 'AP CS A Unit 8 · 二维数组行主序',
+              prompt: '在 Java 二维数组 `int[][] grid`（3 行 5 列）中，合法获取总列数的表达式是？',
+              options: ['grid.length', 'grid[0].length', 'grid.cols()', 'grid[0].size()'],
+              answer: 1,
+              explain: '`grid.length` 是行数（3），`grid[0].length` 才是第 0 行的列数（5）！注意数组用 `.length` 属性（无括号），`String` 用 `.length()`，`ArrayList` 用 `.size()`！'
+            },
+            {
+              id: 'apcsa-q6',
+              type: 'debug_line',
+              badge: 'AP CS A Unit 10 · 无限递归栈溢出',
+              prompt: '在追踪递归函数时，点击下面代码中会导致 `StackOverflowError` 死循环崩溃的缺陷行：',
+              filename: 'RecBug.java',
+              langLabel: 'Recursion Bug',
+              code: 'public static int mystery(int n) {\n    return n + mystery(n - 2);\n}\n// 调用 mystery(4)',
+              bugLine: 2,
+              options: [
+                '第 1 行方法名前面必须加 private 修饰符',
+                '第 2 行缺少终止基准条件（Base Case）',
+                '第 4 行传入偶数 4 导致无法在 Java 栈上分配内存',
+                '第 1 行声明返回类型为 int 不能用来接收加法结果'
+              ],
+              answer: 1,
+              explain: '缺少 `if (n <= 0) return 0;` 基准终止条件！哪怕是 AP CS A 写 FRQ 递归题，忘记写 Base Case 也会扣分。'
+            }
+          ]
+        }
+      ]
+    },
+
+    /* ----------------------------------------------------------------------
+       3. 🇬🇧 IELTS 雅思学术核心冲刺（百词斩经典模式）
+       ---------------------------------------------------------------------- */
+    {
+      id: 'ielts',
+      name: 'IELTS 雅思',
+      shortName: 'IELTS',
+      region: '🇬🇧 国际留学',
+      icon: '🇬🇧',
+      accent: '#be185d',
+      tint: '#fdf2f8',
+      tagline: '复刻百词斩雅思核心同义替换、阅读 TRUE/FALSE/NOT GIVEN 铁律与 Task 1/2 学术高分表达',
+      scaleDesc: 'Band 4.0 ~ 9.0（英澳名校常见门槛 Total 6.5 / 7.0）',
+      scoreBands: [
+        { minPct: 95, label: '预测 Band 8.0+（冲击牛剑藤校语言线）', desc: '学术同义替换与逻辑辨析炉火纯青！' },
+        { minPct: 80, label: '预测 Band 7.5（顶尖留学优异线）', desc: '阅读逻辑严密，Task 1/2 用词地道具学术质感。' },
+        { minPct: 65, label: '预测 Band 7.0（主流硕博无忧线）', desc: '核心词汇与同义改写稳拿，注意极值词绝对化陷阱即可突破 7.5！' },
+        { minPct: 45, label: '预测 Band 6.5（达标冲刺线）', desc: '建议先刷完「IELTS 百词斩词库」8 张高频对比卡巩固替换词。' },
+        { minPct: 0, label: '预测 Band 5.5（筑基阶段）', desc: '从区分 FALSE 与 NOT GIVEN 及基础图表动词开始积累！' }
+      ],
+      papers: [
+        {
+          id: 'ielts-mock',
+          title: '雅思阅读同义替换 & 写作 Band 7.5+ 冲刺卷',
+          subtitle: '高频同义改写 · FALSE vs NOT GIVEN 逻辑核验 · Task 1 动态图表 & Task 2 学术升级',
+          durationMin: 15,
+          questions: [
+            {
+              id: 'ielts-q1',
+              type: 'choice',
+              badge: 'IELTS Reading · 同义替换 (Paraphrase)',
+              prompt: '雅思阅读原文写 `"measures taken to alleviate urban traffic congestion"`，选项中哪个动词最精准同义替换 `alleviate`（缓解、减轻）？',
+              options: ['exacerbate', 'mitigate', 'proliferate', 'substantiate'],
+              answer: 1,
+              explain: '`alleviate / mitigate / ease` 是雅思阅读/写作三兄弟（缓解减轻）；`exacerbate` 恰恰相反（恶化）；`proliferate` 是激增；`substantiate` 是证实。'
+            },
+            {
+              id: 'ielts-q2',
+              type: 'choice',
+              badge: 'IELTS Reading · FALSE vs NOT GIVEN 铁律',
+              prompt: '原文："The new vaccine underwent clinical trials in three European hospitals in 2024."\n题干："The vaccine proved to be more effective than traditional treatments." 请判别：',
+              options: ['TRUE', 'FALSE', 'NOT GIVEN', '无法作答'],
+              answer: 2,
+              explain: '千万别脑补！原文只说了"2024年在三家医院做临床试验"，**根本未提**与传统疗法比谁更有效，既没肯定也没否定，必选 `NOT GIVEN`！'
+            },
+            {
+              id: 'ielts-q3',
+              type: 'code_fill',
+              badge: 'IELTS Writing Task 1 · 动态图表高分填空',
+              prompt: '把小作文流水账 `"go down fast"` 和 `"go up and down"` 升级为 Band 7.5+ 地道趋势词（注意时态用过去式）：',
+              filename: 'task1_chart.txt',
+              langLabel: 'IELTS Task 1',
+              template: 'Sales ___0___ sharply from $80M to $12M in 2021,\nand then ___1___ unpredictably between $15M and $28M.',
+              blanks: [
+                { accept: ['plummeted', 'plunged'], hint: '暴跌的过去式 (p开头)', placeholder: '暴跌(过去式)' },
+                { accept: ['fluctuated'], hint: '波动起伏的过去式 (f开头)', placeholder: '波动(过去式)' }
+              ],
+              wordBank: ['plummeted', 'fluctuated', 'soared', 'stagnated', 'decreased'],
+              explain: 'Task 1 评分拉分利器：暴跌用 `plummeted / plunged`，暴涨用 `soared / surged`，波动用 `fluctuated`，平稳用 `remained plateaued / stagnant`。'
+            },
+            {
+              id: 'ielts-q4',
+              type: 'diagnose',
+              badge: 'IELTS Writing Task 2 · 学术表达升格',
+              prompt: '写大作文论点时，右边 Band 8.0 学术句比左边中式低分句赢在哪里？',
+              badLabel: 'Band 5.5 常见中式口语',
+              badText: 'Nowadays, more and more people think AI is very important and good for our life.',
+              goodLabel: 'Band 8.0 学术精准表达',
+              goodText: 'Artificial intelligence has become ubiquitous, substantially enhancing productivity across modern industries.',
+              options: [
+                '用 ubiquitous 与具象动词取代空泛形容词',
+                '右边故意把人工智能全称拼写出来仅仅为了凑足总字数',
+                '右边完全删掉了连词所以更符合英文口语交谈习惯',
+                '左边使用了 Nowadays 属于雅思官方明令禁止的词汇'
+              ],
+              answer: 0,
+              explain: 'Task 2 拿 7+ 切忌空喊 `"very important and good"`，要用 `ubiquitous`（无处不在）+ 具体收益（`enhancing productivity`）精准落地！'
+            },
+            {
+              id: 'ielts-q5',
+              type: 'choice',
+              badge: 'IELTS Reading · 极值词警报',
+              prompt: '阅读判断题题干出现 `"exclusively / solely / all / impossible"`（唯一/全部/绝无可能），而原文通常用 `"mainly / in many cases / rarely"`，这类题最常对应什么答案？',
+              options: [
+                'FALSE（题干绝对化与原文温和表述矛盾）',
+                'TRUE（只要意思大致差不多就可以直接判对，不用逐字对照限定副词）',
+                'NOT GIVEN（凡是看到绝对词一律判未提及）',
+                '必须去前一段寻找相反例证否则无法判断'
+              ],
+              answer: 0,
+              explain: '雅思出题组经典套路：原文写 "mainly" 或 "often"，题干偷换成 "only / solely / all"，两者直接构成逻辑矛盾，判 `FALSE`！'
+            },
+            {
+              id: 'ielts-q6',
+              type: 'choice',
+              badge: 'IELTS Listening · 转折词反杀陷阱',
+              prompt: '听力 Part 1/3 听到："We originally scheduled the seminar for Tuesday morning, though due to lab maintenance we ended up shifting it to Thursday afternoon." 最终时间是？',
+              options: ['Tuesday morning', 'Thursday afternoon', 'Tuesday afternoon', '实验室维修取消'],
+              answer: 1,
+              explain: '雅思听力经典「先说干扰项再反水」套路！听到 `originally / used to` 别急着锁死，盯紧 `though / however / actually` 后面的终极答案 `Thursday afternoon`！'
+            }
+          ]
+        }
+      ]
+    },
+
+    /* ----------------------------------------------------------------------
+       4. 🏅 CSP-J/S & 蓝桥杯 / ICPC 算法竞赛
+       ---------------------------------------------------------------------- */
+    {
+      id: 'csp',
+      name: 'CSP / 算法竞赛',
+      shortName: 'CSP/竞赛',
+      region: '🇨🇳 权威竞赛',
+      icon: '🏅',
+      accent: '#7c3aed',
+      tint: '#f3e8ff',
+      tagline: 'CCF CSP-J/S 初赛笔试、蓝桥杯与 ICPC 核心数据结构（栈/二叉树/并查集/贪心）',
+      scaleDesc: 'CCF CSP 初赛稳过线 & 蓝桥杯/复赛拿奖必备核心模型',
+      scoreBands: [
+        { minPct: 83, label: '竞赛一等奖冲刺水准', desc: '二叉树还原、出栈合法性与并查集路径压缩全部稳拿！' },
+        { minPct: 65, label: 'CSP 初赛稳过 / 省二水准', desc: '数据结构基石扎实，继续补充动态规划与图论题即可冲省一。' },
+        { minPct: 45, label: '省三 / 鼓励奖水准', desc: '先把进制转换、时间复杂度估算和栈模拟弄通！' },
+        { minPct: 0, label: '竞赛起步阶段', desc: '建议先学完「⚡ C/C++」1.1~2.2 单元再回来练手。' }
+      ],
+      papers: [
+        {
+          id: 'csp-mock',
+          title: 'CSP-J/S 初赛核心与高频算法结构模考',
+          subtitle: '进制转换 · 栈序列 · 前序中序求后序 · 并查集路径压缩 · 贪心区间',
+          durationMin: 20,
+          questions: [
+            {
+              id: 'csp-q1',
+              type: 'choice',
+              badge: 'CSP 初赛必考 · 进制转换',
+              prompt: '十六进制数 `(2F)16` 转换成十进制整数是多少？',
+              options: ['35', '47', '46', '52'],
+              answer: 1,
+              explain: '十六进制 `F` 代表 `15`，按位权展开：`2 × 16 + 15 × 1 = 32 + 15 = 47`！'
+            },
+            {
+              id: 'csp-q2',
+              type: 'choice',
+              badge: 'CSP / 408 必考 · 合法出栈序列',
+              prompt: '入栈顺序依次为 `1, 2, 3, 4`（入栈中途可随时出栈），下面哪个出栈序列是不可能出现的？',
+              options: ['2, 1, 4, 3', '3, 2, 1, 4', '4, 1, 2, 3', '1, 3, 2, 4'],
+              answer: 2,
+              explain: '`4` 要第一个出栈，说明 `1, 2, 3, 4` 必须全部在栈里叠好（栈顶是 `4`），接下来出栈顺序只能是 `4, 3, 2, 1`，绝不可能先吐出栈底的 `1`！'
+            },
+            {
+              id: 'csp-q3',
+              type: 'choice',
+              badge: 'CSP 初赛必考 · 二叉树遍历还原',
+              prompt: '已知一棵二叉树的前序遍历是 `ABDECF`，中序遍历是 `DBEAFC`，它的后序遍历是什么？',
+              options: ['DEBFCA', 'DEFBCA', 'DBEFCA', 'ABDECF'],
+              answer: 0,
+              explain: '前序首字母 `A` 为根 → 中序被 `A` 切出左子树 `DBE`（后序 `DEB`）和右子树 `FC`（根 `F`、右叶？中序 `FC` 配前序 `CF` → 根 `C` 左 `F`，后序 `FC`）→ 总后序 `DEB + FC + A = DEBFCA`！'
+            },
+            {
+              id: 'csp-q4',
+              type: 'code_fill',
+              badge: '复赛高频模板 · 并查集路径压缩',
+              prompt: '补全算法竞赛最省代码的「并查集 find() 路径压缩」函数，把整条链直接挂到祖宗根节点下：',
+              filename: 'dsu.cpp',
+              langLabel: 'Algorithm',
+              template: 'int find(int x) {\n  if (fa[x] ___0___ x) return x;\n  return fa[x] = ___1___(fa[x]);\n}',
+              blanks: [
+                { accept: ['=='], hint: '当自己是根节点时直接返回', placeholder: '判断符' },
+                { accept: ['find'], hint: '递归向上寻找祖宗节点并顺路赋给 fa[x]', placeholder: '函数名' }
+              ],
+              wordBank: ['==', 'find', '!=', 'union', 'merge'],
+              explain: '短短 2 行实现路径压缩（近似 `O(1)` 均摊查询），是判断图连通块、最小生成树 Kruskal 的万能底座！'
+            },
+            {
+              id: 'csp-q5',
+              type: 'choice',
+              badge: '蓝桥杯 / ICPC · 贪心策略',
+              prompt: '有 N 场讲座各自给出开始与结束时间 `[start, end]`，只能在同一时间听一场，想听尽量多场讲座，贪心排序依据应该是？',
+              options: [
+                '按开始时间 `start` 从早到晚排序',
+                '按结束时间 `end` 从早到晚排序',
+                '按讲座持续时长 `end - start` 从短到长排序',
+                '按讲座名称首字母从 A 到 Z 排序'
+              ],
+              answer: 1,
+              explain: '越早结束就能越早腾出空闲时间接下一场！按「结束时间升序」排完贪心选最早结束且不冲突的即可拿到理论最优解。'
+            },
+            {
+              id: 'csp-q6',
+              type: 'choice',
+              badge: '竞赛防爆栈与时间估算',
+              prompt: '现代 OI/ICPC 评测机 1 秒大约能运行 `10^8` 次简单运算。若 `N = 2000`，下面哪个复杂度在 1 秒内可以稳过？',
+              options: ['O(2^N)', 'O(N^2)', 'O(N^3)', 'O(N!)'],
+              answer: 1,
+              explain: '`2000^2 = 4 × 10^6`，远小于 `10^8` 稳稳 AC；而 `2000^3 = 8 × 10^9` 直接爆超时几十倍！'
+            }
+          ]
+        }
+      ]
+    },
+
+    /* ----------------------------------------------------------------------
+       5. ☁️ 国际职场 IT 认证（AWS Cloud Practitioner + MOS Office）
+       ---------------------------------------------------------------------- */
+    {
+      id: 'it-cert',
+      name: 'AWS / MOS 认证',
+      shortName: 'IT认证',
+      region: '☁️ 国际职场',
+      icon: '☁️',
+      accent: '#ea580c',
+      tint: '#fff7ed',
+      tagline: '亚马逊 AWS 云从业者 (CLF-C02) 架构常识 + 微软 Microsoft Office Specialist (MOS) 专家实操',
+      scaleDesc: 'AWS 700/1000 分及格 · MOS 700/1000 分（国际企业极高认可度简历加分项）',
+      scoreBands: [
+        { minPct: 83, label: '认证预测 900+ 分（高分拿证）', desc: '云架构职责边界与 Office 实操路径无懈可击，可放心约考！' },
+        { minPct: 67, label: '认证预测 760 分（稳过 700 及格线）', desc: '核心考点掌握稳固，继续刷熟 IAM 安全与透视表多维统计！' },
+        { minPct: 45, label: '认证预测 640 分（临门一脚）', desc: '区分 S3/EC2/Lambda 及补一补 Word/Excel 实操模拟题即可稳过。' },
+        { minPct: 0, label: '认证筑基阶段', desc: '建议先刷「IT 认证百词斩卡片」认识云计算核心服务！' }
+      ],
+      papers: [
+        {
+          id: 'itcert-mock',
+          title: 'AWS 云从业者 + MOS 办公专家联合模考',
+          subtitle: '责任共担模型 · EC2/S3/Lambda · IAM 安全 · MOS Excel/Word 实操台验证',
+          durationMin: 15,
+          questions: [
+            {
+              id: 'it-q1',
+              type: 'choice',
+              badge: 'AWS CLF-C02 · 责任共担模型',
+              prompt: '在 AWS 责任共担模型（Shared Responsibility Model）中，哪一项安全工作由「客户自己」而非 AWS 负责？',
+              options: [
+                '云数据中心机房物理门禁与保安监控',
+                '客户数据加密与 IAM 权限配置',
+                '更换机柜里损坏的物理硬盘和交换机',
+                '底层的虚拟化宿主机 Hypervisor 补丁维护'
+              ],
+              answer: 1,
+              explain: '经典口诀：**AWS 负责云本身的安全**（机房、硬件、Hypervisor）；**客户负责云内部的安全**（数据加密、操作系统补丁、IAM 账号密码）！'
+            },
+            {
+              id: 'it-q2',
+              type: 'choice',
+              badge: 'AWS 核心服务选型',
+              prompt: '需要保存用户上传的 100 万张照片和 PDF 合同（高持久性对象存储、按实际用多少 GB 付费、无需管服务器），应选哪项 AWS 服务？',
+              options: ['Amazon EC2', 'Amazon S3', 'Amazon RDS', 'AWS Direct Connect'],
+              answer: 1,
+              explain: 'Amazon S3（Simple Storage Service）是全球最经典的对象存储，提供 11 个 9（99.999999999%）的数据持久性；EC2 是云主机虚拟机，RDS 是关系型数据库。'
+            },
+            {
+              id: 'it-q3',
+              type: 'choice',
+              badge: 'AWS IAM 安全铁律',
+              prompt: '刚注册好一个新的 AWS 云账号准备让团队研发开始协作，最紧迫的安全最佳实践组合是？',
+              options: [
+                '把根账号 Root 密码发进团队微信群方便大家随时共同登录',
+                'Root 启用 MFA 并建独立最小权限 IAM 用户',
+                '直接为所有实习生账号一键分配 AdministratorAccess 最高管理员权限',
+                '把 AccessKey 硬编码写进公开 GitHub 仓库代码里方便部署'
+              ],
+              answer: 1,
+              explain: '永远锁定并给 Root 账号开 MFA（双因素认证），日常工作按「最小权限原则」给每位成员建独立 IAM 子账号！'
+            },
+            {
+              id: 'it-q4',
+              type: 'choice',
+              badge: 'Serverless 无服务器架构',
+              prompt: '只有当用户上传图片的那一瞬间才触发缩放代码，平时 99% 时间没人访问不想白付云服务器开机费，应该用什么计算服务？',
+              options: ['长期租用高配 EC2 云服务器包年包月', 'AWS Lambda', 'Amazon EBS 块存储卷', '自建机房物理主机'],
+              answer: 1,
+              explain: 'AWS Lambda 是典型的 Serverless FaaS（函数即服务）：有请求事件来时才拉起运行、按调用次数和毫秒精确计费，闲时零费用！'
+            },
+            {
+              id: 'it-q5',
+              type: 'office_action',
+              officeApp: 'excel',
+              docName: 'MOS_Exam_Task.xlsx',
+              badge: 'MOS Excel 专家实操模拟',
+              prompt: 'MOS 考题要求：在右侧空白表一键建立「按地区与品类交叉统计总销量」的动态汇总报表，请在模拟功能区执行：',
+              defaultTab: 'home',
+              hintTab: 'insert',
+              tabs: [
+                {
+                  id: 'home',
+                  label: '开始',
+                  actions: [
+                    { id: 'sort_asc', label: 'A→Z 升序' },
+                    { id: 'cond_fmt', label: '🎨 条件格式' }
+                  ]
+                },
+                {
+                  id: 'insert',
+                  label: '插入',
+                  actions: [
+                    { id: 'pivot_tbl', label: '📊 数据透视表' },
+                    { id: 'pie_chart', label: '🥧 插入饼图' }
+                  ]
+                },
+                {
+                  id: 'data',
+                  label: '数据',
+                  actions: [
+                    { id: 'rm_dup', label: '🧹 删除重复项' }
+                  ]
+                }
+              ],
+              taskPreview: '工作表：Sales_2026（已选中 A1 单元格，表结构规范无合并单元格）',
+              expectedSteps: ['pivot_tbl'],
+              hint: '切到「插入」菜单，点击最左边的核心报表工具「数据透视表」！',
+              explain: 'MOS Excel Expert 高频得分点：插入数据透视表 → 按考点拖动行/列/值字段 → 设置值显示格式或插入切片器联动！'
+            },
+            {
+              id: 'it-q6',
+              type: 'office_action',
+              officeApp: 'word',
+              docName: 'MOS_Word_Report.docx',
+              badge: 'MOS Word 专家实操模拟',
+              prompt: 'MOS 考题要求：将这份多章节报告正文与封面彻底隔开（以便封面不显示页码、正文从 1 重新编号），请在功能区插入正确分隔符：',
+              defaultTab: 'home',
+              hintTab: 'layout',
+              tabs: [
+                {
+                  id: 'home',
+                  label: '开始',
+                  actions: [
+                    { id: 'show_para', label: '¶ 显示编辑标记' },
+                    { id: 'style_h1', label: 'H1 标题 1' }
+                  ]
+                },
+                {
+                  id: 'insert',
+                  label: '插入',
+                  actions: [
+                    { id: 'page_brk', label: '📄 分页符' }
+                  ]
+                },
+                {
+                  id: 'layout',
+                  label: '布局',
+                  actions: [
+                    { id: 'next_sec', label: '✂️ 分隔符 → 下一页分节符' },
+                    { id: 'margin_nar', label: '📏 窄页边距' }
+                  ]
+                }
+              ],
+              taskPreview: '光标位于第 1 页封面末尾，后续要求第 2 页正文拥有独立页脚页码（从 1 开始）',
+              expectedSteps: ['next_sec'],
+              hint: '注意区别！「插入→分页符」没法隔开页码，请切到「布局」菜单选「分隔符 → 下一页分节符」！',
+              explain: 'MOS Word 考核极爱区分「分页符（只管换页）」和「布局 → 下一页分节符（隔断页眉页脚与纸张方向）」！'
+            }
+          ]
+        }
+      ]
+    }
+  ];
+
+  /* ------------------------------------------------------------------------
+     34 Exam Sprint Flashcards (Baicizhan-IELTS Style Cards)
+     subjectId: 'exam', level: 'exam', examId: 'apcs' | 'ap-csa' | 'ielts' | 'csp' | 'it-cert'
+     ---------------------------------------------------------------------- */
+  var EXAM_FLASHCARDS = [
+    // APCS (8 cards)
+    {
+      id: 'fc-exam-apcs-1', level: 'exam', examId: 'apcs', subjectId: 'exam', subjectLabel: 'APCS 冲刺',
+      term: 'APCS 观念题：递归追踪手画栈',
+      subtitle: '自顶向下展开算式，遇到基准值再逐层向上回代',
+      scenarioTitle: '考场失分点：心算 5 层递归，正负号与余数算着算着就乱了',
+      badLabel: '纯靠脑子默念回推 f(5)',
+      badDemo: '算到第 3 层忘了外面还有 `+ 2`，5 分稳拿题白白送掉！',
+      goodLabel: '草稿纸一行一行写清：`f(5) = f(4) + 2 = ...`',
+      goodDemo: '画到 Base Case `f(1) = 1` 后反代回去，100% 拿分！',
+      backTitle: '若遇到两分支递归 `f(n-1) + f(n-2)`',
+      backDesc: '直接画简单树状图，并记住常见 `f(1..6)` 的结果避免重复展开浪费时间。',
+      backExample: 'f(5) -> f(4)+2 -> f(2)+1+2 -> f(1)+1+1+2 = 5'
+    },
+    {
+      id: 'fc-exam-apcs-2', level: 'exam', examId: 'apcs', subjectId: 'exam', subjectLabel: 'APCS 冲刺',
+      term: 'APCS 观念题：短路求值 && 与 ||',
+      subtitle: '左边已决定胜负时，右边表达式（包括 ++b）根本不会执行！',
+      scenarioTitle: '题目出现 `(a++ && ++b)` 且初始 `a = 0`',
+      badLabel: '以为前后两边的 `a++` 和 `++b` 都会自增 1',
+      badDemo: '选出错误的 `a=1, b=6` 落入命题陷阱！',
+      goodLabel: '`a++` 先拿旧值 0 判定为假，&& 右侧整段直接短路跳过！',
+      goodDemo: '准确得出 `a=1, b=5` 不被诱导！',
+      backTitle: '同理适用 `true || ++b`',
+      backDesc: '只要 `||` 左边已经为真，右侧的 `++b` 或函数调用同样不会执行！',
+      backExample: 'int x = 1, y = 0; if (x || y++) -> y 依然是 0'
+    },
+    {
+      id: 'fc-exam-apcs-3', level: 'exam', examId: 'apcs', subjectId: 'exam', subjectLabel: 'APCS 冲刺',
+      term: 'APCS 观念题：指标 *p 与传参考 &x',
+      subtitle: '传值不改外部本尊，传 & 引用或 * 指标直接改原变量',
+      scenarioTitle: '函数里对形参做了 `x += 10`，回到 main() 印出来到底变没变？',
+      badLabel: '分不清函数声明里的 `&` 与表达式里的 `&`',
+      badDemo: '以为所有函数改完参数都会同步修改外面的变量。',
+      goodLabel: '看参数签名：只有 `int &r` 或 `int *p`（配 `&m` 传入）才会改到原值！',
+      goodDemo: '1 秒锁定哪些变量真被更新。',
+      backTitle: '小提醒：C 语言的数组名本身就是首地址',
+      backDesc: '如果函数参数是 `int arr[]` 并修改 `arr[0] = 9`，外面的数组同样会被改掉！',
+      backExample: 'void f(int *p, int y) { *p = 9; y = 9; } // 只改了外部 *p'
+    },
+    {
+      id: 'fc-exam-apcs-4', level: 'exam', examId: 'apcs', subjectId: 'exam', subjectLabel: 'APCS 冲刺',
+      term: 'APCS 实作 P2：二维矩阵旋转与方向数组',
+      subtitle: '顺时针转 90 度：newA[c][R-1-r] = A[r][c]',
+      scenarioTitle: 'APCS 经典第 2 题「矩阵转换」与网格路径模拟',
+      badLabel: '手忙脚乱直接原地覆盖 A[r][c] 把后面要读的元素踩掉',
+      badDemo: '转完前一半后一半全变成重复脏数字！',
+      goodLabel: '另外开一个临时矩阵 B 接住转换结果，再用方向数组 `dr[4]/dc[4]` 模拟走法',
+      goodDemo: '逻辑直观清晰，零覆盖错误！',
+      backTitle: '上下/左右/对角线走法必写常量表',
+      backDesc: 'int dr[4] = {-1, 0, 1, 0}, dc[4] = {0, 1, 0, -1}; 转向只用 `(dir + 1) % 4`！',
+      backExample: 'nr = r + dr[d]; nc = c + dc[d];'
+    },
+    {
+      id: 'fc-exam-apcs-5', level: 'exam', examId: 'apcs', subjectId: 'exam', subjectLabel: 'APCS 冲刺',
+      term: 'APCS 实作 P3：前缀和 + 差分数组',
+      subtitle: '把 O(N*Q) 区间加减与求和一秒降成 O(N + Q) 稳拿 4 级分',
+      scenarioTitle: '给 20 万次区间 [L, R] 查询总和，或者 20 万次区间集体加 v',
+      badLabel: '每次查询都写一层 `for (i = L; i <= R; i++)` 累加',
+      badDemo: '20万 × 20万 = 4×10^10 直接 TLE 超时丢 60% 分数！',
+      goodLabel: '预处理 `pref[i] = pref[i-1] + a[i]`，查询直接 `pref[R] - pref[L-1]`',
+      goodDemo: '每次查询严格 O(1) 完成，轻松破关！',
+      backTitle: '区间修改用「差分」`diff[L] += v; diff[R+1] -= v;`',
+      backDesc: '所有修改记完账后，对差分数组做一遍前缀和就能还原出最终数组！',
+      backExample: 'long long ans = pref[R] - pref[L - 1];'
+    },
+    {
+      id: 'fc-exam-apcs-6', level: 'exam', examId: 'apcs', subjectId: 'exam', subjectLabel: 'APCS 冲刺',
+      term: 'APCS 实作 P3/P4：BFS 队列与 0/1 背包 DP',
+      subtitle: '无权最短路无脑用 BFS；有限选取最大值用逆序背包 DP',
+      scenarioTitle: '冲击 APCS 实作 4~5 级分的两大常驻演算法武器',
+      badLabel: '求迷宫最少步数拿 DFS 递归乱搜；0/1 背包写正序循环',
+      badDemo: 'DFS 不仅慢而且第一次走到终点不一定最短；正序背包同一件物品被狂拿多次！',
+      goodLabel: 'queue<pair<int,int>> 做 BFS 找最少步数；背包内层 `for(w=W; w>=wt; w--)` 倒着推',
+      goodDemo: '代码不超 25 行，直接啃下 P3 满分与 P4 核心分数！',
+      backTitle: 'BFS 记得入队那一刻就标 `vis[nr][nc] = 1`',
+      backDesc: '千万别等出队时才标已访问，否则同一个格子会被重复塞进队列爆内存！',
+      backExample: 'dp[w] = max(dp[w], dp[w - wt] + val);'
+    },
+    {
+      id: 'fc-exam-apcs-7', level: 'exam', examId: 'apcs', subjectId: 'exam', subjectLabel: 'APCS 冲刺',
+      term: 'APCS 考场保命：Subtask 部分分与 long long',
+      subtitle: '不放弃 P3/P4 的小规模子任务！全局数字合计记得用 long long',
+      scenarioTitle: '距离满分算法还差一步，但题面写着「20% 测资 N <= 20」',
+      badLabel: '干脆不写 P4，或者全篇 int 写到底',
+      badDemo: '本来凑够 3.5~4 级分的 25 分子任务白白丢掉，大数据也跟着溢出错光！',
+      goodLabel: '用 `if (n <= 20)` 分支先稳收小测资暴力分 + 累加/前缀和必用 `long long`',
+      goodDemo: '每多捡 30 分部分分，总级分往往直接跳升 1 个档位！',
+      backTitle: '记得检查 P1 是否完全没遗漏极端样例',
+      backDesc: '比如 N = 1、全部数字相等、包含负数或 0 等边界测资。',
+      backExample: 'typedef long long ll; // 全局简化写法'
+    },
+    {
+      id: 'fc-exam-apcs-8', level: 'exam', examId: 'apcs', subjectId: 'exam', subjectLabel: 'APCS 冲刺',
+      term: 'APCS 观念题：位元掩码 `x & 1` 与 `x ^ x = 0`',
+      subtitle: '高效判断奇偶、成对消去落单元素',
+      scenarioTitle: '观念题出现异或 `^` 或左移 `<<` 右移 `>>`',
+      badLabel: '直接按普通乘方符号算 `2 ^ 3 = 8`',
+      badDemo: '在 C/C++ 里 `^` 是按位异或！`2 ^ 3` 结果是 `1` 不是 `8`！',
+      goodLabel: '异或口诀：相同为 0、不同为 1（任何数和自己异或都是 0）',
+      goodDemo: '秒算位元题且能直接 O(N) 找出数组中唯一落单数字！',
+      backTitle: '常见快速等价变换',
+      backDesc: '`x << k` 等于 `x * 2^k`；`(x >> k) & 1` 可取出二进制第 k 位是 0 还是 1。',
+      backExample: 'if (x & 1) // 判定 x 是奇数'
+    },
+
+    // AP CS A (6 cards)
+    {
+      id: 'fc-exam-apcsa-1', level: 'exam', examId: 'ap-csa', subjectId: 'exam', subjectLabel: 'AP CS A',
+      term: 'AP CS A：整数除法与强转优先级',
+      subtitle: '(double)(5 / 2) 得 2.0，(double)5 / 2 才得 2.5',
+      scenarioTitle: 'Unit 1 MCQ 必考 2~3 道强转括号陷阱',
+      badLabel: '看到前面写了 `(double)` 就以为整式自动变小数 2.5',
+      badDemo: '括号先算里面整数 `5 / 2 = 2`，强转时小数早就被砍掉了！',
+      goodLabel: '先算最内层括号再套强转；至少一个操作数是 double 才会做小数除法',
+      goodDemo: '准确避开 `(int)(a / b)` 与 `(double)(a / b)` 失分坑。',
+      backTitle: '负数往零截断，四舍五入陷阱！',
+      backDesc: '正数四舍五入写 `(int)(x + 0.5)`，若是负数四舍五入则需写 `(int)(x - 0.5)`！',
+      backExample: '(int)(-2.6 - 0.5) == -3'
+    },
+    {
+      id: 'fc-exam-apcsa-2', level: 'exam', examId: 'ap-csa', subjectId: 'exam', subjectLabel: 'AP CS A',
+      term: 'AP CS A：String 不可变 & substring(a, b)',
+      subtitle: '不重新赋值原串不变；substring(a, b) 左闭右开且 substring(n) 到末尾',
+      scenarioTitle: 'FRQ 写单词截取拼接与 MCQ 追踪字符串变换',
+      badLabel: '直接写 s.toUpperCase(); 忘记写 s = s.toUpperCase();',
+      badDemo: '后续打印 s 依然保持原样，FRQ 直接扣过程分！',
+      goodLabel: '任何 String 修改方法必须用新变量接住返回值：`s = s.substring(1, 3);`',
+      goodDemo: '顺带牢记 `a.compareTo(b) < 0` 表示 `a` 字典序在 `b` 前面！',
+      backTitle: '小心 substring 只有一个参数时不报错的边界',
+      backDesc: '`s.substring(s.length())` 会合法地返回空串 `""`，不会越界！但 `s.length() + 1` 会炸。',
+      backExample: '"cat".substring(1, 3) // "at"'
+    },
+    {
+      id: 'fc-exam-apcsa-3', level: 'exam', examId: 'ap-csa', subjectId: 'exam', subjectLabel: 'AP CS A',
+      term: 'AP CS A：ArrayList 遍历 remove() 必错题',
+      subtitle: '正序删元素后尺寸缩水、后续元素左移，必须倒序或 i--',
+      scenarioTitle: 'FRQ 第 3 大题必有一问考 ArrayList 筛选清理',
+      badLabel: '用增强 `for (Type x : list)` 或不带 `i--` 的正序循环去删',
+      badDemo: '增强 for 直接炸 ConcurrentModificationException；正序循环漏删紧挨着的目标！',
+      goodLabel: '无脑写倒序：`for (int i = list.size() - 1; i >= 0; i--)` 删除最稳',
+      goodDemo: '阅卷考官直接给满分！',
+      backTitle: 'AP CS A 官方大纲不支持 lambda',
+      backDesc: '手写 FRQ 时不要偷懒写 Java 8 `removeIf`，严格写标准倒序 `for` 最保险！',
+      backExample: 'for (int i = list.size()-1; i >= 0; i--) { if(...) list.remove(i); }'
+    },
+    {
+      id: 'fc-exam-apcsa-4', level: 'exam', examId: 'ap-csa', subjectId: 'exam', subjectLabel: 'AP CS A',
+      term: 'AP CS A：OOP `super()` 与多态绑定',
+      subtitle: '构造器首行调 `super(...)`；父类调方法若被子类重写则跑子类版',
+      scenarioTitle: 'Unit 9 继承多态阅读理解题',
+      badLabel: '在子类构造器第二行才写 `super()`，或忽视父类方法内部的 `this` 指向',
+      badDemo: '编译都过不了，或选错多态输出结果！',
+      goodLabel: '`super(...)` 必放构造器第一行；无论谁调，方法永远按真实堆对象动态绑定',
+      goodDemo: '稳拿继承多态全部选择题！',
+      backTitle: '注意 `private` 方法不会被重写！',
+      backDesc: '如果父类方法是 `private`（或 `static`），多态绑定不生效！',
+      backExample: 'public Sub(String n) { super(n); }'
+    },
+    {
+      id: 'fc-exam-apcsa-5', level: 'exam', examId: 'ap-csa', subjectId: 'exam', subjectLabel: 'AP CS A',
+      term: 'AP CS A：2D Array 行主序 vs 列主序',
+      subtitle: '外层 `r < arr.length`，内层 `c < arr[0].length`',
+      scenarioTitle: 'FRQ 第 4 大题 100% 考二维数组网格遍历与统计',
+      badLabel: '内层循环误写成 `c < arr.length` 导致正方形以外的长方形矩阵越界！',
+      badDemo: '3 行 5 列的测试数据立刻报 ArrayIndexOutOfBoundsException。',
+      goodLabel: '先按行拿长度 `arr[0].length` 做列上限，按列遍历则把列循环放外层',
+      goodDemo: '无论长方形矩阵还是不规则矩阵都能安全通关！',
+      backTitle: '增强 for 遍历二维数组写法',
+      backDesc: '`for (int[] row : grid) { for (int val : row) { ... } }` 最适合只读求最大值或求和！',
+      backExample: 'int rows = grid.length, cols = grid[0].length;'
+    },
+    {
+      id: 'fc-exam-apcsa-6', level: 'exam', examId: 'ap-csa', subjectId: 'exam', subjectLabel: 'AP CS A',
+      term: 'AP CS A：德摩根定律 (De Morgan\'s Law)',
+      subtitle: '!(A && B) == (!A || !B) · !(A || B) == (!A && !B)',
+      scenarioTitle: 'Unit 3 布尔表达式化简等价值选择题',
+      badLabel: '把 `!(x > 5 && y <= 10)` 直接错写成 `(x <= 5 && y > 10)`',
+      badDemo: '忘记把中间的 `&&` 翻成 `||`，或忘记把 `>` 翻成 `<=` 漏掉等号！',
+      goodLabel: '括号取反三步同时翻：`!` 分配给两边 + `&&`/`||` 互换 + `<` 与 `>=` 互翻',
+      goodDemo: '布尔等式题 5 秒秒杀！',
+      backTitle: '记住取反必带等号反转',
+      backDesc: '`x > 5` 的否定是 `x <= 5`（千万别写 `x < 5`！）。',
+      backExample: '!(a == 1 || b != 2)  <=>  (a != 1 && b == 2)'
+    },
+
+    // IELTS (8 cards - Baicizhan style Band 5.5 vs Band 8.0)
+    {
+      id: 'fc-exam-ielts-1', level: 'exam', examId: 'ielts', subjectId: 'exam', subjectLabel: 'IELTS 雅思',
+      term: 'mitigate / alleviate（缓解、减轻）',
+      subtitle: '雅思阅读高频同义替换 · Task 2 解决方案神词',
+      scenarioTitle: '词句升格：如何把“减轻交通拥堵/缓解压力”写到 Band 7.5+？',
+      badLabel: 'Band 5.5：make traffic problem less bad / reduce stress',
+      badDemo: '用词过于口语化，缺乏学术正式感。',
+      goodLabel: 'Band 8.0：mitigate traffic congestion / alleviate psychological pressure',
+      goodDemo: '搭配精准地道，阅卷考官第一眼看到 Vocabulary 直接加分！',
+      backTitle: '反义高频替换别搞混',
+      backDesc: '恶化/加剧用 exacerbate / aggravate；缓解用 mitigate / alleviate / ease。',
+      backExample: 'Strict congestion charges can substantially mitigate urban air pollution.'
+    },
+    {
+      id: 'fc-exam-ielts-2', level: 'exam', examId: 'ielts', subjectId: 'exam', subjectLabel: 'IELTS 雅思',
+      term: 'ubiquitous / pervasive（无处不在的）',
+      subtitle: '彻底替代 "everywhere / very popular / common"',
+      scenarioTitle: '词句升格：写科技、智能手机、社交媒体普及现象',
+      badLabel: 'Band 5.5：Smartphones are everywhere in our daily life now.',
+      badDemo: '典型模板烂大街句，考官已经审美疲劳。',
+      goodLabel: 'Band 8.0：Digital devices have become virtually ubiquitous across modern society.',
+      goodDemo: '一个词顶掉整句平庸形容，瞬间显露 7.5+ 学术词汇量！',
+      backTitle: '相关高频同义替换词群',
+      backDesc: 'prevalent / widespread / ubiquitous 在雅思阅读里经常互换出现。',
+      backExample: 'The pervasive influence of generative AI on higher education is undeniable.'
+    },
+    {
+      id: 'fc-exam-ielts-3', level: 'exam', examId: 'ielts', subjectId: 'exam', subjectLabel: 'IELTS 雅思',
+      term: 'FALSE vs NOT GIVEN 黄金判定法则',
+      subtitle: '直接逻辑冲突 = FALSE；未提或无法比较 = NOT GIVEN',
+      scenarioTitle: '雅思阅读最容易连错 3 题的判断题怎么稳稳拿满？',
+      badLabel: '靠自己的常识脑补（例如觉得“这很合理啊所以选 TRUE”）',
+      badDemo: '原文根本没谈到这个点，脑补越多错得越惨！',
+      goodLabel: '把题干核心关系（如"谁比谁好"、"全部都是"）回原文核对：反了=FALSE，没比=NOT GIVEN',
+      goodDemo: '拒绝任何主观脑补，准确度飙升至 90%！',
+      backTitle: '记住极值词警报',
+      backDesc: '题目含 all / solely / impossible 而原文说 most / mainly，必然构成矛盾 → 选 FALSE！',
+      backExample: '原文: tested in 2024 | 题干: better than old drugs -> NOT GIVEN'
+    },
+    {
+      id: 'fc-exam-ielts-4', level: 'exam', examId: 'ielts', subjectId: 'exam', subjectLabel: 'IELTS 雅思',
+      term: 'plummet / surge / fluctuate（小作文动态核心词）',
+      subtitle: 'Task 1 图表写作彻底告别 go up / go down / change',
+      scenarioTitle: '描述 2020-2025 年曲线图大幅下跌、急剧飙升与波浪起伏',
+      badLabel: 'Band 5.5：The number went up fast and then went down a lot.',
+      badDemo: '全篇只重复 up / down / increase / decrease，Lexical Resource 卡死 5.5。',
+      goodLabel: 'Band 8.0：Figures surged dramatically before plummeting to a trough and fluctuating mildly.',
+      goodDemo: '动宾+副词搭配丰富准确，轻松冲刺写作 7.0+！',
+      backTitle: '再收两个静态排名词',
+      backDesc: '占比最大用 `account for the lion\'s share`，超越用 `outstrip / overtake`！',
+      backExample: 'Online sales soared by 40%, outstripping physical retail for the first time.'
+    },
+    {
+      id: 'fc-exam-ielts-5', level: 'exam', examId: 'ielts', subjectId: 'exam', subjectLabel: 'IELTS 雅思',
+      term: 'detrimental / counterproductive（有害的 / 适得其反的）',
+      subtitle: '替换 "bad / harmful"，表达反面弊端更高级',
+      scenarioTitle: 'Task 2 讨论过度依赖科技或高压考试制度的负面后果',
+      badLabel: 'Band 5.5：Too much screen time is very bad for young students.',
+      badDemo: '论点停留在小学生表达层级。',
+      goodLabel: 'Band 8.0：Excessive screen exposure can be detrimental to attention spans and prove counterproductive.',
+      goodDemo: '点出具体伤害对象，逻辑链与学术用词双丰收！',
+      backTitle: '常用搭配介词是 `to`',
+      backDesc: 'be detrimental to ... / pose a threat to ... 后面都固定接介词 `to`。',
+      backExample: 'Punitive measures alone may prove counterproductive in reforming behaviour.'
+    },
+    {
+      id: 'fc-exam-ielts-6', level: 'exam', examId: 'ielts', subjectId: 'exam', subjectLabel: 'IELTS 雅思',
+      term: 'substantiate / corroborate（证实 / 佐证）',
+      subtitle: '雅思学术阅读「科学家发现证据」最常考同义词',
+      scenarioTitle: '阅读匹配题段落说 "subsequent studies confirmed his hypothesis"',
+      badLabel: '傻傻盯着题干里的 `prove` 在原文里死找相同字母',
+      badDemo: '全篇扫完找不到 `prove` 这个单词结果漏选。',
+      goodLabel: '脑内秒换同义网：prove = confirm = substantiate = corroborate = validate',
+      goodDemo: '10 秒精准锁定同义改写句！',
+      backTitle: '相反词「反驳/推翻」也要顺手背',
+      backDesc: '反驳/否定观点常考：refute / contradict / undermine / cast doubt on。',
+      backExample: 'Archaeological findings corroborate early historical records.'
+    },
+    {
+      id: 'fc-exam-ielts-7', level: 'exam', examId: 'ielts', subjectId: 'exam', subjectLabel: 'IELTS 雅思',
+      term: '听力转折反水信号：actually / though / ended up',
+      subtitle: 'Part 1/2/3 听到数字、日期、星期先别立刻落笔锁死答案',
+      scenarioTitle: '录音先大声报出一个价格或时间，隔两秒立刻自我推翻修改',
+      badLabel: '刚听到 "Tuesday" 就直接写进答题纸，后面说话全漏听',
+      badDemo: '掉进出题人专门设的第一个干扰项！',
+      goodLabel: '耳朵紧盯转折：though / originally / on second thought / ended up，核实最终决定',
+      goodDemo: '稳稳抓住被修正后的真正答案！',
+      backTitle: '听力填空别忘检查单复数与拼写',
+      backDesc: '听完还要看空格前后提示词是 `a/an` 还是复数动词 `are`，防止漏 `s` 扣整题！',
+      backExample: '...was originally £25, though students pay £18.'
+    },
+    {
+      id: 'fc-exam-ielts-8', level: 'exam', examId: 'ielts', subjectId: 'exam', subjectLabel: 'IELTS 雅思',
+      term: '逻辑连接升级：whereas / conversely / consequently',
+      subtitle: '告别满篇 First / Second / However / But',
+      scenarioTitle: '连贯与衔接 (Coherence & Cohesion) 从 6.0 冲到 7.5',
+      badLabel: '每段开头都是 First of all, In addition, In a word...',
+      badDemo: '考官一眼识破机械模板，连接分卡死在 6.0。',
+      goodLabel: '句内对比用 whereas / while；因果递进用 consequently / thereby + doing',
+      goodDemo: '长短句衔接自然流畅，显出真正的英语思维逻辑！',
+      backTitle: '小提醒：however / therefore 后面记得加逗号',
+      backDesc: '且不要直接用 comma splice 连接两个独立完整句子，中间用分号或切两句。',
+      backExample: 'Urban areas attract capital, whereas rural regions face talent drain.'
+    },
+
+    // CSP/Algorithms (6 cards)
+    {
+      id: 'fc-exam-csp-1', level: 'exam', examId: 'csp', subjectId: 'exam', subjectLabel: 'CSP / 竞赛',
+      term: '并查集 (DSU) 路径压缩 find()',
+      subtitle: '两行递归拍扁查询树，判断连通性与 Kruskal 最小生成树必备',
+      scenarioTitle: '动态合并亲戚关系、网络连通块并 1 毫秒判断两点是否相通',
+      badLabel: '每次查询都顺着父节点慢吞吞往上爬，链条拉长到 10 万直接超时',
+      badDemo: '单次查询退化成 O(N)，总复杂度变 O(N^2) TLE。',
+      goodLabel: 'return fa[x] == x ? x : (fa[x] = find(fa[x])); 顺手把路过的节点全挂到根！',
+      goodDemo: '均摊时间复杂度接近常数 O(1)！',
+      backTitle: '初始化千万别忘 `fa[i] = i`',
+      backDesc: '新手常忘循环给 `fa[i] = i` 赋值，导致所有人父亲都是 0 直接死递归爆栈！',
+      backExample: 'if (find(u) != find(v)) fa[find(u)] = find(v);'
+    },
+    {
+      id: 'fc-exam-csp-2', level: 'exam', examId: 'csp', subjectId: 'exam', subjectLabel: 'CSP / 竞赛',
+      term: '前序+中序还原二叉树（初赛必拿分）',
+      subtitle: '前序定根，中序分左右子树，层层递归写出后序',
+      scenarioTitle: 'CSP 初赛每年必有一道给出两种遍历序求第三种的题',
+      badLabel: '凭空想象整棵树形状画着画着节点挂错边',
+      badDemo: '一处画偏整串遍历全错。',
+      goodLabel: '按「前序首节点切中序左/右半段」机械分治，按 左→右→根 拼后序',
+      goodDemo: '30 秒内做完还能反过来验证无误！',
+      backTitle: '注意前序+后序无法唯一确定二叉树！',
+      backDesc: '必须要有中序遍历才能切分出左右子树边界（除非限制每个非叶节点度为 2）。',
+      backExample: '前: ABDECF | 中: DBEAFC -> 后: DEBFCA'
+    },
+    {
+      id: 'fc-exam-csp-3', level: 'exam', examId: 'csp', subjectId: 'exam', subjectLabel: 'CSP / 竞赛',
+      term: '合法出栈序列判断口诀（卡特兰数）',
+      subtitle: '对于早入栈的元素，在它后面出现的较小元素必按降序出栈',
+      scenarioTitle: '给定入栈 1..n，4 个选项里挑出哪一串绝对不是合法出栈顺序',
+      badLabel: '拿草稿纸用 4 个选项逐一硬画模拟耗时 3 分钟',
+      badDemo: '选项一多容易看走眼。',
+      goodLabel: '口诀查某数后面所有比它小的数，只要看到升序（如 `4 ... 1, 2`）必非法！',
+      goodDemo: '10 秒秒杀选择题！',
+      backTitle: '3 个元素的合法出栈种类共 5 种',
+      backDesc: 'n 个元素合法出栈总数等于第 n 个卡特兰数 `C(2n, n) / (n + 1)`（1, 2, 5, 14, 42）。',
+      backExample: '1,2,3,4 入栈 -> 4,1,2,3 非法（4后比4小的1,2,3未降序）'
+    },
+    {
+      id: 'fc-exam-csp-4', level: 'exam', examId: 'csp', subjectId: 'exam', subjectLabel: 'CSP / 竞赛',
+      term: '时间复杂度反推 N 上限（10^8 法则）',
+      subtitle: '看到 N 的规模立刻就知道应该写 O(N^2)、O(N log N) 还是 O(log N)',
+      scenarioTitle: '读完算法竞赛题不知道能不能写双层循环还是必须想更好办法',
+      badLabel: '不管题目写 N <= 10^5 还是 10^6 直接嵌套双重循环硬冲',
+      badDemo: '交上去满屏紫色 TLE，痛失大半测试点！',
+      goodLabel: '反推清单：N<=20 (状压/DFS)、N<=5000 (O(N^2))、N<=2×10^5 (O(N log N))',
+      goodDemo: '看一眼数据范围就能瞬间锁死该用什么级别算法！',
+      backTitle: '特别注意 1 秒 = ~10^8 次简操作',
+      backDesc: '如果常数偏大（如用到 unordered_map/递归），保守按 10^7 次估算更安全。',
+      backExample: 'N <= 10^5 -> 必考虑排序 / 二分 / 前缀和 / 单调栈 / DP'
+    },
+    {
+      id: 'fc-exam-csp-5', level: 'exam', examId: 'csp', subjectId: 'exam', subjectLabel: 'CSP / 竞赛',
+      term: '贪心区间调度：按右端点 end 排序',
+      subtitle: '选择最多互不重叠活动 / 最小点覆盖区间皆先按结束时间排序',
+      scenarioTitle: '蓝桥杯 / CSP 高频贪心模型：安排尽可能多场会议/课程',
+      badLabel: '直觉按开始时间早或按时长短排',
+      badDemo: '遇上一个从 8 点开到 22 点的长会议直接把全天堵死！',
+      goodLabel: '按右端点 `end` 从小到大排序，每次选 `start >= last_end` 的最早结束活动',
+      goodDemo: '代码不超过 10 行，数学可证必是最优解！',
+      backTitle: '如果改成区间合并/覆盖',
+      backDesc: '「合并重叠区间」则是按左端点 `start` 从小到大排序！看清题目问的是「最多不相交」还是「合并」。',
+      backExample: 'sort(a, a+n, [](auto x, auto y){ return x.end < y.end; });'
+    },
+    {
+      id: 'fc-exam-csp-6', level: 'exam', examId: 'csp', subjectId: 'exam', subjectLabel: 'CSP / 竞赛',
+      term: '模运算分配律与防负数取模',
+      subtitle: '(a - b) % P 必须写成 ((a - b) % P + P) % P 防止得出负余数！',
+      scenarioTitle: '算法题要求「答案对 10^9 + 7 取模」，减法后却提交 WA',
+      badLabel: '直接写 ans = (pre[r] - pre[l-1]) % MOD;',
+      badDemo: '在 C++/Java 里，如果 `pre[r] < pre[l-1]`（因为之前取模变小了），余数会变成负数！',
+      goodLabel: '凡减法取模一律加回一个 MOD：`((a - b) % MOD + MOD) % MOD`',
+      goodDemo: '保证结果稳稳落在 `[0, MOD-1]` 区间！',
+      backTitle: '乘法每一步都要取模且强转 long long',
+      backDesc: '三个 `10^9` 级的数连乘时，`1LL * a * b % MOD * c % MOD`！',
+      backExample: 'const long long MOD = 1000000007;'
+    },
+
+    // IT Certs: AWS & MOS (6 cards)
+    {
+      id: 'fc-exam-it-1', level: 'exam', examId: 'it-cert', subjectId: 'exam', subjectLabel: 'AWS/MOS',
+      term: 'AWS 责任共担模型 (OF vs IN the Cloud)',
+      subtitle: 'AWS 管云本身（机房/硬件/底层）；客户管云里面（数据/权限/系统）',
+      scenarioTitle: 'AWS Certified Cloud Practitioner (CLF-C02) 最高频考题方向',
+      badLabel: '以为花钱买了云服务，数据泄露或 S3 桶设为公开也是 AWS 赔钱负责',
+      badDemo: '忽略 IAM 配置和数据加密，真考试直接选反！',
+      goodLabel: '机房保安、坏硬盘 = AWS；客户端加密、IAM 密码、EC2 操作系统打补丁 = 客户',
+      goodDemo: '一秒秒杀所有安全归属考题！',
+      backTitle: '如果是使用托管 SaaS/RDS 呢？',
+      backDesc: '对于 RDS 数据库，OS 操作系统补丁就交由 AWS 代管，客户依然管账号权限和数据表安全！',
+      backExample: 'Security OF the Cloud (AWS) vs IN the Cloud (Customer)'
+    },
+    {
+      id: 'fc-exam-it-2', level: 'exam', examId: 'it-cert', subjectId: 'exam', subjectLabel: 'AWS/MOS',
+      term: 'AWS 三大核心计算与存储：EC2 · S3 · Lambda',
+      subtitle: '虚拟机 (EC2) · 无限对象盘 (S3) · 按次函数 (Lambda)',
+      scenarioTitle: '看场景关键词秒选 AWS 服务',
+      badLabel: '需要存几百万张图片却开一堆昂贵的 EC2 本地磁盘',
+      badDemo: '既不持久又难横向扩展，成本爆表。',
+      goodLabel: '文件图片静态托管→S3；要装自定义环境长期跑→EC2；短时事件触发按毫秒算钱→Lambda',
+      goodDemo: '考试和真实搭项目架构两不误！',
+      backTitle: '顺便记住冷归档存储叫 S3 Glacier',
+      backDesc: '十年都不怎么读的财务历史档案想压低 90% 存储费，就塞进 S3 Glacier！',
+      backExample: '静态网站直接丢 S3 + CloudFront CDN 全球加速！'
+    },
+    {
+      id: 'fc-exam-it-3', level: 'exam', examId: 'it-cert', subjectId: 'exam', subjectLabel: 'AWS/MOS',
+      term: 'AWS IAM 最小权限与 Root 账号锁定',
+      subtitle: 'Root 仅用来初始化并立刻开 MFA；团队成员全走 IAM 角色/子账号',
+      scenarioTitle: 'CLF-C02 安全合规必考题',
+      badLabel: '日常写代码、跑脚本直接使用 Root 主账号 AccessKey',
+      badDemo: '一旦泄露全盘沦陷，账单能一夜刷爆几十万美元！',
+      goodLabel: '遵循 Least Privilege（最小权限原则），给 IAM Role 临时凭证，Root 开 MFA 锁保险箱',
+      goodDemo: '审计安全满分过关！',
+      backTitle: '跨服务调用别放硬编码 Key',
+      backDesc: 'EC2 访问 S3 时直接绑定一个 **IAM Role**，完全不需要往服务器里存密钥！',
+      backExample: 'IAM User -> IAM Group -> Attached Policy (Least Privilege)'
+    },
+    {
+      id: 'fc-exam-it-4', level: 'exam', examId: 'it-cert', subjectId: 'exam', subjectLabel: 'AWS/MOS',
+      term: 'MOS Excel Expert 核心：数据透视表 + 切片器',
+      subtitle: '考试限时 50 分钟，必须肌肉记忆「插入 → 数据透视表/切片器」与 SUMIFS',
+      scenarioTitle: '微软 MOS Excel 专家认证高频失分项',
+      badLabel: '做统计表手写复杂公式硬凑、不知道按切片器「报表连接」联动',
+      badDemo: '超时没做完或者漏掉多表联动分值！',
+      goodLabel: '考前熟记：Ctrl+T 转超级表 → 插入透视表 → 插入切片器 → 数据验证 & XLOOKUP',
+      goodDemo: '30 分钟提前满分交卷！',
+      backTitle: '看清题目说的「命名单元格区域 / Name Box」',
+      backDesc: 'MOS 常考用左上方名称框把 B2:B50 命名为 `SalesData` 后在公式里直接写 `=SUM(SalesData)`。',
+      backExample: '公式 → 名称管理器 / 左上角名称框直接敲名字回车'
+    },
+    {
+      id: 'fc-exam-it-5', level: 'exam', examId: 'it-cert', subjectId: 'exam', subjectLabel: 'AWS/MOS',
+      term: 'MOS Word Expert 核心：分节符 · 样式 · 邮件合并',
+      subtitle: '不靠空格对齐、会设「与下段同页」与「链接到前一节」开关即可稳拿高分',
+      scenarioTitle: '微软 MOS Word 专家认证必考流程',
+      badLabel: '考题要求「仅第 3 章改成横向页面」，直接点纸张方向导致整份文档全横过来',
+      badDemo: '直接整道大题零分！',
+      goodLabel: '第 3 章前后插入「布局 → 下一页分节符」，断开页眉页脚链接再单独调整第 3 节方向！',
+      goodDemo: '精准命中评分引擎全部检查点！',
+      backTitle: 'Word 域与目录记得更新',
+      backDesc: '交卷前顺手按 Ctrl+A 再按 F9 确认自动目录、图表编号和交叉引用全都最新。',
+      backExample: '邮件 → 开始邮件合并 → 插入合并域 → 完成并合并'
+    },
+    {
+      id: 'fc-exam-it-6', level: 'exam', examId: 'it-cert', subjectId: 'exam', subjectLabel: 'AWS/MOS',
+      term: '云计算五大优势：弹性扩容 (Elasticity) 与按需付费',
+      subtitle: '高可用 (High Availability) 多可用区 Multi-AZ 防单点故障',
+      scenarioTitle: '区分 Elasticity（弹性）vs High Availability（高可用）',
+      badLabel: '把多机房冗余容灾和高峰自动加减机器搞混',
+      badDemo: '场景选型题很容易错选成 Scalability 或 Fault Tolerance 混用。',
+      goodLabel: '双十一流量暴增自动扩容完再缩回省钱 = Elasticity；一个机房断电另一个自动顶上 = High Availability (Multi-AZ)',
+      goodDemo: '概念边界一清二楚，稳拿云计算核心分！',
+      backTitle: '记住 TCO：CapEx 变 OpEx',
+      backDesc: '把提前花大钱买物理服务器（固定资本支出 CapEx）变成按量月付（运营支出 OpEx）。',
+      backExample: 'Auto Scaling Group -> 自动弹性伸缩（Elasticity）'
+    }
+  ];
+  Data.FLASHCARDS = Data.FLASHCARDS.concat(EXAM_FLASHCARDS);
+
+  var EXAM_ACHIEVEMENTS = [
+    { id: 'badge-exam-any', icon: '🎯', title: '国际考证冲刺手', desc: '完成任意 1 套国际权威考试或模拟测试', ruleText: '完成任意考证试卷' },
+    { id: 'badge-exam-apcs', icon: '🇹🇼', title: 'APCS 4+ 级分准高手', desc: '在台湾 APCS 模考中正确率达到 ≥ 70%（4 级分以上）', ruleText: 'APCS 正确率 ≥ 70%' }
+  ];
+  Data.ACHIEVEMENTS = Data.ACHIEVEMENTS.concat(EXAM_ACHIEVEMENTS);
+
+  Data.EXAMS = EXAMS;
+})(window);
+
+  </script>
+  <script>
+/* ==========================================================================
    大学通关斩 UniQuest · Zero-Basis Onboarding & Teach-Before-Test Layer
    Adds Lv.0 (0.0) gentle lessons, 30s pre-lesson micro-classes for 100%
    of lessons, universal per-question hints & clickable code_fill word banks.
@@ -8791,6 +11845,54 @@ kbd {
       ],
       demoCaption: '财务无损展示万元与防错公式',
       demoCode: '=IFERROR(B2/C2, "-")       (优雅隐藏 #DIV/0!)\n自定义数字格式：0!.0,"万"   (视觉简化不改底层数值)'
+    },
+    'cpp-2': {
+      visualId: 'code-cpp-pointer',
+      headline: '30 秒搞懂 C++ 指针 `*p` 和引用 `&x`：为什么传值改不动外面？',
+      metaphor: '传值 `void f(int a)` 就像把笔记本复印一页交给函数，里面怎么涂改原件都不变；传引用 `int &b` 或传指针 `*p` 则是直接把原件房间门牌号交给函数，改完原变量立刻跟着变！',
+      points: [
+        '`&` 在声明处（`int &b`）代表引用别名；在表达式里（`&x`）代表取内存地址',
+        '`*p = 95` 表示顺着指针里的门牌号修改原变量的值',
+        'APCS 与竞赛传大数组一律写 `const vector<int> &a` 实现 O(1) 零拷贝'
+      ],
+      demoCaption: '传值 vs 传引用对比',
+      demoCode: 'void f1(int a)  { a += 1; }   // 外部不变\nvoid f2(int &b) { b += 10; }  // 外部直接 +10'
+    },
+    'js-2': {
+      visualId: 'code-js-async',
+      headline: 'JS 异步事件循环：为什么 `Promise` 跑在 `setTimeout(..., 0)` 前面？',
+      metaphor: '同步代码是手里正在办的急件，微任务（Promise.then / await）是办完当前急件立刻清的待办便签，宏任务（setTimeout）要等下一轮才能领号！',
+      points: [
+        '只有标了 `async` 的函数里面才能用 `await` 等待异步结果',
+        '执行顺序永远是：同步代码 → 微任务队列（Promise）→ 宏任务（setTimeout）',
+        '调 `fetch()` 遇 404/500 不会自动进 catch，务必检查 `if (!res.ok)`'
+      ],
+      demoCaption: '标准安全 async 请求骨架',
+      demoCode: 'async function loadUser(id) {\n  const res = await fetch(`/api/users/${id}`);\n  if (!res.ok) throw new Error("HTTP " + res.status);\n  return res.json();\n}'
+    },
+    'java-2': {
+      visualId: 'code-java-oop',
+      headline: 'Java 与 AP CS A 双核心：`.equals()` 比内容 & 多态「编译看左运行看右」',
+      metaphor: '`==` 只比较两张门票是不是同一个对象编号；比较字符串必须用 `.equals()`！写 `Animal a = new Cat()` 时虽然外表挂名 Animal，开口叫的依然是真实的猫！',
+      points: [
+        '字符串与包装类比相等永远用 `.equals()`，而且把常量放左边：`"ADMIN".equals(role)`',
+        '`Animal p = new Cat(); p.say();` 会动态绑定到子类 `Cat` 重写的逻辑',
+        '清理 `ArrayList` 元素请用倒序 `for` 或 `removeIf`，千万别在增强 `for-each` 里 `remove`'
+      ],
+      demoCaption: '字符串比较与多态示范',
+      demoCode: 'String a = new String("AI");\nboolean same = "AI".equals(a); // true 且绝不 NPE'
+    },
+    'sql-2': {
+      visualId: 'code-sql-join',
+      headline: 'SQL 多表关联防丢数：`LEFT JOIN` 保左全量 & 右表条件放 `ON`',
+      metaphor: '`INNER JOIN` 只收两边都配对成功的；`LEFT JOIN` 会把左表所有用户一个不落地保下来，右表没有订单就填 `NULL`——但小心别在 `WHERE` 里错滤掉这些 `NULL`！',
+      points: [
+        '写 `LEFT JOIN orders o ON u.id = o.user_id AND o.year = 2026`，右表限定写进 `ON`',
+        '用 `COALESCE(SUM(o.amount), 0)` 把没有订单的 `NULL` 优雅转成 `0`',
+        '执行顺序：`FROM → JOIN → WHERE → GROUP BY → HAVING → SELECT`'
+      ],
+      demoCaption: '防丢数标准 LEFT JOIN 写法',
+      demoCode: 'SELECT u.id, COALESCE(SUM(o.amount), 0)\nFROM users u LEFT JOIN orders o ON u.id = o.user_id\nGROUP BY u.id;'
     }
   };
 
@@ -8866,6 +11968,16 @@ kbd {
       extras = ['F5', 'Esc', '缩减'];
     } else if (lang.indexOf('pandas') > -1 || lang.indexOf('python') > -1) {
       extras = ['ignore', 'outer', 'count', 'print'];
+    } else if (lang.indexOf('c++') > -1 || lang.indexOf('apcs') > -1 || lang.indexOf('algorithm') > -1) {
+      extras = ['endl', 'size', 'return', 'int'];
+    } else if (lang.indexOf('js') > -1 || lang.indexOf('typescript') > -1) {
+      extras = ['var', 'sync', 'promise', 'null'];
+    } else if (lang.indexOf('java') > -1) {
+      extras = ['void', 'public', 'get', '++'];
+    } else if (lang.indexOf('sql') > -1) {
+      extras = ['GROUP', 'HAVING', 'INNER', 'RIGHT'];
+    } else if (lang.indexOf('ielts') > -1) {
+      extras = ['soared', 'stagnated', 'escalated', 'declined'];
     }
     for (var i = 0; i < extras.length && bank.length < (q.blanks.length + 2); i++) {
       if (bank.indexOf(extras[i]) === -1) bank.push(extras[i]);
@@ -8906,6 +12018,17 @@ kbd {
       });
     });
   });
+
+  (Data.EXAMS || []).forEach(function (exam) {
+    (exam.papers || []).forEach(function (paper) {
+      (paper.questions || []).forEach(function (q) {
+        q.hint = buildAutoHint(q);
+        if (q.type === 'code_fill') {
+          q.wordBank = buildWordBankForCodeFill(q);
+        }
+      });
+    });
+  });
 })(window);
 
   </script>
@@ -8933,6 +12056,7 @@ kbd {
       activeSubject: 'python',
       activeView: 'map',
       activeWorkbench: 'python',
+      activeExam: 'apcs',
       xp: 0,
       dailyXp: 0,
       dailyGoal: 50,
@@ -8942,6 +12066,7 @@ kbd {
       completedLessons: {},
       unlockedUnits: [],
       workbenchChecks: {},
+      examRecords: {},
       difficultyMode: 'beginner',
       strictMode: false,
       strictClears: 0,
@@ -8952,7 +12077,8 @@ kbd {
       soundEnabled: true,
       flashcardFilter: 'all',
       flashcardTab: 'todo',
-      flashcardLevel: 'all'
+      flashcardLevel: 'all',
+      flashcardExamId: 'all'
     };
   }
 
@@ -8985,7 +12111,12 @@ kbd {
         base.workbenchChecks = {};
       }
       if (!base.flashcardLevel) base.flashcardLevel = 'all';
+      if (!base.flashcardExamId) base.flashcardExamId = 'all';
       if (!base.activeWorkbench) base.activeWorkbench = 'python';
+      if (!base.activeExam) base.activeExam = 'apcs';
+      if (!base.examRecords || typeof base.examRecords !== 'object') {
+        base.examRecords = {};
+      }
       if (!base.difficultyMode) {
         base.difficultyMode = base.strictMode ? 'strict' : 'beginner';
       }
@@ -9117,6 +12248,18 @@ kbd {
     if (state.completedLessons['excel-boss']) unlock('badge-pro-excel');
     if (state.completedLessons['word-boss']) unlock('badge-pro-word');
     if (state.completedLessons['ppt-boss']) unlock('badge-pro-ppt');
+    if (state.completedLessons['cpp-boss']) unlock('badge-pro-cpp');
+    if (state.completedLessons['js-boss']) unlock('badge-pro-js');
+    if (state.completedLessons['java-boss']) unlock('badge-pro-java');
+    if (state.completedLessons['sql-boss']) unlock('badge-pro-sql');
+
+    // Exam Sprint badges
+    var examKeys = state.examRecords ? Object.keys(state.examRecords) : [];
+    if (examKeys.length >= 1) unlock('badge-exam-any');
+    var apcsHit = examKeys.some(function (pid) {
+      return pid.indexOf('apcs-') === 0 && state.examRecords[pid] && state.examRecords[pid].bestPct >= 70;
+    });
+    if (apcsHit) unlock('badge-exam-apcs');
 
     // Workbench capstone check
     if (Array.isArray(data.WORKBENCH_PROJECTS)) {
@@ -9257,6 +12400,7 @@ kbd {
   var NAV_ITEMS = [
     { id: 'map', icon: '🗺️', label: '闯关地图' },
     { id: 'flashcards', icon: '⚡', label: '百词斩速记' },
+    { id: 'exams', icon: '🎯', label: '考证冲刺' },
     { id: 'workbench', icon: '💼', label: '职场实战工单' },
     { id: 'python-lab', icon: '💻', label: '硬核演练场' },
     { id: 'mistakes', icon: '📕', label: '错题强化本' },
@@ -9304,9 +12448,13 @@ kbd {
   }
 
   function renderMobileDock(state) {
+    var dockIds = ['map', 'flashcards', 'exams', 'workbench', 'mistakes'];
+    var dockItems = dockIds.map(function (id) {
+      return NAV_ITEMS.find(function (it) { return it.id === id; });
+    }).filter(Boolean);
     return (
       '<nav class="mobile-dock" aria-label="移动端导航">' +
-      NAV_ITEMS.slice(0, 5).map(function (item) {
+      dockItems.map(function (item) {
         var activeClass = state.activeView === item.id ? ' active' : '';
         return (
           '<button type="button" class="mobile-dock-btn' + activeClass + '" data-action="nav" data-view="' + item.id + '">' +
@@ -9819,7 +12967,10 @@ kbd {
       var emoji = stars === 3 ? '🏆' : '🎉';
       if (quizState.mode === 'mistakes') title = '错题强化完成！';
       else if (quizState.mode === 'hearts') title = '红心恢复挑战通关！';
-      else if (quizState.mode === 'placement') {
+      else if (quizState.mode === 'exam-mock' || quizState.mode === 'exam-practice') {
+        title = quizState.mode === 'exam-mock' ? '📝 考证全真模考交卷！' : '🌱 考证专项训练完成！';
+        emoji = acc >= 70 ? '🏆' : '🎯';
+      } else if (quizState.mode === 'placement') {
         if (quizState.placementPassed) {
           title = '⚡ 跳级考核通过！高阶单元已解锁';
           emoji = '🚀';
@@ -9829,6 +12980,13 @@ kbd {
         }
       }
 
+      var examCalloutHtml = quizState.examResult
+        ? '<div class="exam-score-callout">' +
+          '<div style="font-size:15.5px;font-weight:800;color:#3730a3;margin-bottom:4px">🎯 成绩预测：' + escapeHtml(quizState.examResult.label) + '</div>' +
+          '<div style="font-size:13px;color:#312e81;line-height:1.55">' + escapeHtml(quizState.examResult.desc) + '</div>' +
+          '</div>'
+        : '';
+
       return (
         '<div class="quiz-shell">' +
         '<div class="quiz-stage">' +
@@ -9836,12 +12994,15 @@ kbd {
         '<div class="celebration-emoji">' + emoji + '</div>' +
         '<h1 style="margin:0 0 8px;font-size:26px;font-weight:800">' + title + '</h1>' +
         '<p style="margin:0;color:var(--color-text-secondary)">' + escapeHtml(quizState.lessonTitle) + '</p>' +
+        examCalloutHtml +
         '<div class="celebration-stats">' +
         '<div class="c-stat-box"><div class="c-stat-val">+' + quizState.earnedXp + '</div><div class="c-stat-lbl">获得 XP</div></div>' +
         '<div class="c-stat-box"><div class="c-stat-val">' + acc + '%</div><div class="c-stat-lbl">正确率</div></div>' +
         '<div class="c-stat-box"><div class="c-stat-val">' + '★'.repeat(stars) + '☆'.repeat(3 - stars) + '</div><div class="c-stat-lbl">关卡星级</div></div>' +
         '</div>' +
-        '<button type="button" class="btn btn-primary btn-lg btn-full" data-action="exit-quiz">返回闯关地图 →</button>' +
+        '<button type="button" class="btn btn-primary btn-lg btn-full" data-action="exit-quiz">' +
+        (quizState.examResult ? '返回考证冲刺馆 →' : '返回闯关地图 →') +
+        '</button>' +
         '</div>' +
         '</div>' +
         '</div>'
@@ -9906,12 +13067,15 @@ kbd {
     } else if (q.type === 'shortcut_sim') {
       stimulusHtml += renderShortcutSimWindow(q, quizState);
     } else if (q.code) {
-      stimulusHtml += renderCodeWindow(
-        q.filename || 'example.py',
-        q.filename && q.filename.indexOf('.xlsx') > -1 ? 'Excel Formula' : 'Python 3',
-        q.code,
-        false
+      var fn = q.filename || 'example.py';
+      var langLbl = q.langLabel || (
+        fn.indexOf('.xlsx') > -1 ? 'Excel Formula' :
+        (fn.indexOf('.cpp') > -1 || fn.indexOf('.c') > -1) ? 'C / C++' :
+        (fn.indexOf('.ts') > -1 || fn.indexOf('.js') > -1) ? 'JS / TS' :
+        fn.indexOf('.java') > -1 ? 'Java' :
+        fn.indexOf('.sql') > -1 ? 'SQL' : 'Python 3'
       );
+      stimulusHtml += renderCodeWindow(fn, langLbl, q.code, false);
     }
 
     if (q.type === 'diagnose' && q.badText) {
@@ -10046,30 +13210,41 @@ kbd {
     }
 
     var mode = state.difficultyMode || 'beginner';
+    var isExamMock = quizState.mode === 'exam-mock';
     var comboPill = quizState.combo >= 2
       ? '<div class="stat-pill stat-pill-streak">🔥 ' + quizState.combo + ' 连击</div>'
       : '';
-    var strictBadge = mode === 'strict'
+    var timerPillHtml = '';
+    if (isExamMock && typeof quizState.timeLeftSec === 'number') {
+      var mm = String(Math.floor(Math.max(0, quizState.timeLeftSec) / 60)).padStart(2, '0');
+      var ss = String(Math.max(0, quizState.timeLeftSec) % 60).padStart(2, '0');
+      timerPillHtml = '<div id="exam-timer-pill" class="stat-pill timer-pill' + (quizState.timeLeftSec <= 60 ? ' urgent' : '') + '">⏱ <span id="exam-timer-text">' + mm + ':' + ss + '</span></div>';
+    }
+    var strictBadge = isExamMock
+      ? '<span class="pill-tag pill-red">📝 限时全真模考</span>'
+      : mode === 'strict'
       ? '<span class="pill-tag pill-red">🛡️ 硬核 +25% XP</span>'
       : '';
-    var cheatBtn = (mode !== 'strict' && quizState.preLesson)
+    var cheatBtn = (!isExamMock && mode !== 'strict' && quizState.preLesson)
       ? '<button type="button" class="btn btn-ghost btn-sm" data-action="toggle-cheatsheet">' + (quizState.showCheatSheet ? '收起小抄' : '📖 本关小抄') + '</button>'
       : '';
-    var heartText = mode === 'beginner'
+    var heartText = isExamMock
+      ? '🎯 模考计分'
+      : mode === 'beginner'
       ? '🌱 保姆护心'
-      : quizState.mode === 'mistakes' || quizState.mode === 'hearts' || quizState.mode === 'placement'
-      ? '🛡️ 护心考核'
+      : quizState.mode === 'mistakes' || quizState.mode === 'hearts' || quizState.mode === 'placement' || quizState.mode === 'exam-practice'
+      ? '🛡️ 护心练习'
       : '❤️ ' + state.hearts + '/' + global.UniQuestState.MAX_HEARTS;
 
-    var hintBtnHtml = (mode !== 'strict' && !quizState.checked && !quizState.hintUsed)
+    var hintBtnHtml = (!isExamMock && mode !== 'strict' && !quizState.checked && !quizState.hintUsed)
       ? '<button type="button" class="btn btn-tint-gold btn-sm" data-action="use-question-hint">💡 给个提示</button>'
       : '';
 
-    var leftActionHtml = mode === 'strict' || quizState.mode === 'placement' || quizState.isBoss
+    var leftActionHtml = isExamMock || mode === 'strict' || quizState.mode === 'placement' || quizState.isBoss
       ? '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">' +
         hintBtnHtml +
         '<span style="font-size:12.5px;color:var(--color-text-muted)">' +
-        (quizState.isBoss ? '⚔️ BOSS 考核禁止跳过' : mode === 'strict' ? '🛡️ 硬核模式已禁用直接斩' : '⚡ 跳级考核中') +
+        (isExamMock ? '📝 全真模考中 · 禁提示与跳过' : quizState.isBoss ? '⚔️ BOSS 考核禁止跳过' : mode === 'strict' ? '🛡️ 硬核模式已禁用直接斩' : '⚡ 跳级考核中') +
         '</span></div>'
       : '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">' +
         hintBtnHtml +
@@ -10087,6 +13262,7 @@ kbd {
       '<header class="quiz-topbar">' +
       '<button type="button" class="quiz-close" data-action="exit-quiz" title="退出闯关 (Esc)">✕</button>' +
       '<div class="quiz-progress-wrap"><div class="quiz-progress-fill" style="width:' + pct + '%"></div></div>' +
+      timerPillHtml +
       cheatBtn +
       strictBadge +
       comboPill +
@@ -10128,6 +13304,9 @@ kbd {
       if (state.flashcardFilter !== 'all' && c.subjectId !== state.flashcardFilter) {
         return false;
       }
+      if (state.flashcardFilter === 'exam' && state.flashcardExamId && state.flashcardExamId !== 'all') {
+        if (c.examId !== state.flashcardExamId) return false;
+      }
       if (state.flashcardLevel && state.flashcardLevel !== 'all') {
         var lvl = c.level || 'basic';
         if (lvl !== state.flashcardLevel) return false;
@@ -10141,19 +13320,17 @@ kbd {
   }
 
   function renderFlashcardsView(state, data, uiState) {
-    var filters = [
-      { id: 'all', label: '全部' },
-      { id: 'ai', label: 'AI' },
-      { id: 'python', label: 'Python' },
-      { id: 'word', label: 'Word' },
-      { id: 'ppt', label: 'PPT' },
-      { id: 'excel', label: 'Excel' }
-    ];
+    var filters = [{ id: 'all', label: '全部' }];
+    (data.SUBJECTS || []).forEach(function (s) {
+      filters.push({ id: s.id, label: s.shortName || s.name });
+    });
+    filters.push({ id: 'exam', label: '🎯 考证词库' });
 
     var levelFilters = [
       { id: 'all', label: '全难度' },
       { id: 'basic', label: '🌱 基础' },
-      { id: 'pro', label: '🔥 职场高阶' }
+      { id: 'pro', label: '🔥 职场高阶' },
+      { id: 'exam', label: '🎯 国际考证' }
     ];
 
     var tabs = [
@@ -10167,6 +13344,23 @@ kbd {
     if (uiState.focusCardId) {
       var specific = data.FLASHCARDS.find(function (c) { return c.id === uiState.focusCardId; });
       if (specific) currentCard = specific;
+    }
+
+    var examSubBarHtml = '';
+    if (state.flashcardFilter === 'exam' && Array.isArray(data.EXAMS)) {
+      var exPills = [{ id: 'all', label: '全部考证' }].concat(data.EXAMS.map(function (ex) {
+        return { id: ex.id, label: ex.icon + ' ' + ex.shortName };
+      }));
+      examSubBarHtml =
+        '<div class="filter-pills" style="margin-bottom:14px">' +
+        exPills.map(function (ep) {
+          var activeEx = (state.flashcardExamId || 'all') === ep.id;
+          return (
+            '<button type="button" class="filter-pill' + (activeEx ? ' active' : '') + '" ' +
+            'data-action="fc-exam-filter" data-exam-id="' + escapeHtml(ep.id) + '">' + escapeHtml(ep.label) + '</button>'
+          );
+        }).join('') +
+        '</div>';
     }
 
     var topBarHtml =
@@ -10198,7 +13392,8 @@ kbd {
       '</div>' +
       '<span class="pill-tag pill-green">✓ 已斩 ' + state.slashedCards.length + ' / ' + data.FLASHCARDS.length + '</span>' +
       '</div>' +
-      '</div>';
+      '</div>' +
+      examSubBarHtml;
 
     var stageHtml = '';
     if (!currentCard) {
@@ -10213,6 +13408,7 @@ kbd {
       var isFlipped = uiState.cardFlipped;
       var stampHtml = uiState.showSlashStamp ? '<div class="slash-stamp">斩！已掌握</div>' : '';
       var isPro = currentCard.level === 'pro';
+      var isExamCard = currentCard.level === 'exam';
 
       var cardBody = !isFlipped
         ? '<div class="flashcard-mnemonic">' +
@@ -10241,7 +13437,8 @@ kbd {
         '<div class="flashcard-meta">' +
         '<div style="display:flex;gap:8px;align-items:center">' +
         '<span class="pill-tag pill-blue">📘 ' + escapeHtml(currentCard.subjectLabel) + '</span>' +
-        '<span class="pill-tag ' + (isPro ? 'pill-red' : 'pill-gold') + '">' + (isPro ? '🔥 职场高阶' : '🌱 基础') + '</span>' +
+        '<span class="pill-tag ' + (isExamCard ? 'pill-blue' : isPro ? 'pill-red' : 'pill-gold') + '">' +
+        (isExamCard ? '🎯 国际考证' : isPro ? '🔥 职场高阶' : '🌱 基础') + '</span>' +
         '</div>' +
         '<span style="font-size:12px;font-weight:700;color:var(--color-text-muted)">快捷键 Space 翻转</span>' +
         '</div>' +
@@ -10492,6 +13689,97 @@ kbd {
   }
 
   /* ------------------------------------------------------------------------
+     International Exam Sprint Center (`exams`)
+     ------------------------------------------------------------------------ */
+  function renderExamsView(state, data) {
+    var exams = data.EXAMS || [];
+    if (exams.length === 0) {
+      return '<div class="workspace-body single-col"><div class="card">考证题库加载中...</div></div>';
+    }
+    var activeExam = exams.find(function (ex) { return ex.id === state.activeExam; }) || exams[0];
+
+    var trackHtml = exams.map(function (ex) {
+      var isAct = ex.id === activeExam.id;
+      return (
+        '<button type="button" class="exam-track-card' + (isAct ? ' active' : '') + '" ' +
+        'style="--exam-accent:' + ex.accent + ';--exam-tint:' + ex.tint + '" data-action="select-exam" data-exam-id="' + ex.id + '">' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px">' +
+        '<span style="font-size:20px">' + ex.icon + '</span>' +
+        '<span class="pill-tag pill-blue" style="font-size:11px">' + escapeHtml(ex.region) + '</span>' +
+        '</div>' +
+        '<div style="font-weight:800;font-size:14.5px;color:var(--color-text)">' + escapeHtml(ex.name) + '</div>' +
+        '</button>'
+      );
+    }).join('');
+
+    var examCards = (data.FLASHCARDS || []).filter(function (c) {
+      return c.subjectId === 'exam' && c.examId === activeExam.id;
+    });
+    var slashedExamCards = examCards.filter(function (c) {
+      return state.slashedCards.indexOf(c.id) > -1;
+    }).length;
+    var fcPct = examCards.length > 0 ? Math.round((slashedExamCards / examCards.length) * 100) : 0;
+
+    var heroHtml =
+      '<div class="exam-hero" style="--exam-accent:' + activeExam.accent + ';--exam-tint:' + activeExam.tint + '">' +
+      '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:14px">' +
+      '<div style="flex:1;min-width:260px">' +
+      '<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">' +
+      '<span class="pill-tag pill-blue">' + escapeHtml(activeExam.region) + ' · 国际考证专馆</span>' +
+      '<span class="pill-tag pill-green">⚡ 词卡已斩 ' + slashedExamCards + ' / ' + examCards.length + '</span>' +
+      '</div>' +
+      '<h1 style="margin:0 0 6px;font-size:24px;font-weight:800">' + activeExam.icon + ' ' + escapeHtml(activeExam.name) + '</h1>' +
+      '<p style="margin:0 0 8px;font-size:14px;color:var(--color-text-secondary);line-height:1.6">' + escapeHtml(activeExam.tagline) + '</p>' +
+      '<div style="font-size:12.5px;font-weight:700;color:' + activeExam.accent + '">📊 官方评级体系：' + escapeHtml(activeExam.scaleDesc) + '</div>' +
+      '</div>' +
+      '<div style="display:flex;flex-direction:column;gap:8px;min-width:210px">' +
+      '<button type="button" class="btn btn-primary" data-action="open-exam-flashcards" data-exam-id="' + activeExam.id + '">⚡ 刷百词斩考证词卡 (' + examCards.length + '张)</button>' +
+      '<div class="progress-track"><div class="progress-fill" style="width:' + fcPct + '%"></div></div>' +
+      '</div>' +
+      '</div>' +
+      '</div>';
+
+    var visualHtml = activeExam.visualId ? renderVisualDemo(activeExam.visualId) : '';
+
+    var papersHtml = (activeExam.papers || []).map(function (paper) {
+      var rec = state.examRecords && state.examRecords[paper.id];
+      return (
+        '<div class="exam-paper-card">' +
+        '<div>' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap">' +
+        '<span class="pill-tag pill-blue">⏱ ' + paper.durationMin + ' 分钟 · ' + paper.questions.length + ' 题精选</span>' +
+        (rec ? '<span class="pill-tag pill-green">最佳预测：' + escapeHtml(rec.bestBand) + ' (' + rec.bestPct + '%)</span>' : '<span class="pill-tag pill-gold">尚未模考</span>') +
+        '</div>' +
+        '<h3 style="margin:0 0 6px;font-size:17px;font-weight:800">' + escapeHtml(paper.title) + '</h3>' +
+        '<p style="margin:0;font-size:13px;color:var(--color-text-secondary);line-height:1.55">' + escapeHtml(paper.subtitle) + '</p>' +
+        '</div>' +
+        '<div style="display:flex;gap:10px;flex-wrap:wrap">' +
+        '<button type="button" class="btn btn-primary" style="flex:1" data-action="start-exam-mock" data-exam-id="' + activeExam.id + '" data-paper-id="' + paper.id + '">📝 全真限时模考</button>' +
+        '<button type="button" class="btn btn-ghost" style="flex:1" data-action="start-exam-practice" data-exam-id="' + activeExam.id + '" data-paper-id="' + paper.id + '">🌱 刷题练习（带提示）</button>' +
+        '</div>' +
+        '</div>'
+      );
+    }).join('');
+
+    return (
+      '<div class="workspace-body single-col">' +
+      '<div>' +
+      '<div class="page-header-card">' +
+      '<div>' +
+      '<h1 style="margin:0 0 4px;font-size:22px;font-weight:800">🎯 国际考证与权威竞赛冲刺馆（百词斩雅思模式）</h1>' +
+      '<p style="margin:0;color:var(--color-text-secondary);font-size:13.5px">收录台湾 APCS、美国 AP CS A、IELTS 雅思、CSP/蓝桥杯与 AWS/MOS 认证——高频对比速记 + 限时全真模考分数预测。</p>' +
+      '</div>' +
+      '</div>' +
+      '<div class="exam-track-grid">' + trackHtml + '</div>' +
+      heroHtml +
+      visualHtml +
+      '<div class="exam-paper-grid">' + papersHtml + '</div>' +
+      '</div>' +
+      '</div>'
+    );
+  }
+
+  /* ------------------------------------------------------------------------
      Mistake Notebook View
      ------------------------------------------------------------------------ */
   function findQuestionById(data, qid) {
@@ -10502,6 +13790,22 @@ kbd {
         for (var k = 0; k < lesson.questions.length; k++) {
           if (lesson.questions[k].id === qid) {
             return { question: lesson.questions[k], subject: sub, lesson: lesson };
+          }
+        }
+      }
+    }
+    var exams = data.EXAMS || [];
+    for (var ei = 0; ei < exams.length; ei++) {
+      var ex = exams[ei];
+      for (var pi = 0; pi < (ex.papers || []).length; pi++) {
+        var pap = ex.papers[pi];
+        for (var qi = 0; qi < pap.questions.length; qi++) {
+          if (pap.questions[qi].id === qid) {
+            return {
+              question: pap.questions[qi],
+              subject: { icon: ex.icon, name: ex.name },
+              lesson: { code: '模考', title: pap.title }
+            };
           }
         }
       }
@@ -10697,6 +14001,7 @@ kbd {
     renderLearningMap: renderLearningMap,
     renderQuizArena: renderQuizArena,
     renderFlashcardsView: renderFlashcardsView,
+    renderExamsView: renderExamsView,
     renderWorkbenchView: renderWorkbenchView,
     renderPythonLabView: renderPythonLabView,
     renderMistakesView: renderMistakesView,
@@ -10796,6 +14101,43 @@ kbd {
     quizState.pressedKeys = [];
   }
 
+  var examTimerId = null;
+
+  function stopExamTimer() {
+    if (examTimerId !== null) {
+      clearInterval(examTimerId);
+      examTimerId = null;
+    }
+  }
+
+  function startExamTimer() {
+    stopExamTimer();
+    examTimerId = setInterval(function () {
+      if (!quizState || quizState.completed || quizState.mode !== 'exam-mock') {
+        stopExamTimer();
+        return;
+      }
+      if (typeof quizState.timeLeftSec !== 'number') return;
+      if (quizState.timeLeftSec > 0) {
+        quizState.timeLeftSec -= 1;
+      }
+      var el = document.getElementById('exam-timer-text');
+      if (el) {
+        var mm = String(Math.floor(Math.max(0, quizState.timeLeftSec) / 60)).padStart(2, '0');
+        var ss = String(Math.max(0, quizState.timeLeftSec) % 60).padStart(2, '0');
+        el.textContent = mm + ':' + ss;
+      }
+      var pill = document.getElementById('exam-timer-pill');
+      if (pill && quizState.timeLeftSec <= 60) {
+        pill.classList.add('urgent');
+      }
+      if (quizState.timeLeftSec <= 0) {
+        stopExamTimer();
+        showToast('⏰ 全真模考时间到，请提交当前作答！');
+      }
+    }, 1000);
+  }
+
   function startQuizSession(opts) {
     if (!opts.questions || opts.questions.length === 0) return;
     var mode = appState.difficultyMode || 'beginner';
@@ -10805,8 +14147,9 @@ kbd {
       return;
     }
     var startPhase = (mode === 'beginner' && opts.preLesson) ? 'teach' : 'quiz';
+    stopExamTimer();
     quizState = {
-      mode: opts.mode, // 'lesson' | 'mistakes' | 'hearts' | 'placement'
+      mode: opts.mode, // 'lesson' | 'mistakes' | 'hearts' | 'placement' | 'exam-mock' | 'exam-practice'
       phase: startPhase,
       preLesson: opts.preLesson || null,
       showCheatSheet: false,
@@ -10815,6 +14158,10 @@ kbd {
       lessonTitle: opts.lessonTitle || '闯关挑战',
       baseXp: opts.baseXp || 35,
       isBoss: Boolean(opts.isBoss),
+      examId: opts.examId || null,
+      paperId: opts.paperId || null,
+      timeLeftSec: typeof opts.timeLeftSec === 'number' ? opts.timeLeftSec : null,
+      examResult: null,
       placementUnitId: opts.placementUnitId || null,
       placementTier: opts.placementTier || 2,
       placementPassed: false,
@@ -10844,8 +14191,28 @@ kbd {
       pressedKeys: []
     };
     prepareQuestionRuntime(quizState.questions[0]);
+    if (quizState.mode === 'exam-mock') {
+      startExamTimer();
+    }
     StateApi.playSound(appState, 'click');
     render();
+  }
+
+  function startExamSession(examId, paperId, isMock) {
+    var exam = (Data.EXAMS || []).find(function (e) { return e.id === examId; });
+    if (!exam) return;
+    var paper = (exam.papers || []).find(function (p) { return p.id === paperId; });
+    if (!paper || !paper.questions || paper.questions.length === 0) return;
+    startQuizSession({
+      mode: isMock ? 'exam-mock' : 'exam-practice',
+      subjectId: exam.id,
+      examId: exam.id,
+      paperId: paper.id,
+      timeLeftSec: isMock ? paper.durationMin * 60 : null,
+      lessonTitle: exam.name + ' · ' + paper.title,
+      baseXp: isMock ? 60 : 40,
+      questions: paper.questions
+    });
   }
 
   function handleStartLesson(subjectId, unitIdx, lessonIdx, lessonId) {
@@ -10960,6 +14327,18 @@ kbd {
         }
       }
     }
+    var exams = Data.EXAMS || [];
+    for (var ei = 0; ei < exams.length; ei++) {
+      var ex = exams[ei];
+      for (var pi = 0; pi < (ex.papers || []).length; pi++) {
+        var pap = ex.papers[pi];
+        for (var qi = 0; qi < pap.questions.length; qi++) {
+          if (pap.questions[qi].id === qid) {
+            return { subjectId: 'exam', lessonId: pap.id, question: pap.questions[qi] };
+          }
+        }
+      }
+    }
     return null;
   }
 
@@ -10988,7 +14367,7 @@ kbd {
 
   function submitQuizAnswer(isQuickSlash) {
     if (!quizState || quizState.checked || quizState.completed) return;
-    if (isQuickSlash && (appState.strictMode || quizState.isBoss || quizState.mode === 'placement')) return;
+    if (isQuickSlash && (appState.strictMode || quizState.isBoss || quizState.mode === 'placement' || quizState.mode === 'exam-mock')) return;
 
     var q = quizState.questions[quizState.index];
     var isCorrect = false;
@@ -11080,12 +14459,30 @@ kbd {
     }
 
     if (quizState.index + 1 >= quizState.questions.length) {
+      stopExamTimer();
       quizState.completed = true;
       var total = quizState.questions.length;
       var acc = Math.round((quizState.correctCount / total) * 100);
       var stars = acc >= 90 ? 3 : acc >= 65 ? 2 : 1;
 
-      if (quizState.mode === 'lesson' && quizState.lessonId) {
+      if ((quizState.mode === 'exam-mock' || quizState.mode === 'exam-practice') && quizState.examId && quizState.paperId) {
+        var examObj = (Data.EXAMS || []).find(function (e) { return e.id === quizState.examId; });
+        if (examObj && Array.isArray(examObj.scoreBands)) {
+          var band = examObj.scoreBands.find(function (b) { return acc >= b.minPct; }) || examObj.scoreBands[examObj.scoreBands.length - 1];
+          quizState.examResult = band;
+          var prevRec = appState.examRecords[quizState.paperId];
+          if (!prevRec || acc >= prevRec.bestPct) {
+            appState.examRecords[quizState.paperId] = {
+              bestPct: acc,
+              bestBand: band.label,
+              attempts: prevRec ? prevRec.attempts + 1 : 1
+            };
+          } else {
+            prevRec.attempts += 1;
+          }
+        }
+        quizState.earnedXp += quizState.mode === 'exam-mock' ? 35 : 20;
+      } else if (quizState.mode === 'lesson' && quizState.lessonId) {
         var bonus = Math.round(quizState.baseXp * 0.5);
         if (appState.strictMode) {
           bonus = Math.round(bonus * 1.25);
@@ -11237,6 +14634,8 @@ kbd {
       bodyHtml = UI.renderLearningMap(appState, Data);
     } else if (appState.activeView === 'flashcards') {
       bodyHtml = UI.renderFlashcardsView(appState, Data, uiState);
+    } else if (appState.activeView === 'exams') {
+      bodyHtml = UI.renderExamsView(appState, Data);
     } else if (appState.activeView === 'workbench') {
       bodyHtml = UI.renderWorkbenchView(appState, Data);
     } else if (appState.activeView === 'python-lab') {
@@ -11375,6 +14774,7 @@ kbd {
 
       /* Quiz Actions */
       case 'exit-quiz':
+        stopExamTimer();
         quizState = null;
         render();
         break;
@@ -11396,7 +14796,7 @@ kbd {
         break;
 
       case 'use-question-hint':
-        if (quizState && !quizState.checked && !quizState.hintUsed && (appState.difficultyMode || 'beginner') !== 'strict') {
+        if (quizState && !quizState.checked && !quizState.hintUsed && quizState.mode !== 'exam-mock' && (appState.difficultyMode || 'beginner') !== 'strict') {
           var hq = quizState.questions[quizState.index];
           quizState.hintUsed = true;
           var elimTarget = (appState.difficultyMode || 'beginner') === 'beginner' ? 2 : 1;
@@ -11577,6 +14977,16 @@ kbd {
       /* Flashcard Actions */
       case 'fc-filter':
         appState.flashcardFilter = actionEl.getAttribute('data-filter');
+        appState.flashcardExamId = 'all';
+        uiState.cardIndex = 0;
+        uiState.cardFlipped = false;
+        uiState.focusCardId = null;
+        StateApi.saveState(appState);
+        render();
+        break;
+
+      case 'fc-exam-filter':
+        appState.flashcardExamId = actionEl.getAttribute('data-exam-id') || 'all';
         uiState.cardIndex = 0;
         uiState.cardFlipped = false;
         uiState.focusCardId = null;
@@ -11604,12 +15014,43 @@ kbd {
 
       case 'fc-reset-filter':
         appState.flashcardFilter = 'all';
+        appState.flashcardExamId = 'all';
         appState.flashcardLevel = 'all';
         appState.flashcardTab = 'todo';
         uiState.cardIndex = 0;
         uiState.cardFlipped = false;
         uiState.focusCardId = null;
         StateApi.saveState(appState);
+        render();
+        break;
+
+      /* Exam Sprint Center Actions */
+      case 'select-exam':
+        appState.activeExam = actionEl.getAttribute('data-exam-id') || 'apcs';
+        StateApi.saveState(appState);
+        StateApi.playSound(appState, 'click');
+        render();
+        break;
+
+      case 'start-exam-mock':
+        startExamSession(actionEl.getAttribute('data-exam-id'), actionEl.getAttribute('data-paper-id'), true);
+        break;
+
+      case 'start-exam-practice':
+        startExamSession(actionEl.getAttribute('data-exam-id'), actionEl.getAttribute('data-paper-id'), false);
+        break;
+
+      case 'open-exam-flashcards':
+        appState.activeView = 'flashcards';
+        appState.flashcardFilter = 'exam';
+        appState.flashcardExamId = actionEl.getAttribute('data-exam-id') || 'all';
+        appState.flashcardLevel = 'all';
+        appState.flashcardTab = 'todo';
+        uiState.cardIndex = 0;
+        uiState.cardFlipped = false;
+        uiState.focusCardId = null;
+        StateApi.saveState(appState);
+        StateApi.playSound(appState, 'click');
         render();
         break;
 
@@ -11763,12 +15204,14 @@ kbd {
 
     if (quizState) {
       if (e.key === 'Escape') {
+        stopExamTimer();
         quizState = null;
         render();
         return;
       }
       if (quizState.completed) {
         if (e.key === 'Enter') {
+          stopExamTimer();
           quizState = null;
           render();
         }
