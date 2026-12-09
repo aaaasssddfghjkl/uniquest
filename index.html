@@ -2162,6 +2162,293 @@ kbd {
   border-bottom-width: 1px;
 }
 
+/* Inline SVG Visual Example Cards */
+.visual-demo-card {
+  margin: 14px 0 18px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+}
+
+.visual-demo-head {
+  padding: 10px 14px;
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #1e293b;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.visual-demo-svg {
+  padding: 10px;
+  background: #ffffff;
+}
+
+.visual-demo-svg svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.visual-demo-caption {
+  padding: 9px 14px 11px;
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  font-size: 12.5px;
+  color: #475569;
+  line-height: 1.55;
+}
+
+/* Simulated Office Ribbon & Canvas Question (`office_action`) */
+.office-sim-window {
+  margin: 12px 0 16px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 2px solid #cbd5e1;
+  overflow: hidden;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+  --office-accent: #2b579a;
+  --office-tint: #eff6ff;
+}
+
+.office-sim-window.theme-word {
+  --office-accent: #2b579a;
+  --office-tint: #eff6ff;
+}
+
+.office-sim-window.theme-ppt {
+  --office-accent: #d24726;
+  --office-tint: #fff7ed;
+}
+
+.office-sim-window.theme-excel {
+  --office-accent: #217346;
+  --office-tint: #f0fdf4;
+}
+
+.office-sim-titlebar {
+  background: var(--office-accent);
+  color: #ffffff;
+  padding: 9px 14px;
+  font-size: 12.5px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.office-ribbon-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 6px 10px 0;
+  background: #f1f5f9;
+  border-bottom: 1px solid #cbd5e1;
+}
+
+.office-ribbon-tab {
+  padding: 7px 13px;
+  border-radius: 8px 8px 0 0;
+  border: 1px solid transparent;
+  border-bottom: none;
+  background: transparent;
+  color: #475569;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.office-ribbon-tab.active {
+  background: #ffffff;
+  color: var(--office-accent);
+  border-color: #cbd5e1;
+  margin-bottom: -1px;
+  padding-bottom: 8px;
+}
+
+@keyframes officeTabPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.5); }
+  50% { box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.28); }
+}
+
+.office-ribbon-tab.hint-pulse {
+  background: #fef3c7;
+  color: #b45309;
+  border-color: #f59e0b;
+  animation: officeTabPulse 1.4s infinite;
+}
+
+.office-ribbon-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.office-cmd-btn {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1.5px solid #cbd5e1;
+  border-bottom-width: 3px;
+  background: #f8fafc;
+  color: #0f172a;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.office-cmd-btn:hover:not(:disabled) {
+  border-color: var(--office-accent);
+  background: var(--office-tint);
+}
+
+.office-cmd-btn.chosen {
+  border-color: var(--office-accent);
+  background: var(--office-tint);
+  color: var(--office-accent);
+}
+
+.office-cmd-btn.correct {
+  border-color: #16a34a;
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.office-cmd-btn.wrong {
+  border-color: #dc2626;
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.office-sim-canvas {
+  padding: 12px 14px;
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 12.5px;
+  color: #334155;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  font-family: var(--font-mono);
+}
+
+.office-steps-bar {
+  padding: 10px 14px;
+  background: #ffffff;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.office-step-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--office-tint);
+  border: 1px solid var(--office-accent);
+  color: var(--office-accent);
+  font-size: 12px;
+  font-weight: 800;
+  margin-right: 6px;
+}
+
+.office-step-pill.correct {
+  background: #dcfce7;
+  border-color: #16a34a;
+  color: #15803d;
+}
+
+.office-step-pill.wrong {
+  background: #fee2e2;
+  border-color: #dc2626;
+  color: #b91c1c;
+}
+
+/* Shortcut Keycap Simulator (`shortcut_sim`) */
+.shortcut-sim-box {
+  margin: 12px 0 16px;
+  padding: 16px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 2px solid #cbd5e1;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+}
+
+.shortcut-combo-slot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 54px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #f1f5f9;
+  border: 2px dashed #94a3b8;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.shortcut-pad {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.shortcut-keycap {
+  min-width: 64px;
+  padding: 10px 16px;
+  border-radius: 11px;
+  background: #ffffff;
+  border: 1.5px solid #94a3b8;
+  border-bottom-width: 4px;
+  color: #0f172a;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.08s ease, background-color 0.12s ease;
+}
+
+.shortcut-keycap:hover:not(:disabled) {
+  background: #f8fafc;
+  border-color: #3b82f6;
+}
+
+.shortcut-keycap.pressed {
+  background: #dbeafe;
+  border-color: #2563eb;
+  color: #1e40af;
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+.shortcut-keycap.correct {
+  background: #dcfce7;
+  border-color: #16a34a;
+  color: #15803d;
+}
+
+.shortcut-keycap.wrong {
+  background: #fee2e2;
+  border-color: #dc2626;
+  color: #b91c1c;
+}
+
+
 
 
   </style>
@@ -2169,7 +2456,563 @@ kbd {
 <body>
   <div id="app"></div>
   <script>
-/* === data\courses.js === */
+/* ==========================================================================
+   大学通关斩 UniQuest · Inline SVG Visual Examples & Diagrams (18 Visuals)
+   Zero external URLs for instant offline / mainland China / GitHub Pages use.
+   ========================================================================== */
+
+(function (global) {
+  'use strict';
+
+  var VISUALS = {
+    /* ----------------------------------------------------------------------
+       WORD (6 Visuals)
+       ---------------------------------------------------------------------- */
+    'word-styles-toc': {
+      title: '图解示范 · 「样式」→「导航窗格」→「自动目录」三步联动',
+      caption: '套用「标题 1/2/3」大纲样式后，左侧导航窗格即时出现结构树，右侧目录才可一键生成并按 F9 同步页码。',
+      svg: '<svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, Microsoft YaHei, sans-serif">' +
+        '<rect width="640" height="240" rx="14" fill="#f8fafc"/>' +
+        '<rect x="18" y="24" width="176" height="192" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>' +
+        '<rect x="18" y="24" width="176" height="32" rx="10" fill="#2b579a"/>' +
+        '<text x="32" y="45" fill="#ffffff" font-size="13" font-weight="700">1. 开始 → 样式库</text>' +
+        '<rect x="30" y="70" width="152" height="32" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>' +
+        '<text x="40" y="91" fill="#1e3a8a" font-size="13" font-weight="800">标题 1 · 一级章节</text>' +
+        '<rect x="42" y="112" width="140" height="28" rx="6" fill="#eff6ff" stroke="#60a5fa"/>' +
+        '<text x="52" y="131" fill="#1d4ed8" font-size="12" font-weight="700">标题 2 · 二级小节</text>' +
+        '<rect x="54" y="148" width="128" height="26" rx="6" fill="#f1f5f9" stroke="#94a3b8"/>' +
+        '<text x="64" y="166" fill="#475569" font-size="12">标题 3 · 三级条目</text>' +
+        '<text x="30" y="198" fill="#dc2626" font-size="11" font-weight="700">✗ 切忌只调黑体大字号</text>' +
+        '<path d="M202 120 L226 120" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>' +
+        '<polygon points="224,114 234,120 224,126" fill="#2563eb"/>' +
+        '<rect x="238" y="24" width="170" height="192" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>' +
+        '<rect x="238" y="24" width="170" height="32" rx="10" fill="#1d4ed8"/>' +
+        '<text x="250" y="45" fill="#ffffff" font-size="13" font-weight="700">2. 导航窗格 (Ctrl+F)</text>' +
+        '<text x="250" y="78" fill="#0f172a" font-size="12" font-weight="700">▼ 第1章 绪论</text>' +
+        '<text x="266" y="100" fill="#334155" font-size="11.5">1.1 研究背景</text>' +
+        '<text x="266" y="120" fill="#334155" font-size="11.5">1.2 本文贡献</text>' +
+        '<text x="250" y="144" fill="#0f172a" font-size="12" font-weight="700">▼ 第2章 系统设计</text>' +
+        '<text x="266" y="166" fill="#334155" font-size="11.5">2.1 总体架构</text>' +
+        '<rect x="250" y="180" width="146" height="24" rx="5" fill="#dcfce7"/>' +
+        '<text x="258" y="196" fill="#15803d" font-size="11" font-weight="700">拖拽即可整章调顺序</text>' +
+        '<path d="M416 120 L440 120" stroke="#16a34a" stroke-width="3" stroke-linecap="round"/>' +
+        '<polygon points="438,114 448,120 438,126" fill="#16a34a"/>' +
+        '<rect x="452" y="24" width="170" height="192" rx="10" fill="#ffffff" stroke="#86efac" stroke-width="2"/>' +
+        '<rect x="452" y="24" width="170" height="32" rx="10" fill="#16a34a"/>' +
+        '<text x="464" y="45" fill="#ffffff" font-size="13" font-weight="700">3. 引用 → 自动目录</text>' +
+        '<text x="466" y="78" fill="#0f172a" font-size="12" font-weight="700">目录</text>' +
+        '<text x="466" y="100" fill="#334155" font-size="11">第1章 绪论 .......... 1</text>' +
+        '<text x="476" y="120" fill="#475569" font-size="11">1.1 背景 ............ 2</text>' +
+        '<text x="466" y="142" fill="#334155" font-size="11">第2章 系统设计 ..... 5</text>' +
+        '<rect x="464" y="162" width="146" height="42" rx="7" fill="#fef9c3" stroke="#eab308"/>' +
+        '<text x="474" y="180" fill="#854d0e" font-size="11.5" font-weight="700">按 F9 一键更新页码</text>' +
+        '<text x="474" y="196" fill="#a16207" font-size="10.5">Ctrl+点击条目直接跳转</text>' +
+        '</svg>'
+    },
+    'word-section-break': {
+      title: '图解示范 · 下一页「分节符」隔开封面 / 摘要 / 正文',
+      caption: '只有用「分节符（下一页）」并在后一节关闭「链接到前一节」，才能让封面无页码、摘要用罗马 I,II、正文从 1 重新编页。',
+      svg: '<svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, Microsoft YaHei, sans-serif">' +
+        '<rect width="640" height="240" rx="14" fill="#f8fafc"/>' +
+        '<rect x="20" y="22" width="172" height="196" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>' +
+        '<rect x="20" y="22" width="172" height="28" rx="10" fill="#475569"/>' +
+        '<text x="34" y="41" fill="#ffffff" font-size="12.5" font-weight="700">第 1 节：论文封面</text>' +
+        '<rect x="42" y="68" width="128" height="14" rx="4" fill="#cbd5e1"/>' +
+        '<rect x="54" y="92" width="104" height="10" rx="4" fill="#e2e8f0"/>' +
+        '<rect x="64" y="110" width="84" height="10" rx="4" fill="#e2e8f0"/>' +
+        '<rect x="34" y="176" width="144" height="28" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="4 3"/>' +
+        '<text x="58" y="194" fill="#64748b" font-size="12" font-weight="700">页脚：无页码</text>' +
+        '<line x1="208" y1="26" x2="208" y2="214" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6 4"/>' +
+        '<rect x="178" y="102" width="60" height="36" rx="6" fill="#fee2e2" stroke="#dc2626"/>' +
+        '<text x="184" y="118" fill="#b91c1c" font-size="10.5" font-weight="800">分节符</text>' +
+        '<text x="184" y="132" fill="#b91c1c" font-size="10">(下一页)</text>' +
+        '<rect x="224" y="22" width="172" height="196" rx="10" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>' +
+        '<rect x="224" y="22" width="172" height="28" rx="10" fill="#2563eb"/>' +
+        '<text x="238" y="41" fill="#ffffff" font-size="12.5" font-weight="700">第 2 节：目录与摘要</text>' +
+        '<text x="238" y="72" fill="#1e3a8a" font-size="11.5" font-weight="700">断开「链接到前一节」</text>' +
+        '<rect x="238" y="84" width="144" height="8" rx="4" fill="#dbeafe"/>' +
+        '<rect x="238" y="100" width="120" height="8" rx="4" fill="#dbeafe"/>' +
+        '<rect x="238" y="116" width="136" height="8" rx="4" fill="#dbeafe"/>' +
+        '<rect x="238" y="176" width="144" height="28" rx="6" fill="#eff6ff" stroke="#2563eb"/>' +
+        '<text x="256" y="194" fill="#1d4ed8" font-size="12" font-weight="800">页脚：罗马 I, II, III</text>' +
+        '<line x1="412" y1="26" x2="412" y2="214" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6 4"/>' +
+        '<rect x="382" y="102" width="60" height="36" rx="6" fill="#fee2e2" stroke="#dc2626"/>' +
+        '<text x="388" y="118" fill="#b91c1c" font-size="10.5" font-weight="800">分节符</text>' +
+        '<text x="388" y="132" fill="#b91c1c" font-size="10">(下一页)</text>' +
+        '<rect x="428" y="22" width="192" height="196" rx="10" fill="#ffffff" stroke="#4ade80" stroke-width="2"/>' +
+        '<rect x="428" y="22" width="192" height="28" rx="10" fill="#16a34a"/>' +
+        '<text x="444" y="41" fill="#ffffff" font-size="12.5" font-weight="700">第 3 节：论文正文</text>' +
+        '<text x="442" y="72" fill="#15803d" font-size="11.5" font-weight="700">断开链接 + 起始页码设为 1</text>' +
+        '<rect x="442" y="86" width="164" height="8" rx="4" fill="#dcfce7"/>' +
+        '<rect x="442" y="102" width="142" height="8" rx="4" fill="#dcfce7"/>' +
+        '<rect x="442" y="118" width="156" height="8" rx="4" fill="#dcfce7"/>' +
+        '<rect x="442" y="134" width="130" height="8" rx="4" fill="#dcfce7"/>' +
+        '<rect x="442" y="176" width="164" height="28" rx="6" fill="#f0fdf4" stroke="#16a34a"/>' +
+        '<text x="458" y="194" fill="#15803d" font-size="12" font-weight="800">页脚：阿拉伯第 1, 2, 3 页</text>' +
+        '</svg>'
+    },
+    'word-table-three-line': {
+      title: '图解示范 · 学术论文标准「三线表」线宽解剖',
+      caption: '标准三线表彻底取消所有竖线与中间横线：顶线与底线用 1.5 磅粗线，表头栏目线用 0.75 磅细线，跨页长表开启「重复标题行」。',
+      svg: '<svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, Microsoft YaHei, sans-serif">' +
+        '<rect width="640" height="240" rx="14" fill="#f8fafc"/>' +
+        '<text x="40" y="38" fill="#0f172a" font-size="14" font-weight="800">表 2-1 实验组与对照组核心指标对比（正确学术范例）</text>' +
+        '<rect x="36" y="54" width="388" height="148" rx="8" fill="#ffffff" stroke="#e2e8f0"/>' +
+        '<line x1="52" y1="68" x2="408" y2="68" stroke="#0f172a" stroke-width="3.5"/>' +
+        '<text x="66" y="90" fill="#0f172a" font-size="13" font-weight="800">组别</text>' +
+        '<text x="160" y="90" fill="#0f172a" font-size="13" font-weight="800">样本数 N</text>' +
+        '<text x="256" y="90" fill="#0f172a" font-size="13" font-weight="800">均值 ± SD</text>' +
+        '<text x="352" y="90" fill="#0f172a" font-size="13" font-weight="800">P 值</text>' +
+        '<line x1="52" y1="100" x2="408" y2="100" stroke="#0f172a" stroke-width="1.5"/>' +
+        '<text x="66" y="124" fill="#334155" font-size="12.5">实验组 A</text>' +
+        '<text x="176" y="124" fill="#334155" font-size="12.5">64</text>' +
+        '<text x="256" y="124" fill="#334155" font-size="12.5">88.4 ± 4.1</text>' +
+        '<text x="352" y="124" fill="#16a34a" font-size="12.5" font-weight="700">0.003</text>' +
+        '<text x="66" y="150" fill="#334155" font-size="12.5">实验组 B</text>' +
+        '<text x="176" y="150" fill="#334155" font-size="12.5">62</text>' +
+        '<text x="256" y="150" fill="#334155" font-size="12.5">84.9 ± 5.2</text>' +
+        '<text x="352" y="150" fill="#334155" font-size="12.5">0.021</text>' +
+        '<text x="66" y="176" fill="#334155" font-size="12.5">对照组</text>' +
+        '<text x="176" y="176" fill="#334155" font-size="12.5">60</text>' +
+        '<text x="256" y="176" fill="#334155" font-size="12.5">75.2 ± 6.0</text>' +
+        '<text x="352" y="176" fill="#334155" font-size="12.5">—</text>' +
+        '<line x1="52" y1="188" x2="408" y2="188" stroke="#0f172a" stroke-width="3.5"/>' +
+        '<rect x="442" y="54" width="176" height="44" rx="8" fill="#dbeafe" stroke="#2563eb"/>' +
+        '<text x="454" y="74" fill="#1e40af" font-size="12" font-weight="800">① 顶线 &amp; 底线：1.5 磅</text>' +
+        '<text x="454" y="90" fill="#1d4ed8" font-size="11">表格上框线 + 下框线</text>' +
+        '<rect x="442" y="108" width="176" height="44" rx="8" fill="#fef3c7" stroke="#f59e0b"/>' +
+        '<text x="454" y="128" fill="#92400e" font-size="12" font-weight="800">② 栏目线：0.75 磅</text>' +
+        '<text x="454" y="144" fill="#b45309" font-size="11">表头行下方唯一细横线</text>' +
+        '<rect x="442" y="162" width="176" height="44" rx="8" fill="#dcfce7" stroke="#16a34a"/>' +
+        '<text x="454" y="182" fill="#15803d" font-size="12" font-weight="800">③ 零竖线 · 跨页重复行</text>' +
+        '<text x="454" y="198" fill="#166534" font-size="11">表题在表格上方 / 居中</text>' +
+        '</svg>'
+    },
+    'word-paragraph-spacing': {
+      title: '图解示范 · 「固定值行距切半图片」与「段落缩进/孤行控制」',
+      caption: '插图所在段落一旦设为「行距：固定值 20 磅」，图片上半部分就会被切掉！正确做法是改「单倍行距」并设为居中。',
+      svg: '<svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, Microsoft YaHei, sans-serif">' +
+        '<rect width="640" height="240" rx="14" fill="#f8fafc"/>' +
+        '<rect x="22" y="22" width="286" height="196" rx="10" fill="#fff1f2" stroke="#fca5a5" stroke-width="1.5"/>' +
+        '<text x="38" y="48" fill="#be123c" font-size="13.5" font-weight="800">❌ 常见翻车：图片只露一条底边</text>' +
+        '<rect x="46" y="64" width="238" height="114" rx="8" fill="#ffffff" stroke="#fecdd3"/>' +
+        '<text x="60" y="88" fill="#475569" font-size="12">实验架构图如下图所示：</text>' +
+        '<rect x="86" y="114" width="158" height="22" rx="4" fill="#e2e8f0" stroke="#94a3b8"/>' +
+        '<text x="98" y="130" fill="#dc2626" font-size="11" font-weight="700">[图片上半部分被裁剪消失]</text>' +
+        '<text x="60" y="160" fill="#9f1239" font-size="11.5">原因：行距设为「固定值 20 磅」</text>' +
+        '<text x="38" y="202" fill="#dc2626" font-size="12" font-weight="700">顺带禁区：手敲 4 个空格假首行缩进</text>' +
+        '<rect x="332" y="22" width="286" height="196" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="2"/>' +
+        '<text x="348" y="48" fill="#15803d" font-size="13.5" font-weight="800">✅ 正确设定：单倍行距 + 首行缩进</text>' +
+        '<rect x="354" y="64" width="242" height="114" rx="8" fill="#ffffff" stroke="#bbf7d0"/>' +
+        '<rect x="406" y="76" width="138" height="62" rx="6" fill="#dbeafe" stroke="#2563eb"/>' +
+        '<text x="434" y="111" fill="#1e3a8a" font-size="12.5" font-weight="800">图片完整显示</text>' +
+        '<text x="412" y="158" fill="#334155" font-size="11.5">图 1-1 系统总体架构图</text>' +
+        '<text x="348" y="202" fill="#15803d" font-size="12" font-weight="700">首行缩进 2 字符 · 标题勾「与下段同页」</text>' +
+        '</svg>'
+    },
+    'word-shortcuts-map': {
+      title: 'Word 效率快捷键与排版功能区地图',
+      caption: '日常写报告 90% 的重复操作靠这 6 组组合键完成：无格式粘贴、硬分页、查找替换、格式刷与目录更新。',
+      svg: '<svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, Microsoft YaHei, sans-serif">' +
+        '<rect width="640" height="240" rx="14" fill="#eff6ff"/>' +
+        '<rect x="20" y="20" width="190" height="90" rx="10" fill="#ffffff" stroke="#93c5fd"/>' +
+        '<rect x="34" y="34" width="114" height="26" rx="6" fill="#1e293b"/>' +
+        '<text x="46" y="51" fill="#ffffff" font-size="12" font-weight="700">Ctrl + Enter</text>' +
+        '<text x="34" y="80" fill="#1e3a8a" font-size="13" font-weight="800">直接插入分页符</text>' +
+        '<text x="34" y="98" fill="#64748b" font-size="11">拒绝连敲 10 次空回车</text>' +
+        '<rect x="225" y="20" width="190" height="90" rx="10" fill="#ffffff" stroke="#93c5fd"/>' +
+        '<rect x="239" y="34" width="128" height="26" rx="6" fill="#1e293b"/>' +
+        '<text x="251" y="51" fill="#ffffff" font-size="12" font-weight="700">Ctrl + Shift + V</text>' +
+        '<text x="239" y="80" fill="#1e3a8a" font-size="13" font-weight="800">无格式纯文本粘贴</text>' +
+        '<text x="239" y="98" fill="#64748b" font-size="11">洗掉知网/网页灰底色</text>' +
+        '<rect x="430" y="20" width="190" height="90" rx="10" fill="#ffffff" stroke="#93c5fd"/>' +
+        '<rect x="444" y="34" width="84" height="26" rx="6" fill="#1e293b"/>' +
+        '<text x="456" y="51" fill="#ffffff" font-size="12" font-weight="700">Ctrl + H</text>' +
+        '<text x="444" y="80" fill="#1e3a8a" font-size="13" font-weight="800">批量查找与替换</text>' +
+        '<text x="444" y="98" fill="#64748b" font-size="11">^p^p 替换为 ^p 删空行</text>' +
+        '<rect x="20" y="128" width="190" height="90" rx="10" fill="#ffffff" stroke="#93c5fd"/>' +
+        '<rect x="34" y="142" width="124" height="26" rx="6" fill="#2563eb"/>' +
+        '<text x="46" y="159" fill="#ffffff" font-size="12" font-weight="700">Ctrl + Shift + C/V</text>' +
+        '<text x="34" y="188" fill="#1e3a8a" font-size="13" font-weight="800">键盘版格式刷</text>' +
+        '<text x="34" y="206" fill="#64748b" font-size="11">C 吸取格式 · V 无限连刷</text>' +
+        '<rect x="225" y="128" width="190" height="90" rx="10" fill="#ffffff" stroke="#93c5fd"/>' +
+        '<rect x="239" y="142" width="96" height="26" rx="6" fill="#2563eb"/>' +
+        '<text x="251" y="159" fill="#ffffff" font-size="12" font-weight="700">Alt + Shift + ↑/↓</text>' +
+        '<text x="239" y="188" fill="#1e3a8a" font-size="13" font-weight="800">上下整段/整行移位</text>' +
+        '<text x="239" y="206" fill="#64748b" font-size="11">调表格行顺序神键</text>' +
+        '<rect x="430" y="128" width="190" height="90" rx="10" fill="#ffffff" stroke="#93c5fd"/>' +
+        '<rect x="444" y="142" width="76" height="26" rx="6" fill="#16a34a"/>' +
+        '<text x="456" y="159" fill="#ffffff" font-size="12" font-weight="700">F9 / F4</text>' +
+        '<text x="444" y="188" fill="#15803d" font-size="13" font-weight="800">更新域 / 重复上一步</text>' +
+        '<text x="444" y="206" fill="#64748b" font-size="11">F9刷目录 · F4重复标红</text>' +
+        '</svg>'
+    },
+    'word-review-mailmerge': {
+      title: '图解示范 · 导师改稿「修订模式」与「邮件合并」批量发函',
+      caption: '给导师/客户发定稿前，务必用「接受所有修订并停止修订」定稿；群发 300 份通知书用「Word 模板 + Excel 名单」一键合并。',
+      svg: '<svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, Microsoft YaHei, sans-serif">' +
+        '<rect width="640" height="240" rx="14" fill="#f8fafc"/>' +
+        '<rect x="20" y="24" width="278" height="192" rx="10" fill="#ffffff" stroke="#cbd5e1"/>' +
+        '<text x="36" y="50" fill="#2563eb" font-size="13.5" font-weight="800">1. 审阅协作：修订 + 比较两个版本</text>' +
+        '<rect x="36" y="66" width="246" height="72" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>' +
+        '<text x="48" y="90" fill="#334155" font-size="12">乙方违约金为合同总额的 </text>' +
+        '<text x="196" y="90" fill="#dc2626" font-size="12" text-decoration="line-through">10%</text>' +
+        '<text x="226" y="90" fill="#16a34a" font-size="12" font-weight="800"> 30%</text>' +
+        '<rect x="48" y="106" width="222" height="22" rx="4" fill="#fef3c7"/>' +
+        '<text x="56" y="121" fill="#92400e" font-size="11">💬 批注：条款暗改可被「比较」捉出</text>' +
+        '<text x="36" y="166" fill="#0f172a" font-size="12" font-weight="700">终稿铁律：点「接受所有修订」+ 关闭修订</text>' +
+        '<text x="36" y="188" fill="#64748b" font-size="11.5">再运行「检查文档」清掉隐藏批注与作者隐私</text>' +
+        '<rect x="318" y="24" width="302" height="192" rx="10" fill="#ffffff" stroke="#86efac" stroke-width="1.5"/>' +
+        '<text x="334" y="50" fill="#15803d" font-size="13.5" font-weight="800">2. 邮件合并：批量生成 300 份文件</text>' +
+        '<rect x="334" y="68" width="118" height="60" rx="8" fill="#dcfce7" stroke="#16a34a"/>' +
+        '<text x="346" y="90" fill="#14532d" font-size="12" font-weight="800">📊 Excel 名单</text>' +
+        '<text x="346" y="110" fill="#166534" font-size="11">姓名 | 专业 | 学号</text>' +
+        '<text x="460" y="104" fill="#16a34a" font-size="18" font-weight="800">+</text>' +
+        '<rect x="482" y="68" width="122" height="60" rx="8" fill="#dbeafe" stroke="#2563eb"/>' +
+        '<text x="494" y="90" fill="#1e3a8a" font-size="12" font-weight="800">📄 Word 母板</text>' +
+        '<text x="494" y="110" fill="#1d4ed8" font-size="11">亲爱的 «姓名» 同学</text>' +
+        '<path d="M468 138 L468 156" stroke="#16a34a" stroke-width="2.5"/>' +
+        '<polygon points="462,154 474,154 468,162" fill="#16a34a"/>' +
+        '<rect x="334" y="166" width="270" height="36" rx="8" fill="#f0fdf4" stroke="#4ade80"/>' +
+        '<text x="352" y="189" fill="#15803d" font-size="12" font-weight="800">完成并合并 → 一秒输出 300 份独立 PDF</text>' +
+        '</svg>'
+    },
+
+    /* ----------------------------------------------------------------------
+       PPT (6 Visuals)
+       ---------------------------------------------------------------------- */
+    'ppt-crap-compare': {
+      title: '对比范例 · 「满屏大段字」 vs 「CRAP 卡片化重点排版」',
+      caption: '把整段话拆成「核心数字高亮 + 3 张对齐卡片」，汇报时老师/领导 3 秒就能抓住结论，再也不用逐字念 PPT。',
+      svg: '<svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, Microsoft YaHei, sans-serif">' +
+        '<rect width="640" height="240" rx="14" fill="#f8fafc"/>' +
+        '<rect x="20" y="20" width="286" height="200" rx="10" fill="#fff1f2" stroke="#fca5a5"/>' +
+        '<text x="36" y="44" fill="#be123c" font-size="13" font-weight="800">❌ 常见 Word 搬家式 PPT</text>' +
+        '<rect x="36" y="56" width="254" height="146" rx="8" fill="#ffffff" stroke="#fecdd3"/>' +
+        '<text x="48" y="78" fill="#0f172a" font-size="12" font-weight="700">项目总结汇报</text>' +
+        '<text x="48" y="100" fill="#64748b" font-size="10.5">本季度我们团队认真开展调研完成了</text>' +
+        '<text x="48" y="116" fill="#64748b" font-size="10.5">三个阶段工作共计访谈一百二十位同</text>' +
+        '<text x="48" y="132" fill="#64748b" font-size="10.5">学其中百分之八十二认可新方案效率</text>' +
+        '<text x="48" y="148" fill="#64748b" font-size="10.5">提升了三点二倍并降低了百分之四十</text>' +
+        '<text x="48" y="164" fill="#64748b" font-size="10.5">时间成本后续还将继续推进落地执行</text>' +
+        '<text x="48" y="188" fill="#dc2626" font-size="11" font-weight="700">问题：无留白、无对比、观众全走神</text>' +
+        '<rect x="334" y="20" width="286" height="200" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="2"/>' +
+        '<text x="350" y="44" fill="#15803d" font-size="13" font-weight="800">✅ 高级版：结论标题 + CRAP 三卡片</text>' +
+        '<rect x="350" y="56" width="254" height="146" rx="8" fill="#ffffff" stroke="#bbf7d0"/>' +
+        '<text x="362" y="76" fill="#0f172a" font-size="12" font-weight="800">新方案获 82% 认可，效率提升 3.2 倍</text>' +
+        '<rect x="362" y="90" width="72" height="80" rx="6" fill="#eff6ff" stroke="#93c5fd"/>' +
+        '<text x="374" y="120" fill="#2563eb" font-size="17" font-weight="800">82%</text>' +
+        '<text x="372" y="148" fill="#475569" font-size="10.5">同学认可</text>' +
+        '<rect x="441" y="90" width="72" height="80" rx="6" fill="#fff7ed" stroke="#fdba74"/>' +
+        '<text x="453" y="120" fill="#ea580c" font-size="17" font-weight="800">3.2x</text>' +
+        '<text x="451" y="148" fill="#475569" font-size="10.5">处理提速</text>' +
+        '<rect x="520" y="90" width="72" height="80" rx="6" fill="#f0fdf4" stroke="#86efac"/>' +
+        '<text x="530" y="120" fill="#16a34a" font-size="17" font-weight="800">-40%</text>' +
+        '<text x="530" y="148" fill="#475569" font-size="10.5">耗时下降</text>' +
+        '<text x="362" y="190" fill="#15803d" font-size="11" font-weight="700">对齐 + 留白 + 数字对比 + 亲密分组</text>' +
+        '</svg>'
+    },
+    'ppt-master-grid': {
+      title: '图解示范 · 「幻灯片母版 (Slide Master)」与 60-30-10 配色',
+      caption: '在【视图 → 幻灯片母版】里一次性放好校徽 Logo、页脚和参考线，全套 30 页自动继承、不会误拖偏位。',
+      svg: '<svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, Microsoft YaHei, sans-serif">' +
+        '<rect width="640" height="240" rx="14" fill="#fff7ed"/>' +
+        '<rect x="20" y="22" width="320" height="196" rx="10" fill="#ffffff" stroke="#fdba74" stroke-width="2"/>' +
+        '<rect x="20" y="22" width="320" height="30" rx="10" fill="#ea580c"/>' +
+        '<text x="34" y="42" fill="#ffffff" font-size="12.5" font-weight="800">幻灯片母版（母版改 1 次，全套 30 页同步）</text>' +
+        '<line x1="44" y1="56" x2="44" y2="210" stroke="#94a3b8" stroke-dasharray="4 3"/>' +
+        '<line x1="316" y1="56" x2="316" y2="210" stroke="#94a3b8" stroke-dasharray="4 3"/>' +
+        '<rect x="44" y="66" width="180" height="22" rx="4" fill="#ffedd5" stroke="#fb923c" stroke-dasharray="3 2"/>' +
+        '<text x="52" y="81" fill="#9a3412" font-size="11" font-weight="700">固定 Action Title 标题占位符</text>' +
+        '<rect x="256" y="62" width="60" height="24" rx="5" fill="#1e293b"/>' +
+        '<text x="266" y="78" fill="#ffffff" font-size="10.5" font-weight="700">校徽Logo</text>' +
+        '<rect x="44" y="102" width="272" height="72" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="4 3"/>' +
+        '<text x="116" y="142" fill="#64748b" font-size="12">16:9 宽屏内容安全区（上下左右对齐参考线）</text>' +
+        '<text x="44" y="198" fill="#64748b" font-size="10.5">页脚版权信息 · 自动页码 ‹#›</text>' +
+        '<rect x="358" y="22" width="262" height="196" rx="10" fill="#ffffff" stroke="#fed7aa"/>' +
+        '<text x="374" y="48" fill="#9a3412" font-size="13.5" font-weight="800">60 - 30 - 10 商业配色比例</text>' +
+        '<rect x="374" y="64" width="230" height="36" rx="7" fill="#f1f5f9" stroke="#cbd5e1"/>' +
+        '<text x="386" y="87" fill="#334155" font-size="12" font-weight="700">60% 背景中性色（白 / 浅灰）</text>' +
+        '<rect x="374" y="112" width="230" height="36" rx="7" fill="#1e3a8a"/>' +
+        '<text x="386" y="135" fill="#ffffff" font-size="12" font-weight="700">30% 品牌主色（深海蓝 / 墨绿）</text>' +
+        '<rect x="374" y="160" width="230" height="36" rx="7" fill="#f97316"/>' +
+        '<text x="386" y="183" fill="#ffffff" font-size="12" font-weight="800">10% 强调亮色（只标关键数字）</text>' +
+        '</svg>'
+    },
+    'ppt-boolean-shapes': {
+      title: '实操范例 · 「形状格式 → 合并形状」五大布尔运算一眼分清',
+      caption: '先选矩形/照片，按住 Ctrl 再选圆，用「相交」就能把人物裁成圆形头像；「剪除」可做中间镂空遮罩。',
+      svg: '<svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, Microsoft YaHei, sans-serif">' +
+        '<rect width="640" height="240" rx="14" fill="#f8fafc"/>' +
+        '<rect x="18" y="26" width="112" height="188" rx="10" fill="#ffffff" stroke="#cbd5e1"/>' +
+        '<rect x="40" y="62" width="44" height="44" rx="4" fill="#3b82f6"/>' +
+        '<circle cx="84" cy="96" r="24" fill="#3b82f6"/>' +
+        '<text x="54" y="156" fill="#0f172a" font-size="13" font-weight="800">联合</text>' +
+        '<text x="32" y="178" fill="#64748b" font-size="11">合成一个新轮廓</text>' +
+        '<rect x="140" y="26" width="112" height="188" rx="10" fill="#ffffff" stroke="#cbd5e1"/>' +
+        '<path d="M162 62 H206 V74 A24 24 0 0 0 184 106 H162 Z" fill="#8b5cf6"/>' +
+        '<circle cx="206" cy="96" r="24" fill="#8b5cf6" fill-opacity="0.45"/>' +
+        '<text x="176" y="156" fill="#0f172a" font-size="13" font-weight="800">组合</text>' +
+        '<text x="154" y="178" fill="#64748b" font-size="11">重叠部分变透明</text>' +
+        '<rect x="262" y="26" width="112" height="188" rx="10" fill="#ffffff" stroke="#cbd5e1"/>' +
+        '<rect x="284" y="62" width="42" height="42" fill="#10b981"/>' +
+        '<circle cx="332" cy="98" r="22" fill="#34d399" stroke="#ffffff" stroke-width="2"/>' +
+        '<text x="298" y="156" fill="#0f172a" font-size="13" font-weight="800">拆分</text>' +
+        '<text x="274" y="178" fill="#64748b" font-size="11">切碎成独立小块</text>' +
+        '<rect x="384" y="26" width="118" height="188" rx="10" fill="#fff7ed" stroke="#f97316" stroke-width="2"/>' +
+        '<rect x="408" y="60" width="44" height="44" fill="none" stroke="#cbd5e1" stroke-dasharray="3 2"/>' +
+        '<circle cx="446" cy="94" r="24" fill="none" stroke="#cbd5e1" stroke-dasharray="3 2"/>' +
+        '<path d="M424 94 A22 22 0 0 1 452 72 L452 104 Z" fill="#ea580c"/>' +
+        '<text x="414" y="156" fill="#c2410c" font-size="13" font-weight="800">⭐ 相交</text>' +
+        '<text x="394" y="178" fill="#9a3412" font-size="11">仅留重叠区/裁头像</text>' +
+        '<rect x="512" y="26" width="110" height="188" rx="10" fill="#ffffff" stroke="#cbd5e1"/>' +
+        '<rect x="534" y="62" width="44" height="44" fill="#ef4444"/>' +
+        '<circle cx="576" cy="94" r="22" fill="#f8fafc"/>' +
+        '<text x="546" y="156" fill="#0f172a" font-size="13" font-weight="800">剪除</text>' +
+        '<text x="524" y="178" fill="#64748b" font-size="11">先选减去后选图形</text>' +
+        '</svg>'
+    },
+    'ppt-align-distribute': {
+      title: '实操范例 · 「顶端对齐 + 横向分布」与「选择窗格」管图层',
+      caption: '全选 3 张乱放的卡片，点「排列→对齐→顶端对齐 + 横向分布」，1 秒变整齐；图层被遮住时去「选择窗格」直接点选！',
+      svg: '<svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, Microsoft YaHei, sans-serif">' +
+        '<rect width="640" height="240" rx="14" fill="#f8fafc"/>' +
+        '<rect x="20" y="22" width="286" height="196" rx="10" fill="#ffffff" stroke="#cbd5e1"/>' +
+        '<text x="36" y="46" fill="#dc2626" font-size="13" font-weight="800">整理前：高矮错位、间距不等</text>' +
+        '<rect x="42" y="72" width="60" height="54" rx="6" fill="#fed7aa" stroke="#f97316"/>' +
+        '<rect x="128" y="96" width="60" height="54" rx="6" fill="#fed7aa" stroke="#f97316"/>' +
+        '<rect x="196" y="64" width="60" height="54" rx="6" fill="#fed7aa" stroke="#f97316"/>' +
+        '<text x="36" y="196" fill="#64748b" font-size="12">手拖动很难对准像素，越看越业余</text>' +
+        '<rect x="334" y="22" width="286" height="196" rx="10" fill="#ffffff" stroke="#4ade80" stroke-width="2"/>' +
+        '<text x="350" y="46" fill="#15803d" font-size="13" font-weight="800">顶端对齐 + 横向分布（或 Ctrl+D）</text>' +
+        '<line x1="350" y1="80" x2="600" y2="80" stroke="#2563eb" stroke-dasharray="4 3"/>' +
+        '<rect x="358" y="80" width="66" height="62" rx="6" fill="#dbeafe" stroke="#2563eb"/>' +
+        '<rect x="444" y="80" width="66" height="62" rx="6" fill="#dbeafe" stroke="#2563eb"/>' +
+        '<rect x="530" y="80" width="66" height="62" rx="6" fill="#dbeafe" stroke="#2563eb"/>' +
+        '<text x="426" y="114" fill="#2563eb" font-size="11" font-weight="800">↔</text>' +
+        '<text x="512" y="114" fill="#2563eb" font-size="11" font-weight="800">↔</text>' +
+        '<text x="350" y="176" fill="#15803d" font-size="12" font-weight="700">Ctrl+D 复制后挪好第2个，再按 Ctrl+D 自动等距</text>' +
+        '<text x="350" y="198" fill="#475569" font-size="11">选不到底层图片？去【开始 → 排列 → 选择窗格】</text>' +
+        '</svg>'
+    },
+    'ppt-chart-mislead': {
+      title: '数据可视化铁律 · 柱状图 Y 轴从 0 起步防误导',
+      caption: '柱状图靠柱子高度表达数值比例：Y 轴从 95 截断会让 2% 的微小波动看起来像暴涨 5 倍，专业答辩一定要从 0 起步！',
+      svg: '<svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, Microsoft YaHei, sans-serif">' +
+        '<rect width="640" height="240" rx="14" fill="#f8fafc"/>' +
+        '<rect x="20" y="22" width="286" height="196" rx="10" fill="#fff1f2" stroke="#fca5a5"/>' +
+        '<text x="36" y="46" fill="#be123c" font-size="13" font-weight="800">❌ 误导画法：Y 轴从 95 起跳</text>' +
+        '<line x1="60" y1="68" x2="60" y2="174" stroke="#64748b" stroke-width="1.5"/>' +
+        '<line x1="60" y1="174" x2="274" y2="174" stroke="#64748b" stroke-width="1.5"/>' +
+        '<text x="34" y="174" fill="#dc2626" font-size="11" font-weight="800">95</text>' +
+        '<text x="30" y="78" fill="#64748b" font-size="11">102</text>' +
+        '<rect x="92" y="150" width="38" height="24" fill="#94a3b8"/>' +
+        '<text x="98" y="144" fill="#475569" font-size="11">97万</text>' +
+        '<rect x="180" y="76" width="38" height="98" fill="#ef4444"/>' +
+        '<text x="184" y="70" fill="#dc2626" font-size="11" font-weight="800">101万</text>' +
+        '<text x="36" y="202" fill="#be123c" font-size="11.5">视觉上像暴涨 4 倍，实际仅差 4%</text>' +
+        '<rect x="334" y="22" width="286" height="196" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="2"/>' +
+        '<text x="350" y="46" fill="#15803d" font-size="13" font-weight="800">✅ 专业画法：Y 轴归 0 + 高亮主角</text>' +
+        '<line x1="374" y1="68" x2="374" y2="174" stroke="#64748b" stroke-width="1.5"/>' +
+        '<line x1="374" y1="174" x2="588" y2="174" stroke="#64748b" stroke-width="1.5"/>' +
+        '<text x="356" y="174" fill="#16a34a" font-size="11" font-weight="800">0</text>' +
+        '<text x="344" y="78" fill="#64748b" font-size="11">120</text>' +
+        '<rect x="410" y="88" width="38" height="86" fill="#cbd5e1"/>' +
+        '<text x="416" y="82" fill="#64748b" font-size="11">97万</text>' +
+        '<rect x="498" y="84" width="38" height="90" fill="#2563eb"/>' +
+        '<text x="498" y="78" fill="#1d4ed8" font-size="11" font-weight="800">101万 (+4%)</text>' +
+        '<text x="350" y="202" fill="#15803d" font-size="11.5">柱长比例真实，若看波动请改折线图</text>' +
+        '</svg>'
+    },
+    'ppt-presenter-shortcuts': {
+      title: 'PPT 答辩救场神键与「双屏演讲者视图」',
+      caption: '电脑屏能看下一页预览、计时器和备注讲稿，投影大屏只给观众看干净幻灯片！按 Alt+F5 即可开启演讲者视图。',
+      svg: '<svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, Microsoft YaHei, sans-serif">' +
+        '<rect width="640" height="240" rx="14" fill="#fff7ed"/>' +
+        '<rect x="20" y="22" width="290" height="196" rx="10" fill="#1e293b"/>' +
+        '<text x="34" y="44" fill="#fbbf24" font-size="12.5" font-weight="800">💻 演讲者自己看到的笔记本屏幕 (Alt+F5)</text>' +
+        '<rect x="34" y="56" width="150" height="94" rx="6" fill="#ffffff"/>' +
+        '<text x="66" y="106" fill="#0f172a" font-size="12" font-weight="800">当前大屏正在放</text>' +
+        '<rect x="194" y="56" width="102" height="52" rx="6" fill="#cbd5e1"/>' +
+        '<text x="208" y="86" fill="#334155" font-size="11" font-weight="700">下一页预览</text>' +
+        '<rect x="194" y="116" width="102" height="34" rx="6" fill="#334155"/>' +
+        '<text x="208" y="137" fill="#4ade80" font-size="12" font-weight="800">⏱ 03:42</text>' +
+        '<rect x="34" y="160" width="262" height="44" rx="6" fill="#334155"/>' +
+        '<text x="44" y="180" fill="#e2e8f0" font-size="11">📝 演讲者备注（观众完全看不到）：</text>' +
+        '<text x="44" y="196" fill="#94a3b8" font-size="10.5">提醒强调同比增长 35% 与 Q3 预算...</text>' +
+        '<rect x="328" y="22" width="292" height="196" rx="10" fill="#ffffff" stroke="#fdba74"/>' +
+        '<text x="344" y="46" fill="#c2410c" font-size="13.5" font-weight="800">演讲现场 5 大救命快捷键</text>' +
+        '<text x="344" y="76" fill="#0f172a" font-size="12" font-weight="700">• F5：从第 1 页开始全屏放映</text>' +
+        '<text x="344" y="104" fill="#ea580c" font-size="12" font-weight="800">• Shift + F5：从当前编辑页直接开讲</text>' +
+        '<text x="344" y="132" fill="#0f172a" font-size="12" font-weight="700">• B / W：画面瞬间黑屏 / 白屏切回自己</text>' +
+        '<text x="344" y="160" fill="#0f172a" font-size="12" font-weight="700">• 数字 + Enter（如 12↵）：秒跳到第 12 页</text>' +
+        '<text x="344" y="188" fill="#0f172a" font-size="12" font-weight="700">• Ctrl + P / E：激光红笔画重点 / 清空笔迹</text>' +
+        '</svg>'
+    },
+
+    /* ----------------------------------------------------------------------
+       EXCEL (6 Visuals)
+       ---------------------------------------------------------------------- */
+    'excel-abs-ref': {
+      title: '图解示范 · 绝对引用 `$C$1`（F4 键）锁死汇率/折扣格子',
+      caption: '不加 `$` 向下拖拽时公式会自动变成 C2、C3（指向空白行变 0）；按 F4 锁成 `$C$1`，拉 1000 行依然钉在 C1！',
+      svg: '<svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, Microsoft YaHei, sans-serif">' +
+        '<rect width="640" height="240" rx="14" fill="#f0fdf4"/>' +
+        '<rect x="20" y="22" width="286" height="196" rx="10" fill="#ffffff" stroke="#fca5a5"/>' +
+        '<text x="36" y="46" fill="#be123c" font-size="13" font-weight="800">❌ 忘加 $：输入 =A2*C1 后往下拉</text>' +
+        '<rect x="36" y="64" width="76" height="32" fill="#f1f5f9" stroke="#cbd5e1"/><text x="58" y="84" font-size="11.5">A2: 100</text>' +
+        '<rect x="112" y="64" width="94" height="32" fill="#fef3c7" stroke="#f59e0b"/><text x="122" y="84" font-size="11.5" font-weight="700">B2: =A2*C1</text>' +
+        '<rect x="216" y="64" width="74" height="32" fill="#dbeafe" stroke="#2563eb"/><text x="226" y="84" font-size="11.5" font-weight="700">C1: 0.8</text>' +
+        '<rect x="36" y="96" width="76" height="32" fill="#f1f5f9" stroke="#cbd5e1"/><text x="58" y="116" font-size="11.5">A3: 200</text>' +
+        '<rect x="112" y="96" width="94" height="32" fill="#fee2e2" stroke="#dc2626"/><text x="120" y="116" fill="#dc2626" font-size="11.5" font-weight="700">=A3*C2 (0!)</text>' +
+        '<rect x="216" y="96" width="74" height="32" fill="#fff1f2" stroke="#fca5a5"/><text x="226" y="116" fill="#dc2626" font-size="11">C2: (空)</text>' +
+        '<text x="36" y="160" fill="#be123c" font-size="12">第 3 行自动跑偏乘以空单元格 C2！</text>' +
+        '<rect x="334" y="22" width="286" height="196" rx="10" fill="#ffffff" stroke="#4ade80" stroke-width="2"/>' +
+        '<text x="350" y="46" fill="#15803d" font-size="13" font-weight="800">✅ 按 F4 锁死：=A2*$C$1</text>' +
+        '<rect x="350" y="64" width="76" height="32" fill="#f1f5f9" stroke="#cbd5e1"/><text x="366" y="84" font-size="11.5">A2: 100</text>' +
+        '<rect x="426" y="64" width="102" height="32" fill="#dcfce7" stroke="#16a34a"/><text x="434" y="84" fill="#15803d" font-size="11.5" font-weight="800">=A2*$C$1</text>' +
+        '<rect x="536" y="64" width="70" height="32" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="544" y="84" fill="#1e40af" font-size="11.5" font-weight="800">$C$1:0.8</text>' +
+        '<rect x="350" y="96" width="76" height="32" fill="#f1f5f9" stroke="#cbd5e1"/><text x="366" y="116" font-size="11.5">A3: 200</text>' +
+        '<rect x="426" y="96" width="102" height="32" fill="#dcfce7" stroke="#16a34a"/><text x="434" y="116" fill="#15803d" font-size="11.5" font-weight="800">=A3*$C$1</text>' +
+        '<path d="M528 112 L566 98" stroke="#16a34a" stroke-width="2" stroke-dasharray="4 2"/>' +
+        '<text x="350" y="160" fill="#15803d" font-size="12" font-weight="700">口诀：$ 在列前锁列，在行前锁行</text>' +
+        '<text x="350" y="182" fill="#475569" font-size="11">连按 F4 循环：C1 → $C$1 → C$1 → $C1</text>' +
+        '</svg>'
+    },
+    'excel-vlookup-xlookup': {
+      title: '图解示范 · `VLOOKUP` 4 大参数 vs `XLOOKUP` 从右往左也能查',
+      caption: 'VLOOKUP 查找列必须放在最左边且末尾填 0 精确匹配；新版用 XLOOKUP(找谁, 哪列找, 返回哪列, "未找到") 无视左右顺序。',
+      svg: '<svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, Microsoft YaHei, sans-serif">' +
+        '<rect width="640" height="240" rx="14" fill="#f8fafc"/>' +
+        '<rect x="20" y="22" width="600" height="196" rx="10" fill="#ffffff" stroke="#86efac" stroke-width="1.5"/>' +
+        '<text x="36" y="48" fill="#15803d" font-size="13.5" font-weight="800">=VLOOKUP( 找谁 , 去哪块区域找 , 返回区域第几列 , 0 )</text>' +
+        '<rect x="36" y="66" width="120" height="34" rx="6" fill="#dbeafe" stroke="#2563eb"/>' +
+        '<text x="50" y="88" fill="#1e3a8a" font-size="12" font-weight="800">A2: 2024002</text>' +
+        '<path d="M164 83 L206 83" stroke="#16a34a" stroke-width="2.5"/>' +
+        '<polygon points="204,77 214,83 204,89" fill="#16a34a"/>' +
+        '<rect x="220" y="64" width="380" height="90" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>' +
+        '<rect x="220" y="64" width="126" height="28" fill="#dcfce7" stroke="#86efac"/><text x="234" y="82" fill="#14532d" font-size="11.5" font-weight="700">第1列: 学号($E)</text>' +
+        '<rect x="346" y="64" width="126" height="28" fill="#f1f5f9" stroke="#cbd5e1"/><text x="364" y="82" fill="#334155" font-size="11.5" font-weight="700">第2列: 姓名(F)</text>' +
+        '<rect x="472" y="64" width="128" height="28" fill="#fef3c7" stroke="#f59e0b"/><text x="488" y="82" fill="#92400e" font-size="11.5" font-weight="800">第3列: 成绩($G)</text>' +
+        '<text x="238" y="114" fill="#64748b" font-size="11.5">2024001 | 张三 | 88</text>' +
+        '<rect x="224" y="124" width="372" height="24" rx="4" fill="#fef9c3"/>' +
+        '<text x="238" y="140" fill="#0f172a" font-size="12" font-weight="800">2024002 | 李四 | → 取回第3列：94 分</text>' +
+        '<rect x="36" y="168" width="564" height="36" rx="8" fill="#eff6ff" stroke="#93c5fd"/>' +
+        '<text x="50" y="191" fill="#1e40af" font-size="12" font-weight="700">⭐ 避坑：参数4写 0 才精确；学号文本/数字格式不一致或带空格会报 #N/A，插列建议用 INDEX+MATCH</text>' +
+        '</svg>'
+    },
+    'excel-flashfill-table': {
+      title: 'Excel 效率三大神技：`Ctrl+E` 智能填充 · `Ctrl+T` 超级表 · `Alt+;`',
+      caption: '不用写复杂 MID/LEFT 函数，按 Ctrl+E 就能按示例拆身份证出生年；筛选后按 Alt+; 仅选可见行，再也不怕贴进隐藏行！',
+      svg: '<svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, Microsoft YaHei, sans-serif">' +
+        '<rect width="640" height="240" rx="14" fill="#f0fdf4"/>' +
+        '<rect x="20" y="22" width="190" height="196" rx="10" fill="#ffffff" stroke="#86efac"/>' +
+        '<rect x="34" y="36" width="84" height="26" rx="6" fill="#16a34a"/>' +
+        '<text x="48" y="53" fill="#ffffff" font-size="12" font-weight="800">Ctrl + E</text>' +
+        '<text x="34" y="82" fill="#15803d" font-size="13.5" font-weight="800">智能填充(Flash Fill)</text>' +
+        '<text x="34" y="108" fill="#334155" font-size="11.5">A2: 张三-计算机系</text>' +
+        '<text x="34" y="128" fill="#16a34a" font-size="11.5" font-weight="700">B2 手打: 计算机系</text>' +
+        '<text x="34" y="148" fill="#475569" font-size="11.5">B3 按 Ctrl+E → 秒拆全部</text>' +
+        '<text x="34" y="194" fill="#64748b" font-size="11">提示：纯静态结果，原表改不会联动</text>' +
+        '<rect x="225" y="22" width="190" height="196" rx="10" fill="#ffffff" stroke="#93c5fd"/>' +
+        '<rect x="239" y="36" width="84" height="26" rx="6" fill="#2563eb"/>' +
+        '<text x="253" y="53" fill="#ffffff" font-size="12" font-weight="800">Ctrl + T</text>' +
+        '<text x="239" y="82" fill="#1e40af" font-size="13.5" font-weight="800">一键变「超级表」</text>' +
+        '<text x="239" y="108" fill="#334155" font-size="11.5">• 往下滚表头自动钉在列标</text>' +
+        '<text x="239" y="128" fill="#334155" font-size="11.5">• 新增行公式/格式自动延续</text>' +
+        '<text x="239" y="148" fill="#334155" font-size="11.5">• 透视表数据源自动扩充</text>' +
+        '<text x="239" y="194" fill="#64748b" font-size="11">配合切片器做出交互式看板</text>' +
+        '<rect x="430" y="22" width="190" height="196" rx="10" fill="#ffffff" stroke="#fdba74"/>' +
+        '<rect x="444" y="36" width="76" height="26" rx="6" fill="#ea580c"/>' +
+        '<text x="458" y="53" fill="#ffffff" font-size="12" font-weight="800">Alt + ;</text>' +
+        '<text x="444" y="82" fill="#c2410c" font-size="13.5" font-weight="800">定位仅选可见单元格</text>' +
+        '<text x="444" y="108" fill="#334155" font-size="11.5">折叠或筛选数据后直接</text>' +
+        '<text x="444" y="128" fill="#334155" font-size="11.5">复制/填色，会误伤隐藏行！</text>' +
+        '<text x="444" y="148" fill="#ea580c" font-size="11.5" font-weight="700">先 Alt+; 再 Ctrl+C 复制</text>' +
+        '<text x="444" y="194" fill="#64748b" font-size="11">另外 Ctrl+Shift+L 一键开筛选</text>' +
+        '</svg>'
+    },
+    'excel-pivot-drag': {
+      title: '图解示范 · 「数据透视表」四字段区一键生成二维统计表',
+      caption: '只要原始底表「无合并单元格、首行完整表头」，拖入行、列、值三大区域，10 秒算出各学院×各年级人数与均值。',
+      svg: '<svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, Microsoft YaHei, sans-serif">' +
+        '<rect width="640" height="240" rx="14" fill="#f8fafc"/>' +
+        '<rect x="20" y="22" width="234" height="196" rx="10" fill="#ffffff" stroke="#cbd5e1"/>' +
+        '<text x="34" y="46" fill="#0f172a" font-size="13" font-weight="800">右栏：拖拽四大字段框</text>' +
+        '<rect x="34" y="60" width="98" height="58" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/><text x="44" y="78" fill="#64748b" font-size="11" font-weight="700">筛选器</text><text x="44" y="98" fill="#334155" font-size="11">年度: 2026</text>' +
+        '<rect x="142" y="60" width="98" height="58" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="152" y="78" fill="#1d4ed8" font-size="11" font-weight="700">列 (横向表头)</text><text x="152" y="98" fill="#1e3a8a" font-size="11" font-weight="800">年级</text>' +
+        '<rect x="34" y="128" width="98" height="66" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="44" y="146" fill="#15803d" font-size="11" font-weight="700">行 (纵向分组)</text><text x="44" y="168" fill="#14532d" font-size="11.5" font-weight="800">学院</text>' +
+        '<rect x="142" y="128" width="98" height="66" rx="6" fill="#fef3c7" stroke="#f59e0b"/><text x="152" y="146" fill="#b45309" font-size="11" font-weight="700">值 (求和/计数)</text><text x="152" y="168" fill="#92400e" font-size="11.5" font-weight="800">计数项: 学号</text>' +
+        '<path d="M262 120 L286 120" stroke="#16a34a" stroke-width="3"/>' +
+        '<polygon points="284,114 294,120 284,126" fill="#16a34a"/>' +
+        '<rect x="300" y="22" width="320" height="196" rx="10" fill="#ffffff" stroke="#86efac" stroke-width="2"/>' +
+        '<text x="316" y="46" fill="#15803d" font-size="13" font-weight="800">瞬间生成的二维透视结果表</text>' +
+        '<rect x="316" y="62" width="288" height="28" fill="#e2e8f0"/><text x="326" y="80" fill="#0f172a" font-size="11.5" font-weight="800">行标签(学院)  |  大一   大二   大三   总计</text>' +
+        '<text x="326" y="110" fill="#334155" font-size="12">计算机学院       120    115     98     333</text>' +
+        '<text x="326" y="136" fill="#334155" font-size="12">经管学院          85     90     88     263</text>' +
+        '<text x="326" y="162" fill="#0f172a" font-size="12" font-weight="800">总计             205    205    186     596</text>' +
+        '<text x="316" y="198" fill="#15803d" font-size="11" font-weight="700">技巧：底表更新后右键点「刷新」· 插切片器多表联动</text>' +
+        '</svg>'
+    },
+    'excel-combo-chart': {
+      title: '实操范例 · 「柱状+折线次坐标轴组合图」解决量级悬殊',
+      caption: '销售额是 1200 万，增长率只有 15%（0.15）：不把折线勾上「次坐标轴」，折线就会贴死在底部变成一条扁平死直线！',
+      svg: '<svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, Microsoft YaHei, sans-serif">' +
+        '<rect width="640" height="240" rx="14" fill="#f8fafc"/>' +
+        '<rect x="20" y="22" width="286" height="196" rx="10" fill="#fff1f2" stroke="#fca5a5"/>' +
+        '<text x="36" y="46" fill="#be123c" font-size="13" font-weight="800">❌ 单坐标轴：0.15 相比 1200 万贴底躺平</text>' +
+        '<line x1="60" y1="68" x2="60" y2="176" stroke="#64748b"/><line x1="60" y1="176" x2="276" y2="176" stroke="#64748b"/>' +
+        '<rect x="86" y="106" width="28" height="70" fill="#93c5fd"/><rect x="146" y="88" width="28" height="88" fill="#93c5fd"/><rect x="206" y="76" width="28" height="100" fill="#93c5fd"/>' +
+        '<polyline points="100,174 160,174 220,173" fill="none" stroke="#dc2626" stroke-width="2.5"/>' +
+        '<text x="72" y="198" fill="#be123c" font-size="11">红色增长率折线完全看不出起伏！</text>' +
+        '<rect x="334" y="22" width="286" height="196" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="2"/>' +
+        '<text x="350" y="46" fill="#15803d" font-size="13" font-weight="800">✅ 组合图：为折线系列勾选「次坐标轴」</text>' +
+        '<line x1="376" y1="68" x2="376" y2="176" stroke="#64748b"/><line x1="376" y1="176" x2="574" y2="176" stroke="#64748b"/><line x1="574" y1="68" x2="574" y2="176" stroke="#ea580c" stroke-dasharray="3 2"/>' +
+        '<text x="342" y="82" fill="#2563eb" font-size="10">1200万</text><text x="580" y="82" fill="#ea580c" font-size="10">25%</text>' +
+        '<rect x="402" y="110" width="28" height="66" fill="#93c5fd"/><rect x="462" y="92" width="28" height="84" fill="#93c5fd"/><rect x="522" y="80" width="28" height="96" fill="#93c5fd"/>' +
+        '<polyline points="416,134 476,94 536,108" fill="none" stroke="#ea580c" stroke-width="3"/>' +
+        '<circle cx="416" cy="134" r="4" fill="#ea580c"/><circle cx="476" cy="94" r="4" fill="#ea580c"/><circle cx="536" cy="108" r="4" fill="#ea580c"/>' +
+        '<text x="350" y="198" fill="#15803d" font-size="11">左轴看营收柱子，右轴看同比增速折线</text>' +
+        '</svg>'
+    },
+    'excel-error-cheat': {
+      title: 'Excel 五大经典公式报错秒诊手册（遇到不慌）',
+      caption: '看见井号报错别删公式：对照下面原因 10 秒定位问题，汇报表格对外展示时记得套一层 IFERROR(公式, "-") 兜底。',
+      svg: '<svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, Microsoft YaHei, sans-serif">' +
+        '<rect width="640" height="240" rx="14" fill="#f8fafc"/>' +
+        '<rect x="20" y="20" width="190" height="90" rx="10" fill="#ffffff" stroke="#fca5a5"/>' +
+        '<text x="34" y="46" fill="#dc2626" font-size="15" font-weight="800">#N/A</text>' +
+        '<text x="34" y="70" fill="#0f172a" font-size="12" font-weight="700">VLOOKUP/MATCH 没找到</text>' +
+        '<text x="34" y="92" fill="#64748b" font-size="11">查隐藏空格、文本数字或忘锁$</text>' +
+        '<rect x="225" y="20" width="190" height="90" rx="10" fill="#ffffff" stroke="#fdba74"/>' +
+        '<text x="239" y="46" fill="#ea580c" font-size="15" font-weight="800">#VALUE!</text>' +
+        '<text x="239" y="70" fill="#0f172a" font-size="12" font-weight="700">数据类型 / 区域尺寸冲突</text>' +
+        '<text x="239" y="92" fill="#64748b" font-size="11">文字+数字相加或SUMPRODUCT不等高</text>' +
+        '<rect x="430" y="20" width="190" height="90" rx="10" fill="#ffffff" stroke="#fca5a5"/>' +
+        '<text x="444" y="46" fill="#dc2626" font-size="15" font-weight="800">#REF!</text>' +
+        '<text x="444" y="70" fill="#0f172a" font-size="12" font-weight="700">引用的整行/列被删了</text>' +
+        '<text x="444" y="92" fill="#64748b" font-size="11">跨表删列、或VLOOKUP列数超出区域</text>' +
+        '<rect x="20" y="128" width="190" height="90" rx="10" fill="#ffffff" stroke="#fcd34d"/>' +
+        '<text x="34" y="154" fill="#b45309" font-size="15" font-weight="800">#DIV/0!</text>' +
+        '<text x="34" y="178" fill="#0f172a" font-size="12" font-weight="700">分母为 0 或空单元格</text>' +
+        '<text x="34" y="200" fill="#64748b" font-size="11">用 IFERROR(A2/B2, 0) 优雅处理</text>' +
+        '<rect x="225" y="128" width="190" height="90" rx="10" fill="#ffffff" stroke="#93c5fd"/>' +
+        '<text x="239" y="154" fill="#2563eb" font-size="15" font-weight="800">#NAME? / ######</text>' +
+        '<text x="239" y="178" fill="#0f172a" font-size="12" font-weight="700">函数拼错或文字漏加引号</text>' +
+        '<text x="239" y="200" fill="#64748b" font-size="11">全井号 ###### 只需双击列边拉宽</text>' +
+        '<rect x="430" y="128" width="190" height="90" rx="10" fill="#dcfce7" stroke="#16a34a"/>' +
+        '<text x="444" y="154" fill="#15803d" font-size="14" font-weight="800">万能兜底公式</text>' +
+        '<text x="444" y="178" fill="#14532d" font-size="12" font-weight="700">=IFERROR(原公式, "-")</text>' +
+        '<text x="444" y="200" fill="#166534" font-size="11">注意：先排完真Bug再包IFERROR</text>' +
+        '</svg>'
+    }
+  };
+
+  global.UniQuestVisuals = VISUALS;
+})(window);
+
+  </script>
+  <script>
 /* ==========================================================================
    大学通关斩 UniQuest · Curriculum & Flashcards Data
    5 Subjects · 16 Lessons · 64 Interactive Questions · 45 Baicizhan Cards
@@ -2720,27 +3563,46 @@ kbd {
       unitTitle: '第 1 单元 · Word 学术论文规范排版',
       unitSubtitle: '告别手敲目录和页码混乱，掌握大一到大四毕业论文都靠得住的排版硬核技巧',
       guidebook: {
-        title: 'Word 论文排版速查手册',
+        title: 'Word 论文排版与高频实战速查手册',
+        visualId: 'word-shortcuts-map',
         sections: [
           {
-            heading: '1. 样式与自动目录',
+            heading: '1. 样式与自动目录（长论文地基）',
             points: [
               '不要手动把字号调大加粗当标题！务必套用「标题 1 / 标题 2 / 标题 3」样式',
-              '【引用】→【目录】→【自动目录】一键生成；修改页码后按 F9 选择「只更新页码」'
+              '【引用 → 目录 → 自动目录】一键生成；修改页码后按 F9 选择「只更新页码」',
+              '按 Ctrl + F 打开「导航窗格」，可按目录树秒跳章节并直接拖拽重排整章顺序'
             ]
           },
           {
             heading: '2. 分节符与奇偶/不同页码',
             points: [
               '封面、摘要、正文要用「布局 → 分隔符 → 下一页分节符」隔开，不要只按回车或分页符',
-              '进入下一节页脚时，先取消勾选「链接到前一节」，再单独设置罗马/阿拉伯数字页码'
+              '进入下一节页脚时，先取消勾选「链接到前一节」，再单独设置罗马/阿拉伯数字页码',
+              '去掉页眉烦人黑横线：双击进页眉 →「开始 → 边框 → 无框线」（或清除格式）'
             ]
           },
           {
-            heading: '3. 效率神技',
+            heading: '3. 段落、三线表与图片吞半边修复',
             points: [
-              'Ctrl + Shift + V（或右键「只保留文本」）：网页/知网复制文献不再带底色乱码',
-              '双击「格式刷」可连续刷多处格式，按 Esc 退出'
+              '图片只露底部一条边？图片所在段落切忌用「固定值」行距，必须改回「单倍行距」',
+              '学术三线表标准：顶线/底线 1.5 磅、表头栏目线 0.75 磅、彻底取消所有竖线',
+              '防标题孤悬页面最底端：段落 →「换行和分页」勾选「与下段同页」'
+            ]
+          },
+          {
+            heading: '4. 查找替换特殊代码与通配符',
+            points: [
+              '普通替换删多余空行：查找 `^p^p` 替换为 `^p`；批量居中所有图片查找 `^g`',
+              '通配符替换批量抓数字章节：查找 `第([0-9]{1,})章` 替换为 `第\\1章`'
+            ]
+          },
+          {
+            heading: '5. 高频必记快捷键（拒绝手忙脚乱）',
+            points: [
+              'Ctrl + Shift + V：无格式纯文本粘贴（洗掉网页/AI 背景灰底）',
+              'Ctrl + Enter：一键硬分页 ｜ Ctrl + H：查找与替换 ｜ Alt + Shift + ↑/↓：上下整段移位',
+              'Ctrl + Shift + C / V：吸取与粘贴格式 ｜ 双击「格式刷」可连续刷多处（Esc 退出）'
             ]
           }
         ]
@@ -2757,6 +3619,7 @@ kbd {
             {
               id: 'word-1-q1',
               type: 'choice',
+              visualId: 'word-styles-toc',
               badge: 'Word 论文基石',
               prompt: '写 1 万字课程论文时，想要一键生成可点击跳转的自动目录，前提是必须做对哪一步？',
               options: [
@@ -2827,6 +3690,7 @@ kbd {
             {
               id: 'word-2-q1',
               type: 'choice',
+              visualId: 'word-section-break',
               badge: '毕业论文必考操作',
               prompt: '要让「封面无页码、摘要用 I, II、正文从第 1 页重新用 1, 2」，各部分之间必须插入什么？',
               options: [
@@ -2952,6 +3816,102 @@ kbd {
               explain: '点亮「¶」编辑标记，所有的空格、换行符、分页符、分节符立刻现形，删空白页再也不靠猜。'
             }
           ]
+        },
+        {
+          id: 'word-1b',
+          code: '1.4',
+          title: '高频快捷键与顽固格式清理',
+          desc: '功能区实操 · 按键组合 · 查找删空行',
+          xp: 45,
+          isChest: false,
+          questions: [
+            {
+              id: 'word-1b-q1',
+              type: 'shortcut_sim',
+              visualId: 'word-shortcuts-map',
+              badge: '快捷键演练 · 硬分页',
+              prompt: '想在正文结束处立刻另起一页（不连敲十几个空回车），按下哪组快捷键最干净？',
+              keyPool: ['Ctrl', 'Shift', 'Alt', 'Enter', 'Space', 'F9'],
+              expectedKeys: ['Ctrl', 'Enter'],
+              hint: '记住「Ctrl + Enter」就是直接插入分页符的黄金快捷键！',
+              explain: 'Ctrl + Enter 会插入真正的分页符；切忌连敲十几次回车凑换页，否则前面一改字数后面全篇乱窜。'
+            },
+            {
+              id: 'word-1b-q2',
+              type: 'office_action',
+              officeApp: 'word',
+              docName: '实验报告草稿.docx',
+              badge: '模拟操作 · 一键洗掉脏格式',
+              prompt: '从网页或 PDF 复制了一段带灰底、乱字体和下划线的文字，在下面模拟功能区点击命令「一键清除所有格式」，还原纯正默认样式：',
+              defaultTab: 'insert',
+              hintTab: 'home',
+              tabs: [
+                {
+                  id: 'home',
+                  label: '开始',
+                  actions: [
+                    { id: 'bold', label: 'B 加粗' },
+                    { id: 'clear_fmt', label: 'A🧹 清除所有格式' },
+                    { id: 'center', label: '≡ 居中对齐' },
+                    { id: 'show_mark', label: '¶ 显示编辑标记' }
+                  ]
+                },
+                {
+                  id: 'insert',
+                  label: '插入',
+                  actions: [
+                    { id: 'page_break', label: '📄 分页' },
+                    { id: 'table', label: '▦ 表格' }
+                  ]
+                },
+                {
+                  id: 'layout',
+                  label: '布局',
+                  actions: [
+                    { id: 'margin', label: '📏 页边距' },
+                    { id: 'sec_break', label: '✂️ 分隔符' }
+                  ]
+                },
+                {
+                  id: 'review',
+                  label: '审阅',
+                  actions: [
+                    { id: 'track', label: '📝 修订' },
+                    { id: 'comment', label: '💬 新建批注' }
+                  ]
+                }
+              ],
+              taskPreview: '【已选中混乱文本】"人工智能（Artificial Intelligence）..."（带灰色网纹底色、蓝色超链接下划线、18pt 黑体）',
+              expectedSteps: ['clear_fmt'],
+              hint: '切到「开始」选项卡，字体组右上角带小橡皮擦的「清除所有格式」一秒洗白！',
+              explain: '「开始 → 清除所有格式」（或快捷键 Ctrl+Space / 粘贴用 Ctrl+Shift+V）专治从网页复制过来的各种疑难底色与字体污染。'
+            },
+            {
+              id: 'word-1b-q3',
+              type: 'shortcut_sim',
+              badge: '快捷键演练 · 批量替换',
+              prompt: '导师通知把全篇 40 页里的「人工智能技术」全部改成「生成式 AI 技术」，打开「查找和替换」窗口的快捷键是？',
+              keyPool: ['Ctrl', 'Shift', 'Alt', 'F', 'H', 'R'],
+              expectedKeys: ['Ctrl', 'H'],
+              hint: 'Ctrl + F 是普通查找（导航窗格），「Replace 替换」窗口则是 Ctrl + H！',
+              explain: 'Ctrl + F 负责在左侧导航窗格搜索/跳转；Ctrl + H 直接打开「查找和替换」弹窗进行全篇批改。'
+            },
+            {
+              id: 'word-1b-q4',
+              type: 'code_fill',
+              badge: '实操填空 · 一键消除多余空行',
+              prompt: '复制来一段文章后段落间夹杂大量连续空行（连续两个段落标记），在 Ctrl+H 弹窗填好两项点击「全部替换」即可消除空行：',
+              filename: 'replace_dialog.txt',
+              langLabel: 'Word 查找替换',
+              template: '查找内容：___0___\n替换为：___1___',
+              blanks: [
+                { accept: ['^p^p'], hint: '代表连续两个回车段落标记的代码', placeholder: '查找内容' },
+                { accept: ['^p'], hint: '合并成单个段落标记', placeholder: '替换为' }
+              ],
+              wordBank: ['^p^p', '^p', '^t', '^l', '\\n\\n'],
+              explain: 'Word 里 `^p` 表示段落回车符。把 `^p^p` 全部替换为 `^p`（有 3 连空行就多点两次全部替换），瞬间清爽！'
+            }
+          ]
         }
       ]
     },
@@ -2966,7 +3926,8 @@ kbd {
       unitTitle: '第 1 单元 · PPT 高阶视觉与答辩汇报',
       unitSubtitle: '摆脱大段文字堆砌，用四大排版原则、母版与平滑切换打造惊艳课堂展示',
       guidebook: {
-        title: 'PPT 大学汇报设计速查手册',
+        title: 'PPT 汇报设计、布尔排版与答辩速查手册',
+        visualId: 'ppt-crap-compare',
         sections: [
           {
             heading: '1. 四大排版原则（CRAP）',
@@ -2978,18 +3939,34 @@ kbd {
             ]
           },
           {
-            heading: '2. 母版与配色铁律',
+            heading: '2. 母版、比例与配色铁律',
             points: [
-              '【视图 → 幻灯片母版】统一加校徽 Logo、页脚与固定标题框',
-              '1 套 PPT 最多「1 主色 + 1 强调色 + 黑白灰中性色」，避免五颜六色'
+              '新建第一步确保页面比例是宽屏 16:9；【视图 → 幻灯片母版】统一放 Logo 与页脚',
+              '60-30-10 法则：60% 留白中性色 + 30% 品牌主色 + 10% 重点亮色'
             ]
           },
           {
-            heading: '3. 演讲答辩救命快捷键',
+            heading: '3. 对象对齐、选择窗格与布尔运算',
             points: [
-              'F5：从头放映 ｜ Shift + F5：从当前页放映',
-              'B 键（黑屏）/ W 键（白屏）：让观众注意力回到你身上',
-              '「平滑切换（Morph）」：前后两页相同元素自动产生丝滑位移动画'
+              '多张卡片对齐：【排列 → 对齐 → 顶端对齐 + 横向分布】一秒变工整',
+              '元素重叠点不到底层？打开【开始 → 排列 → 选择窗格】按图层名点选或隐藏',
+              '把照片裁成圆形/特殊形状：先选照片再按 Ctrl 选圆形 →【形状格式 → 合并形状 → 相交】'
+            ]
+          },
+          {
+            heading: '4. 商业图表与减重瘦身',
+            points: [
+              '柱状图 Y 轴必须从 0 起步防误导；突出主角系列用主色、其余全调浅灰',
+              'PPT 发微信过大传不动？点击任意图片 →【图片格式 → 压缩图片】去掉裁剪区域'
+            ]
+          },
+          {
+            heading: '5. 演讲答辩必会快捷键',
+            points: [
+              'F5：从头放映 ｜ Shift + F5：从当前页放映 ｜ Alt + F5：双屏演讲者视图',
+              'B 键（黑屏）/ W 键（白屏）：把观众目光拉回演讲者本人',
+              'Ctrl + D：原地快速复制并记住位移距离，连按自动等距排一排',
+              '拖动角点时按住 Shift 锁定图片不压扁变形；数字 + Enter 放映时秒跳指定页'
             ]
           }
         ]
@@ -3006,6 +3983,7 @@ kbd {
             {
               id: 'ppt-1-q1',
               type: 'choice',
+              visualId: 'ppt-crap-compare',
               badge: 'PPT 四大原则',
               prompt: '一页 PPT 上有 3 个模块，怎么让观众不看分隔线就能瞬间分辨哪段文字配哪张图？',
               options: [
@@ -3020,6 +3998,7 @@ kbd {
             {
               id: 'ppt-1-q2',
               type: 'choice',
+              visualId: 'ppt-master-grid',
               badge: '幻灯片母版',
               prompt: '小组作业 40 页 PPT 需要每一页右上角都有学院 Logo 且不能被误拖动，正确做法是？',
               options: [
@@ -3201,6 +4180,134 @@ kbd {
               explain: '善用「演讲者视图」可以看笔记与计时器，台下观众只看得到干净的幻灯片画面。'
             }
           ]
+        },
+        {
+          id: 'ppt-1b',
+          code: '1.4',
+          title: '对象精准操控：对齐、图层与布尔运算',
+          desc: '等距复制 · 圆形头像裁剪 · 选择窗格',
+          xp: 45,
+          isChest: false,
+          questions: [
+            {
+              id: 'ppt-1b-q1',
+              type: 'shortcut_sim',
+              badge: '快捷键演练 · 等距复制',
+              prompt: '画好第一张统计卡片后，怎么不用 Ctrl+C 再 Ctrl+V 就能一键原地复刻一张，且挪动间距后连按自动等距排成一排？',
+              keyPool: ['Ctrl', 'Shift', 'Alt', 'D', 'G', 'F5'],
+              expectedKeys: ['Ctrl', 'D'],
+              hint: 'Duplicate（复制副本）的首字母是 D，配合 Ctrl + D 连按超顺手！',
+              explain: 'Ctrl + D 会记住你对第 2 张卡片拖动的横向位移；再连按 Ctrl + D，第 3、4 张会自动按完全相同的像素间距排成一行！'
+            },
+            {
+              id: 'ppt-1b-q2',
+              type: 'office_action',
+              officeApp: 'ppt',
+              visualId: 'ppt-boolean-shapes',
+              docName: '成员介绍页.pptx',
+              badge: '模拟实操 · 布尔相交裁圆头像',
+              prompt: '已选中一张方正风景照片并按住 Ctrl 选中上方叠加的正圆形，请在模拟功能区找到「合并形状 → 相交」将照片裁成正圆：',
+              defaultTab: 'home',
+              hintTab: 'shape',
+              tabs: [
+                {
+                  id: 'home',
+                  label: '开始',
+                  actions: [
+                    { id: 'new_slide', label: '➕ 新建幻灯片' },
+                    { id: 'group', label: '📦 组合对象' }
+                  ]
+                },
+                {
+                  id: 'insert',
+                  label: '插入',
+                  actions: [
+                    { id: 'ins_shape', label: '⬟ 形状' },
+                    { id: 'ins_pic', label: '🖼️ 图片' }
+                  ]
+                },
+                {
+                  id: 'shape',
+                  label: '形状格式',
+                  actions: [
+                    { id: 'bool_union', label: '联合' },
+                    { id: 'bool_combine', label: '组合(镂空)' },
+                    { id: 'bool_intersect', label: '相交' },
+                    { id: 'bool_subtract', label: '剪除' }
+                  ]
+                },
+                {
+                  id: 'view',
+                  label: '视图',
+                  actions: [
+                    { id: 'master', label: '📐 幻灯片母版' },
+                    { id: 'guides', label: '╋ 参考线' }
+                  ]
+                }
+              ],
+              taskPreview: '画布状态：① 先选中底层照片 → ② 按 Ctrl 加选上层正圆（想要只保留两者重叠区域的图片）',
+              expectedSteps: ['bool_intersect'],
+              hint: '切到「形状格式」菜单，选「相交」（只保留两个图形重叠部分，记住先选照片再选形状！）。',
+              explain: '利用「相交」可以把任意照片裁成圆角卡片、斜切边或创意蒙版；「剪除」则常用于做半透明遮罩或文字镂空开场！'
+            },
+            {
+              id: 'ppt-1b-q3',
+              type: 'office_action',
+              officeApp: 'ppt',
+              visualId: 'ppt-align-distribute',
+              docName: '答辩主视觉页.pptx',
+              badge: '模拟实操 · 选中被盖住的底层元素',
+              prompt: '页面上叠了一层全屏半透明渐变蒙版，结果鼠标点不到压在下面的图标文字，请在功能区打开「选择窗格」精确控制图层：',
+              defaultTab: 'insert',
+              hintTab: 'home',
+              tabs: [
+                {
+                  id: 'home',
+                  label: '开始',
+                  actions: [
+                    { id: 'arrange_top', label: '⬆️ 置于顶层' },
+                    { id: 'sel_pane', label: '📑 排列 → 选择窗格' },
+                    { id: 'format_paint', label: '🖌️ 格式刷' }
+                  ]
+                },
+                {
+                  id: 'insert',
+                  label: '插入',
+                  actions: [
+                    { id: 'textbox', label: 'T 文本框' },
+                    { id: 'chart', label: '📊 图表' }
+                  ]
+                },
+                {
+                  id: 'design',
+                  label: '设计',
+                  actions: [
+                    { id: 'slide_size', label: '📏 幻灯片大小' },
+                    { id: 'bg_fmt', label: '🎨 设置背景格式' }
+                  ]
+                }
+              ],
+              taskPreview: '图层顺序从上到下：[全屏渐变遮罩] 遮住了 → [核心图标] 与 [文字组]',
+              expectedSteps: ['sel_pane'],
+              hint: '切到「开始」菜单，找到「排列 → 选择窗格」，右侧就会列出当前页全部图层与小眼睛隐藏开关！',
+              explain: '复杂页面有蒙版或动画层时，用「选择窗格」可以点小眼睛临时隐藏上层遮罩、重命名图层（Morph 动画用 `!!` 命名也会用到它）。'
+            },
+            {
+              id: 'ppt-1b-q4',
+              type: 'code_fill',
+              badge: '实操填空 · 比例与防变形拉伸',
+              prompt: '补全现代 PPT 页面规范的两个关键操作值：教室投影标准宽屏画面比例，以及拖角点缩放图片时防止人物被压扁的按键：',
+              filename: 'ppt_specs.txt',
+              langLabel: 'PPT 规范',
+              template: '1. 设计 → 幻灯片大小选择标准宽屏：___0___\n2. 拖动照片四角缩放时必须按住：___1___ 键',
+              blanks: [
+                { accept: ['16:9'], hint: '现代显示器与投影仪宽屏标准比', placeholder: '宽屏比例' },
+                { accept: ['Shift', 'shift'], hint: '锁定纵横比不压扁人像的键', placeholder: '防变形键' }
+              ],
+              wordBank: ['16:9', '4:3', 'Shift', 'Tab', 'Alt'],
+              explain: '老版本默认 4:3 在现代大屏两边会有大黑边，新建应确认为 16:9；拖拽照片缩放时按住 Shift（或只拉四角不拉上下中点）防变形！'
+            }
+          ]
         }
       ]
     },
@@ -3215,7 +4322,8 @@ kbd {
       unitTitle: '第 1 单元 · Excel 数据统计与实验图表',
       unitSubtitle: '掌握绝对引用、VLOOKUP 匹配与数据透视表，10 分钟搞定课程调研与物理实验表',
       guidebook: {
-        title: 'Excel 大学高频公式速查手册',
+        title: 'Excel 公式、快捷键与表格规范速查手册',
+        visualId: 'excel-error-cheat',
         sections: [
           {
             heading: '1. 绝对引用 $（按 F4 键切换）',
@@ -3225,19 +4333,36 @@ kbd {
             ]
           },
           {
-            heading: '2. 必会五大核心函数',
+            heading: '2. 必会核心查找与统计函数',
             points: [
-              '=SUM(A2:A50) 求和 ｜ =AVERAGE(A2:A50) 平均',
-              '=IF(B2>=60, "及格", "重修") 条件判断',
-              '=COUNTIF(C2:C50, "优秀") 条件计数',
-              '=VLOOKUP(学号, 花名册!$A:$D, 3, 0) 精确跨表匹配（末尾必须写 0 或 FALSE）'
+              '=SUM(A2:A50) 求和 ｜ =AVERAGE(A2:A50) 平均 ｜ =IF(B2>=60, "及格", "重修")',
+              '=COUNTIFS / SUMIFS 多条件统计；=IFERROR(公式, "-") 优雅吞掉报错',
+              '=VLOOKUP(学号, 花名册!$A:$D, 3, 0) 精确匹配；或用 INDEX+MATCH / XLOOKUP 无视左右顺序',
+              '=DATEDIF(开始日, 结束日, "Y") 计算实足年龄/工龄'
             ]
           },
           {
-            heading: '3. 数据透视表与散点图',
+            heading: '3. 高效清洗与防坑铁律',
             points: [
-              '【插入 → 数据透视表】：10 秒按学院/性别/月份自动分类汇总',
-              '理工科实验拟合公式请选「带平滑线/直线或无线的散点图」，右键添加趋势线并勾选「显示公式和 R²」'
+              '输入 18 位身份证号/银行卡前加英文单引号 \' 或先设「文本」格式，防最后三位变成 000',
+              '【数据 → 数据验证（有效性）】设置下拉选项，从源头杜绝填表乱写格式',
+              '原始流水底表坚决「不要合并单元格」，用【开始 → 条件格式】自动高亮异常值'
+            ]
+          },
+          {
+            heading: '4. 透视表、实验散点图与打印设置',
+            points: [
+              '【插入 → 数据透视表】：10 秒按学院/月份分类汇总；【组合图】折线需勾「次坐标轴」',
+              '理工科实验拟合公式请选「XY 散点图」添加趋势线并显示公式与 R²',
+              '长表格打印每页都带表头：【页面布局 → 打印标题 → 顶端标题行】'
+            ]
+          },
+          {
+            heading: '5. 职场起飞快捷键组合',
+            points: [
+              'Ctrl + E：智能填充（无需公式按例子拆分姓名/身份证出生年）',
+              'Alt + ;：仅选中可见单元格（筛选或折叠后复制粘贴不误伤隐藏行）',
+              'Ctrl + T：转为超级表 ｜ Alt + =：自动求和 ｜ Ctrl + Shift + L：一键开启筛选'
             ]
           }
         ]
@@ -3254,6 +4379,7 @@ kbd {
             {
               id: 'excel-1-q1',
               type: 'code_output',
+              visualId: 'excel-abs-ref',
               badge: 'Excel 公式预测',
               prompt: 'C1 单元格存放折扣率 0.8。在 B2 输入什么公式向下拖拽时，C1 的位置不会跟着往下跑偏？',
               filename: 'formula.xlsx',
@@ -3305,6 +4431,7 @@ kbd {
             {
               id: 'excel-2-q1',
               type: 'choice',
+              visualId: 'excel-vlookup-xlookup',
               badge: 'Excel 跨表神器',
               prompt: 'VLOOKUP(查找值, 数据表区域, 返回第几列, 匹配方式) 的第 4 个参数，做学号/姓名精确匹配时必须填什么？',
               options: [
@@ -3366,6 +4493,7 @@ kbd {
             {
               id: 'excel-3-q1',
               type: 'choice',
+              visualId: 'excel-pivot-drag',
               badge: '数据汇总神器',
               prompt: '收到一份 3000 行的校园问卷表，需要按「年级」和「学院」交叉统计平均消费金额，最快不用写公式的方法是？',
               options: [
@@ -3413,6 +4541,101 @@ kbd {
               ],
               answer: 0,
               explain: '数据底表保持「一格一条完整记录」，不要合并单元格！需要美观展示可以放在汇报封面或透视表里。'
+            }
+          ]
+        },
+        {
+          id: 'excel-1b',
+          code: '1.4',
+          title: '神级快捷键与脏数据一键清洗',
+          desc: '智能填充 Ctrl+E · 可见单元格 · 下拉菜单',
+          xp: 45,
+          isChest: false,
+          questions: [
+            {
+              id: 'excel-1b-q1',
+              type: 'shortcut_sim',
+              visualId: 'excel-flashfill-table',
+              badge: '快捷键演练 · 智能填充',
+              prompt: 'B2 已手动示范拆出 "计算机系"，想不用写 LEFT/MID 函数一秒按相同规律填满剩下 200 行，点击哪个快捷键组合？',
+              keyPool: ['Ctrl', 'Alt', 'Shift', 'E', 'T', ';'],
+              expectedKeys: ['Ctrl', 'E'],
+              hint: '记住「Ctrl + E」智能填充（Flash Fill）：给一个示范例子就能自动批处理整列！',
+              explain: 'Ctrl + E 是 Excel 2013 起最受好评的懒人神技：拆省市区、提身份证生日、手机号脱敏 `138****1234` 只需打好第一行例子按 Ctrl+E！'
+            },
+            {
+              id: 'excel-1b-q2',
+              type: 'shortcut_sim',
+              badge: '快捷键演练 · 避开隐藏行误贴',
+              prompt: '筛选出「未交作业」的 8 位同学后，必须先按哪组快捷键锁定「只选可见单元格」，再去复制或填充才不会误伤被隐藏的行？',
+              keyPool: ['Ctrl', 'Alt', 'Shift', ';', 'L', 'D'],
+              expectedKeys: ['Alt', ';'],
+              hint: '按「Alt + 分号 (;)」即可一键定位仅选可见单元格！',
+              explain: '这是高频率职场灾难防雷神键：折叠分类汇总或筛选后直接粘贴会覆盖中间隐藏行，务必先按 `Alt + ;` 再复制粘贴！'
+            },
+            {
+              id: 'excel-1b-q3',
+              type: 'office_action',
+              officeApp: 'excel',
+              docName: '报名收集模板.xlsx',
+              badge: '模拟实操 · 制作下拉选框防填乱',
+              prompt: '发给全班填写的登记表，有人把学院填成"计算机"，有人填成"CS系"。请在模拟功能区找到「数据验证」为整列设置固定下拉选项：',
+              defaultTab: 'home',
+              hintTab: 'data',
+              tabs: [
+                {
+                  id: 'home',
+                  label: '开始',
+                  actions: [
+                    { id: 'cond_fmt', label: '🎨 条件格式' },
+                    { id: 'merge_cell', label: '田 合并后居中' },
+                    { id: 'auto_sum', label: 'Σ 自动求和' }
+                  ]
+                },
+                {
+                  id: 'insert',
+                  label: '插入',
+                  actions: [
+                    { id: 'pivot', label: '📊 数据透视表' },
+                    { id: 'slicer', label: '🎛️ 切片器' }
+                  ]
+                },
+                {
+                  id: 'data',
+                  label: '数据',
+                  actions: [
+                    { id: 'filter', label: '▼ 筛选' },
+                    { id: 'rm_dup', label: '🧹 删除重复项' },
+                    { id: 'data_val', label: '☑️ 数据验证(有效性)' }
+                  ]
+                },
+                {
+                  id: 'view',
+                  label: '视图',
+                  actions: [
+                    { id: 'freeze', label: '❄️ 冻结窗格' }
+                  ]
+                }
+              ],
+              taskPreview: '目标区域：C2:C200（学院列）→ 允许条件：序列 → 来源：计算机学院,经管学院,外语学院',
+              expectedSteps: ['data_val'],
+              hint: '切到「数据」选项卡，选择「数据验证（旧版叫数据有效性）」→ 允许「序列」！',
+              explain: '发给他人填写的 Excel 模板务必加「数据验证 → 序列」下拉菜单，否则收回来的表统计时光是清洗错别字就要崩溃。'
+            },
+            {
+              id: 'excel-1b-q4',
+              type: 'code_fill',
+              badge: '实操填空 · 长数字保真与极速求和',
+              prompt: '补全两个每天都会用到的防错与效率输入技巧：输入 18 位身份证号防最后 3 位变 `000` 的前导符号，以及自动求和快捷键：',
+              filename: 'excel_tips.xlsx',
+              langLabel: 'Excel Tips',
+              template: '1. 输入身份证号开头加英文单引号：___0___110101200501011234\n2. 选中统计行按快捷求和：___1___ + =',
+              blanks: [
+                { accept: ["'"], hint: '英文输入法状态下的单引号', placeholder: '前导符号' },
+                { accept: ['Alt', 'alt'], hint: '配合等号 = 使用的辅助键', placeholder: '辅助键' }
+              ],
+              wordBank: ["'", '"', 'Alt', 'Ctrl', 'Shift'],
+              explain: 'Excel 数值精度上限只有 15 位，超长身份证/订单号开头加英文单引号 `\'` 转文本即可完整保留；`Alt + =` 一秒框选求和！'
             }
           ]
         }
@@ -4241,8 +5464,8 @@ kbd {
   };
 })(window);
 
-
-/* === data\advanced.js === */
+  </script>
+  <script>
 /* ==========================================================================
    大学通关斩 UniQuest · Zero-to-Workplace-Pro Advanced Curriculum
    Augments window.UniQuestData with Lv.2/Lv.3 Units, BOSS Exams,
@@ -4837,6 +6060,7 @@ kbd {
               {
                 id: 'word-4-q2',
                 type: 'choice',
+                visualId: 'word-table-three-line',
                 badge: '商务表格规范',
                 prompt: '一份 80 行的报价明细表跨了 3 页，怎么让第 2、3 页顶部自动重复显示表头行，且防止某一行被硬生生从中间劈成两页？',
                 options: [
@@ -4914,6 +6138,126 @@ kbd {
                 explain: '查找 `^g`、替换为选「格式 → 段落 → 居中」，点击「全部替换」，40 张图片瞬间全部居中！'
               }
             ]
+          },
+          {
+            id: 'word-2b',
+            code: '2.3',
+            title: '论文三线表、行距吞图与公式编号',
+            desc: '三线表线宽 · 修复图片裁半 · 与下段同页',
+            xp: 65,
+            isChest: false,
+            questions: [
+              {
+                id: 'word-2b-q1',
+                type: 'office_action',
+                officeApp: 'word',
+                visualId: 'word-paragraph-spacing',
+                docName: '毕业论文第3章.docx',
+                badge: '模拟实操 · 修复图片被切掉上半截',
+                prompt: '插了一张高清实验架构图后，页面上只露出底部 5 毫米一条窄缝！请通过模拟菜单打开正确设置把行距从「固定值 20 磅」改回「单倍行距」：',
+                defaultTab: 'insert',
+                hintTab: 'home',
+                tabs: [
+                  {
+                    id: 'home',
+                    label: '开始',
+                    actions: [
+                      { id: 'para_single', label: '↕️ 段落 → 单倍行距' },
+                      { id: 'bold_text', label: 'B 字体加粗' },
+                      { id: 'indent_2', label: '⇥ 首行缩进 2 字符' }
+                    ]
+                  },
+                  {
+                    id: 'insert',
+                    label: '插入',
+                    actions: [
+                      { id: 'pic_insert', label: '🖼️ 重新插图片' },
+                      { id: 'caption', label: '🏷️ 插入题注' }
+                    ]
+                  },
+                  {
+                    id: 'picture',
+                    label: '图片格式',
+                    actions: [
+                      { id: 'wrap_front', label: '🦋 浮于文字上方' },
+                      { id: 'crop_img', label: '✂️ 裁剪图片' }
+                    ]
+                  }
+                ],
+                taskPreview: '图片所在段落属性：对齐=居中 | 首行缩进=0字符 | 行距=固定值 20 磅（← 罪魁祸首！）',
+                expectedSteps: ['para_single'],
+                hint: '在「开始」选项卡打开段落设置，把图片所在这一行的「固定值」行距改为「单倍行距」（嵌入式图片切忌设固定行距！）。',
+                explain: '论文正文通常全局设了「固定值 20 磅」，嵌入式图片高度超过 20 磅就会被直接裁成一条细缝！专门新建一个「图段落」样式设为单倍行距+居中一劳永逸。'
+              },
+              {
+                id: 'word-2b-q2',
+                type: 'code_fill',
+                visualId: 'word-table-three-line',
+                badge: '实操填空 · 学术三线表边框磅数',
+                prompt: '制作毕业论文规范「三线表」：先全部设无框线、取消所有竖线，再给最顶/最底线及表头栏目线分别设定标准粗细（填数字）：',
+                filename: 'three_line_table.txt',
+                langLabel: '三线表规范',
+                template: '1. 表格顶线与底线粗细：___0___ 磅\n2. 表头下方栏目线粗细：___1___ 磅',
+                blanks: [
+                  { accept: ['1.5', '1.5磅', '1.5pt'], hint: '常用加粗外框线磅值（1.5）', placeholder: '顶/底线' },
+                  { accept: ['0.75', '0.5', '0.75磅', '0.75pt'], hint: '常见细栏目线磅值（0.75 或 0.5）', placeholder: '栏目线' }
+                ],
+                wordBank: ['1.5', '0.75', '0.5', '3.0', '2.25'],
+                explain: '国标/高校论文三线表标准配置：顶线、底线 `1.5 磅`，栏目线 `0.75 磅`（部分期刊用 `0.5 磅`），其余内部横竖线全删，表题放在表上方！'
+              },
+              {
+                id: 'word-2b-q3',
+                type: 'office_action',
+                officeApp: 'word',
+                docName: '实验章节排版.docx',
+                badge: '模拟实操 · 防止小标题孤悬页底',
+                prompt: '「3.2 实验结果分析」这行二级标题落在了这一页的最底行，紧接着的正文却掉到了下一页。请操作菜单让标题永远紧跟下一段走：',
+                defaultTab: 'layout',
+                hintTab: 'home',
+                tabs: [
+                  {
+                    id: 'home',
+                    label: '开始',
+                    actions: [
+                      { id: 'keep_next', label: '🔗 段落→换行和分页→与下段同页' },
+                      { id: 'widow_only', label: '📄 段中不分页' }
+                    ]
+                  },
+                  {
+                    id: 'layout',
+                    label: '布局',
+                    actions: [
+                      { id: 'manual_break', label: '↵ 手动插分页符' }
+                    ]
+                  },
+                  {
+                    id: 'review',
+                    label: '审阅',
+                    actions: [
+                      { id: 'word_cnt', label: '🔢 字数统计' }
+                    ]
+                  }
+                ],
+                taskPreview: '第 14 页最底一行：3.2 实验结果分析\n--- 分页边界 ---\n第 15 页第一行：从表 3-1 数据可以看出...',
+                expectedSteps: ['keep_next'],
+                hint: '右键修改「标题 2」样式 → 格式 → 段落 →「换行和分页」勾选「与下段同页」！',
+                explain: '千万别手动插空回车或硬分页去推标题！把「与下段同页」直接写进标题样式，哪怕全篇再改 50 遍字数，标题也绝不会孤单留在页底。'
+              },
+              {
+                id: 'word-2b-q4',
+                type: 'choice',
+                badge: '理工科公式排版',
+                prompt: '论文里写公式 `E = mc²` 要求「公式居中、右端 `(3-1)` 编号严丝合缝靠右对齐」，最专业不会随字体错位的做法是？',
+                options: [
+                  '狂敲 30 个空格把括号编号人工凑到页面右侧边缘位置',
+                  '无边框 3 列单行表格或居中/右制表位',
+                  '给整行设右对齐后再给公式文字单独加左缩进强行拉回页面中央',
+                  '把公式先截图拼上编号再当作整张嵌入式图片插入正文居中显示'
+                ],
+                answer: 1,
+                explain: '最稳的两招：①「3 列隐藏框线表格」（左空白 15%、中公式居中 70%、右 `(3-1)` 右对齐 15%）；② 用「居中 + 右对齐」制表位 `^t公式^t(3-1)`，全篇零错位！'
+              }
+            ]
           }
         ]
       },
@@ -4935,6 +6279,7 @@ kbd {
               {
                 id: 'word-6-q1',
                 type: 'code_build',
+                visualId: 'word-review-mailmerge',
                 badge: 'HR / 行政效率神技',
                 prompt: '用「邮件合并（Mail Merge）」把一份 Excel 花名册批量生成 300 份带姓名/薪资/入职日的独立 Offer，正确步骤是：',
                 tokens: [
@@ -5129,6 +6474,7 @@ kbd {
               {
                 id: 'ppt-5-q2',
                 type: 'debug_line',
+                visualId: 'ppt-chart-mislead',
                 badge: '商业图表 · 视觉误导排查',
                 prompt: '下面这份汇报图表配置清单中，哪一条设计在专业评审会上会被质疑「故意篡改视觉比例误导观众」？',
                 filename: 'chart_review.txt',
@@ -5157,6 +6503,122 @@ kbd {
                 ],
                 answer: 0,
                 explain: '2×2 四象限矩阵能瞬间把 12 个零散任务变成「优先速赢 / 战略投入 / 谨慎排期 / 暂缓放弃」的清晰共识。'
+              }
+            ]
+          },
+          {
+            id: 'ppt-2b',
+            code: '2.3',
+            title: '演讲者视图、文件瘦身与汇报控场',
+            desc: 'Shift+F5 · 双屏备注 · 一键压缩 100MB 大图',
+            xp: 65,
+            isChest: false,
+            questions: [
+              {
+                id: 'ppt-2b-q1',
+                type: 'shortcut_sim',
+                visualId: 'ppt-presenter-shortcuts',
+                badge: '快捷键演练 · 当前页起播',
+                prompt: '正在第 14 页调格式，评委让你直接展示这一页效果（不用从第 1 页封面慢慢往后翻），按下哪组快捷键从当前页全屏放映？',
+                keyPool: ['F5', 'Shift', 'Ctrl', 'Alt', 'B', 'Esc'],
+                expectedKeys: ['Shift', 'F5'],
+                hint: 'F5 是从头开始放映；加上 Shift 键就是从当前编辑页直接开播！',
+                explain: '单按 F5 从头放映，Shift + F5 从当前页直接全屏，Alt + F5 强制开启双屏演讲者视图，三键组合答辩必会！'
+              },
+              {
+                id: 'ppt-2b-q2',
+                type: 'office_action',
+                officeApp: 'ppt',
+                docName: '结题答辩终稿.pptx',
+                badge: '模拟实操 · 开启演讲者视图看讲稿',
+                prompt: '答辩台配了外接投影大屏，想让台下只看干净幻灯片、自己笔记本看下一页预览和讲稿备注，请在模拟功能区勾选对应选项：',
+                defaultTab: 'home',
+                hintTab: 'slideshow',
+                tabs: [
+                  {
+                    id: 'home',
+                    label: '开始',
+                    actions: [
+                      { id: 'copy_note', label: '📋 复制备注文字' },
+                      { id: 'hide_slide', label: '🚫 隐藏幻灯片' }
+                    ]
+                  },
+                  {
+                    id: 'slideshow',
+                    label: '幻灯片放映',
+                    actions: [
+                      { id: 'from_start', label: '▶️ 从头开始' },
+                      { id: 'use_presenter', label: '☑️ 勾选「使用演讲者视图」' },
+                      { id: 'rehearse', label: '⏱️ 排练计时' }
+                    ]
+                  },
+                  {
+                    id: 'view',
+                    label: '视图',
+                    actions: [
+                      { id: 'notes_page', label: '📝 备注页编辑' },
+                      { id: 'sorter', label: '▦ 幻灯片浏览' }
+                    ]
+                  }
+                ],
+                taskPreview: '投影场景：双屏扩展模式（笔记本主屏 = 演讲者本人看 · HDMI 教室大屏 = 评委观众看）',
+                expectedSteps: ['use_presenter'],
+                hint: '切换到「幻灯片放映」选项卡，右侧监视器组勾选「使用演讲者视图」！',
+                explain: '提前在「备注」栏写好每页关键数据提醒并勾上「使用演讲者视图」，既能脱稿看提词器，又不至于让大屏堆满字！'
+              },
+              {
+                id: 'ppt-2b-q3',
+                type: 'office_action',
+                officeApp: 'ppt',
+                docName: '产品发布会_148MB.pptx',
+                badge: '模拟实操 · PPT 文件瘦身发微信',
+                prompt: '插了几十张手机高清原图后 `.pptx` 高达 148MB，发微信直接超限！如何在不逐张外网压图的前提下，在 PPT 内一键把所有图片压成高清 Web 尺寸？',
+                defaultTab: 'file',
+                hintTab: 'pic',
+                tabs: [
+                  {
+                    id: 'file',
+                    label: '文件',
+                    actions: [
+                      { id: 'save_old', label: '💾 另存为 .ppt' },
+                      { id: 'inspect', label: '🔍 检查问题' }
+                    ]
+                  },
+                  {
+                    id: 'pic',
+                    label: '图片格式',
+                    actions: [
+                      { id: 'compress_pics', label: '🗜️ 压缩图片(取消仅应用于此图片)' },
+                      { id: 'reset_pic', label: '↺ 重设图片大小' }
+                    ]
+                  },
+                  {
+                    id: 'design',
+                    label: '设计',
+                    actions: [
+                      { id: 'change_theme', label: '🎨 切换主题配色' }
+                    ]
+                  }
+                ],
+                taskPreview: '文档体积告警：148 MB（包含 36 张 4K 原图 + 未删除的裁剪边角像素）',
+                expectedSteps: ['compress_pics'],
+                hint: '选中任意一张图片 → 顶部出现「图片格式」→ 点「压缩图片」，取消勾选「仅应用于此图片」并选 150ppi！',
+                explain: 'PPT 内部「压缩图片」不仅能把 4000px 照片压到投影仪够用的 150ppi（体积直降 90%），还会清理裁剪后偷偷藏在文件里的废像素！'
+              },
+              {
+                id: 'ppt-2b-q4',
+                type: 'code_fill',
+                badge: '实操填空 · 放映控场黑屏与跳转',
+                prompt: '全屏汇报到一半：① 按哪个单字母键瞬间黑屏把注意力引回自己？② 想从第 3 页跳过中间直接跳到第 12 页，在键盘直接敲：`12` + 哪个键？',
+                filename: 'presenter_keys.txt',
+                langLabel: '放映快捷键',
+                template: '1. 全屏瞬间黑屏/恢复：按 ___0___ 键\n2. 放映中直接跳去第 12 页：敲 12 再按 ___1___',
+                blanks: [
+                  { accept: ['B', 'b'], hint: 'Black 黑屏的首字母', placeholder: '黑屏键' },
+                  { accept: ['Enter', 'enter', 'Return'], hint: '确认跳转的回车键', placeholder: '确认键' }
+                ],
+                wordBank: ['B', 'W', 'Enter', 'Esc', 'Space'],
+                explain: '记住黑屏 `B`（Black）、白屏 `W`（White），以及「数字 + Enter」盲跳任意页——被评委点名"翻回刚才那页财务表"时 1 秒直达不慌张！'
               }
             ]
           }
@@ -5394,6 +6856,128 @@ kbd {
                 explain: '`TRIM` 删掉前后多余空格，`CLEAN` 删掉前 32 位不可打印控制字符，两剑合璧专治各种「看着一样却 MATCH 不到」的疑难杂症！'
               }
             ]
+          },
+          {
+            id: 'excel-2b',
+            code: '2.3',
+            title: '报错速诊、组合图表与打印标题',
+            desc: 'DATEDIF · 双轴图 · 每页打印自动带表头',
+            xp: 65,
+            isChest: false,
+            questions: [
+              {
+                id: 'excel-2b-q1',
+                type: 'code_fill',
+                visualId: 'excel-error-cheat',
+                badge: '实操填空 · 工龄计算与除零兜底',
+                prompt: '用隐藏神函数算入职日期 A2 到今天 `TODAY()` 的实足年数（工龄），并用通用容错函数包住除法 `B2/C2` 防 `#DIV/0!`：',
+                filename: 'hr_formulas.xlsx',
+                langLabel: 'Excel Formula',
+                template: '1. 计算实足工龄年数：=___0___(A2, TODAY(), "Y")\n2. 除数为 0 时安全显示 "-"：=___1___(B2/C2, "-")',
+                blanks: [
+                  { accept: ['DATEDIF', 'datedif'], hint: '计算两个日期之间年/月/日差值的隐藏函数', placeholder: '日期差函数' },
+                  { accept: ['IFERROR', 'iferror'], hint: '公式出错时返回备用值的包裹函数', placeholder: '容错函数' }
+                ],
+                wordBank: ['DATEDIF', 'IFERROR', 'VLOOKUP', 'YEAR', 'ISNA'],
+                explain: '`DATEDIF(开始日, 结束日, "Y")`（"M" 算整月、"D" 算天数）是 HR 算年龄工龄必用；`IFERROR(原公式, "-")` 让报表零刺眼井号！'
+              },
+              {
+                id: 'excel-2b-q2',
+                type: 'office_action',
+                officeApp: 'excel',
+                visualId: 'excel-combo-chart',
+                docName: '月度营收与增速.xlsx',
+                badge: '模拟实操 · 组合图与次坐标轴',
+                prompt: '营收柱状图（1200 万）和同比增长率（18% = 0.18）画在同一张图里，结果红色增速折线贴死在底部！请按先后 2 步完成修复：',
+                defaultTab: 'insert',
+                hintTab: 'insert',
+                tabs: [
+                  {
+                    id: 'insert',
+                    label: '插入',
+                    actions: [
+                      { id: 'combo_chart', label: '📊 插入组合图(柱+折线)' },
+                      { id: 'pie_3d', label: '🥧 插入三维饼图' }
+                    ]
+                  },
+                  {
+                    id: 'format',
+                    label: '设置数据系列格式',
+                    actions: [
+                      { id: 'sec_axis', label: '☑️ 为折线勾选「次坐标轴」' },
+                      { id: 'add_3d', label: '🧊 开启三维阴影' }
+                    ]
+                  },
+                  {
+                    id: 'data',
+                    label: '数据',
+                    actions: [
+                      { id: 'sort_az', label: '↕️ 升序排序' }
+                    ]
+                  }
+                ],
+                taskPreview: '系列 1：月营收（800~1500 万元）｜ 系列 2：同比增速（-5% ~ +28% 贴底看不清）',
+                expectedSteps: ['combo_chart', 'sec_axis'],
+                hint: '第 1 步先在「插入」选「组合图」，第 2 步切到「设置数据系列格式」给折线系列勾选「次坐标轴」！',
+                explain: '量级差超过 10 倍的两组指标（例如「销售额千万级」vs「毛利率百分比」）必须做「柱+折线组合图」并对百分比勾选次坐标轴！'
+              },
+              {
+                id: 'excel-2b-q3',
+                type: 'office_action',
+                officeApp: 'excel',
+                docName: '全校体检名单_30页.xlsx',
+                badge: '模拟实操 · 长表格打印每页都带表头',
+                prompt: '一份 30 页名单直接打印时，从第 2 页起顶上全没有表头，翻页完全看不懂每列数字是什么！请在功能区设置自动重复表头：',
+                defaultTab: 'view',
+                hintTab: 'page_layout',
+                tabs: [
+                  {
+                    id: 'view',
+                    label: '视图',
+                    actions: [
+                      { id: 'freeze_top', label: '❄️ 冻结首行(只管屏幕看)' }
+                    ]
+                  },
+                  {
+                    id: 'page_layout',
+                    label: '页面布局',
+                    actions: [
+                      { id: 'print_titles', label: '🖨️ 打印标题 → 顶端标题行($1:$1)' },
+                      { id: 'landscape', label: '↔️ 纸张方向横向' }
+                    ]
+                  },
+                  {
+                    id: 'insert',
+                    label: '插入',
+                    actions: [
+                      { id: 'header_footer', label: '📄 页眉和页脚' }
+                    ]
+                  }
+                ],
+                taskPreview: '痛点注意：「视图 → 冻结窗格」只影响电脑屏幕滚动，打印纸或导出 PDF 第 2 页起依然没表头！',
+                expectedSteps: ['print_titles'],
+                hint: '切到「页面布局」选项卡 → 点「打印标题」→ 在「顶端标题行」选中第 1 行 `$1:$1`！',
+                explain: '超经典区分点：「冻结窗格」只管屏幕浏览，「页面布局 → 打印标题 → 顶端标题行」才管打印和导出 PDF 时每页自动重复表头！'
+              },
+              {
+                id: 'excel-2b-q4',
+                type: 'debug_line',
+                badge: '财务显示格式 · 万元无损展示',
+                prompt: '为了汇报简洁，同事需要把 `1254800` 元显示成 `125.5万` 且**不能破坏背后精确求和计算**，点击下面流程中埋下数据失真隐患的一步：',
+                filename: 'million_unit.xlsx',
+                langLabel: 'Format Rule',
+                code: '1. 原始营收单元格 B2 = 1254800（真实元为单位数值）\n2. 同事新建一列直接写公式 =B2/10000 后覆写原数据并删掉原值\n3. 正确做法：保持 B2 原数不变，右键「自定义数字格式」\n4. 格式代码填入 0.0,"万"（一个英文逗号代表除以 1000，!需显示万加 0.0,,"万" 或 0!.0,"万"）',
+                bugLine: 2,
+                options: [
+                  '第 1 行保留原始精确数值 `1254800` 会让 Excel 存储体积翻倍',
+                  '第 2 行直接改底层数值并删原值，会导致后续求和精度误差或单位混乱',
+                  '第 3 行保持原数值不变只改变单元格外观数字格式是错误做法',
+                  '第 4 行在自定义数字格式里加双引号 `"万"` 会把整个单元格转成文本'
+                ],
+                answer: 1,
+                explain: '永远记住「表现层（显示格式）与数据层（真实值）分离」：用自定义格式 `0!.0,"万"`（或千分位缩放）改外观，真实数值保留精确值不丢分！'
+              }
+            ]
           }
         ]
       },
@@ -5415,6 +6999,7 @@ kbd {
               {
                 id: 'excel-6-q1',
                 type: 'code_fill',
+                visualId: 'excel-pivot-drag',
                 badge: '动态数组函数填空',
                 prompt: '用现代 Excel/WPS 动态数组公式，一行自动筛选出「区域为 "华南" 且 金额 > 5000」的所有整行明细，找不到返回 "无"：',
                 filename: 'dynamic_filter.xlsx',
@@ -6031,6 +7616,295 @@ kbd {
       backTitle: '时间维度还可以插「日程表（Timeline）」',
       backDesc: '针对日期字段插入「日程表」，可以拖动滑块按「季度 / 月 / 天」优雅筛选整套看板。',
       backExample: '路径：分析/透视表分析 → 插入切片器 → 右键报表连接。'
+    },
+    // New Word / PPT / Excel Knowledge Flashcards (18 cards: 6 per subject)
+    {
+      id: 'fc-word-pro-7',
+      level: 'pro',
+      subjectId: 'word',
+      subjectLabel: 'Word 排版',
+      term: '单倍行距救活「被切半图片」',
+      subtitle: '固定值行距只按磅数画框，超高度图片立刻被斩头',
+      scenarioTitle: '实战排雷：论文正文设了「固定值 20 磅」，插图只剩底下 3 毫米',
+      badLabel: '拖大图片框或删图重插',
+      badDemo: '无论重插几遍依然只露出一条黑边，完全看不见上面图画。',
+      goodLabel: '单独把图片这一段改成「单倍行距」',
+      goodDemo: '行高随图片真实高度自动撑开，整张图立刻完整出现！',
+      backTitle: '推荐顺手建一个「图注专用段落样式」',
+      backDesc: '设好：单倍行距 + 居中对齐 + 与下段（图题）同页，插图套用一下 1 秒完美。',
+      backExample: '开始 → 段落设置 → 行距选「单倍行距」（千万别选固定值）。'
+    },
+    {
+      id: 'fc-word-pro-8',
+      level: 'pro',
+      subjectId: 'word',
+      subjectLabel: 'Word 排版',
+      term: '学术三线表（1.5pt / 0.75pt）',
+      subtitle: '顶底粗线 1.5 磅 · 表头栏目线 0.75 磅 · 彻底零竖线',
+      scenarioTitle: '毕业论文与期刊投稿：把花哨网格表改成专业三线表',
+      badLabel: '保留 Word 默认四面全黑框线',
+      badDemo: '竖线把视线切得稀碎，被导师批注「不符合学术表格规范」。',
+      goodLabel: '先全选无框线，再单加顶线/底线 1.5pt 与栏目线 0.75pt',
+      goodDemo: '版面极简透气，跨页时再勾上「在各页顶端重复标题行」稳如印刷品！',
+      backTitle: '表题在上方，图题在下方',
+      backDesc: '论文惯例是「图在下、表在上」，全部用引用题注自动编号，增删图表不怕顺号全乱。',
+      backExample: '表格设计 → 边框刷（选 1.5 磅刷顶底，选 0.75 磅刷首行下边）。'
+    },
+    {
+      id: 'fc-word-pro-9',
+      level: 'pro',
+      subjectId: 'word',
+      subjectLabel: 'Word 排版',
+      term: '与下段同页（防标题孤悬页底）',
+      subtitle: '标题宁可自动挪去下一页，也不独自挂在页面最底端',
+      scenarioTitle: '实战对比：刚加了两行前言，下一章大标题独自挂在上页最底行',
+      badLabel: '在标题前面狂按回车把标题顶去下一页',
+      badDemo: '后续别人再增删半段字，上页就多出一个莫名其妙的半页大空白！',
+      goodLabel: '修改标题样式 → 段落 → 换行和分页 → 勾「与下段同页」',
+      goodDemo: '大标题永远死死粘住下方第一段正文一起进退，改多少遍都不怕。',
+      backTitle: '顺便了解「段前分页」',
+      backDesc: '一级章标题通常直接勾选「段前分页」，这样每一章永远自动从新的一页顶格开始！',
+      backExample: '右键标题样式 → 修改 → 格式 → 段落 → 换行和分页。'
+    },
+    {
+      id: 'fc-word-pro-10',
+      level: 'pro',
+      subjectId: 'word',
+      subjectLabel: 'Word 排版',
+      term: '快捷硬分页 Ctrl + Enter',
+      subtitle: '干净换行换页，永不使用空回车凑版面',
+      scenarioTitle: '对比：摘要写完想在下一页另起正文的正确操作',
+      badLabel: '连按 12 下 Enter 空回车直到光标跳去下一页',
+      badDemo: '前面多删两行字，后面整个章节全跟着往上串行错位。',
+      goodLabel: '按 Ctrl + Enter 插入分页符（若要换页码用分节符）',
+      goodDemo: '打开 `¶` 标记一眼可见分页线，版式稳固好维护。',
+      backTitle: '常用三组效率键一并收走',
+      backDesc: 'Ctrl+Shift+C / Ctrl+Shift+V 是键盘版格式刷；Alt+Shift+↑/↓ 可以整段或整行上下快速移位！',
+      backExample: '只需改页码/横竖纸张才用分节符，普通换页用 Ctrl + Enter 最快。'
+    },
+    {
+      id: 'fc-word-pro-11',
+      level: 'pro',
+      subjectId: 'word',
+      subjectLabel: 'Word 排版',
+      term: '无表格/制表位「公式居中编号右对齐」',
+      subtitle: '理工科/经管类论文数学公式规范排法',
+      scenarioTitle: '写 `E = mc² (3-1)` 既要公式居页面正中，又要求编号顶到最右边',
+      badLabel: '用几十个空格手敲到右边凑对齐',
+      badDemo: '换个字体或打印店电脑立刻掉到下一行，惨不忍睹。',
+      goodLabel: '插 3 列无框线表格（空白15% / 公式70%居中 / 编号15%右对齐）',
+      goodDemo: '无论公式多长、页面怎么调宽，编号永远贴紧右边页边距线！',
+      backTitle: '制表位法同样优雅',
+      backDesc: '设置「居中制表位」和「右对齐制表位」，输入 `Tab + 公式 + Tab + (3-1)` 一行搞定。',
+      backExample: '如果用隐藏框线表格，记得点「查看网格线」方便平时调整。'
+    },
+    {
+      id: 'fc-word-pro-12',
+      level: 'pro',
+      subjectId: 'word',
+      subjectLabel: 'Word 排版',
+      term: 'F4 重复上一步 & ^p^p 消空行',
+      subtitle: 'Word 中最被低估的两大重复提效神器',
+      scenarioTitle: '需要给分散在 20 页的 30 处结论加红加粗并批量删去废空行',
+      badLabel: '每找一处就移动鼠标去点一次颜色和加粗按钮',
+      badDemo: '鼠标点到手酸，还要花十几分钟逐行按 Backspace 删空行。',
+      goodLabel: 'Ctrl+H 把 `^p^p` 替为 `^p` 消空行；选中重点按 F4 重复上一步着色',
+      goodDemo: '连选连按 F4，原本半小时的手工活 1 分钟轻松结束！',
+      backTitle: 'Word 键盘格式刷也很好用',
+      backDesc: '选中样板文字按 `Ctrl+Shift+C`，然后选中任何需要套格式的文字按 `Ctrl+Shift+V`。',
+      backExample: 'Ctrl+H 查找 `^g` 还能一秒批量选中全篇图片统一居中。'
+    },
+    {
+      id: 'fc-ppt-pro-7',
+      level: 'pro',
+      subjectId: 'ppt',
+      subjectLabel: 'PPT 演示',
+      term: '合并形状（相交 / 剪除 / 联合）',
+      subtitle: '不打开 Photoshop，直接在 PPT 里做创意裁图与镂空字体',
+      scenarioTitle: '小组展示需要把方正成员照片统一裁成高级正圆形或圆角梯形',
+      badLabel: '打开在线抠图网站一张张上传下载再插入对齐',
+      badDemo: '边缘尺寸不统一，换张图还得再跑一遍网页流程。',
+      goodLabel: '图片上盖一个正圆 → 先选图再按 Ctrl 选圆 → 合并形状「相交」',
+      goodDemo: '2 秒裁出严丝合缝的圆头像，用「剪除」还能做镂空文字开场！',
+      backTitle: '记住核心选择顺序口诀',
+      backDesc: '「剪除」是被减去的对象留第一下点的形状；「相交」只保留重叠处，同样先选图片再选形状。',
+      backExample: '路径：先多选两个对象 → 形状格式 → 合并形状。'
+    },
+    {
+      id: 'fc-ppt-pro-8',
+      level: 'pro',
+      subjectId: 'ppt',
+      subjectLabel: 'PPT 演示',
+      term: '顶端对齐 + 横向分布 + Ctrl+D',
+      subtitle: '强迫症级整齐卡片矩阵的 3 秒快捷键配方',
+      scenarioTitle: '一页 PPT 上摆 4 张团队分工卡片，怎么排得像设计师手笔？',
+      badLabel: '靠肉眼拖动鼠标一点一点瞄准高度和左右间隔',
+      badDemo: '投影到大屏幕上差距立刻放大，看着歪歪扭扭。',
+      goodLabel: '只做好第 1 张 → Ctrl+D 复制调好第 2 张距 → 连按两下 Ctrl+D',
+      goodDemo: '第 3、4 张按一模一样的水平间距和纵坐标瞬间自动落位！',
+      backTitle: '已有多个乱放物体用「对齐」',
+      backDesc: '框选全部物体 → 形状格式 → 对齐 → 先点「顶端对齐」，再点「横向分布」，一秒整齐。',
+      backExample: '提示：如果卡片是多个形状拼成的，先按 Ctrl+G 组合再分布！'
+    },
+    {
+      id: 'fc-ppt-pro-9',
+      level: 'pro',
+      subjectId: 'ppt',
+      subjectLabel: 'PPT 演示',
+      term: '选择窗格（管透重叠图层 & Morph）',
+      subtitle: '再复杂的蒙版层叠都能精准点选与隐藏',
+      scenarioTitle: '背景放了渐变遮罩图层，鼠标根本点不到下面的小图标和文本框',
+      badLabel: '把上面遮罩拖走 → 改完下面字 → 再凭感觉拖回去',
+      badDemo: '拖回来时歪了几个像素，全页动画坐标跟着全乱。',
+      goodLabel: '打开「开始 → 排列 → 选择窗格」，点小眼睛临时隐身遮罩层',
+      goodDemo: '改完底层文字再把小眼睛点亮，位置一像素都不带动的！',
+      backTitle: '还是 Morph 平滑切换的高阶搭档',
+      backDesc: '在选择窗格把前后两页对应物体都命名为 `!!card1`，PPT 会强制跨物体炫酷变形衔接！',
+      backExample: '快捷键 Alt + F10 也可一键呼出右侧选择窗格。'
+    },
+    {
+      id: 'fc-ppt-pro-10',
+      level: 'pro',
+      subjectId: 'ppt',
+      subjectLabel: 'PPT 演示',
+      term: '演讲者视图（Alt + F5）与备注',
+      subtitle: '大屏炫酷给观众，小屏笔记计时给自己',
+      scenarioTitle: '答辩时间只有 5 分钟，既想脱稿流畅汇报又怕忘记关键指标数据',
+      badLabel: '把几百字逐字稿全部缩成小号字塞在幻灯片角落偷看',
+      badDemo: '台下评委看了觉得满屏密密麻麻，而且直接扣印象分！',
+      goodLabel: '把讲稿贴到下方「备注栏」，外接投影勾「使用演讲者视图」',
+      goodDemo: '自己笔记本显示下一页预览+计时器+大字提词，大屏干干净净！',
+      backTitle: '没有双屏也能提前练习',
+      backDesc: '在个人电脑上编辑时按下 `Alt + F5` 就能提前预览演讲者视图界面，把控节奏。',
+      backExample: '路径：幻灯片放映 → 勾选「使用演讲者视图」。'
+    },
+    {
+      id: 'fc-ppt-pro-11',
+      level: 'pro',
+      subjectId: 'ppt',
+      subjectLabel: 'PPT 演示',
+      term: '压缩图片瘦身（150ppi）',
+      subtitle: '把 180MB 发不出去的演示稿 3 秒压成 8MB 清晰轻巧版',
+      scenarioTitle: '赛前提交 `.pptx` 限制 20MB 以内，结果塞满高清照片后超了 8 倍',
+      badLabel: '把几页重要展示删掉，或者截糊掉的小图重放',
+      badDemo: '展示内容受损，其实占体积的全是 4000px 未裁剪摄影原图。',
+      goodLabel: '图片格式 → 压缩图片 → 取消「仅应用于此图片」→ 150ppi + 删裁剪区',
+      goodDemo: '教室大屏投影依然锐利清晰，体积直接瘦身 90%，微信秒传！',
+      backTitle: '顺便清理隐藏字体与备份媒体',
+      backDesc: '在「文件 → 信息 → 压缩媒体」还能一并把嵌入的 4K 演示视频压缩为 720p/1080p。',
+      backExample: '投影仪常见分辨率仅 1080p，150ppi（网页/屏幕）画质已完全溢出。'
+    },
+    {
+      id: 'fc-ppt-pro-12',
+      level: 'pro',
+      subjectId: 'ppt',
+      subjectLabel: 'PPT 演示',
+      term: '宽屏 16:9 与 Shift 等比锁图',
+      subtitle: '绝不让学院领导或风景照片变成大饼脸/瘦竹竿',
+      scenarioTitle: '很多同学改图片尺寸时直接拽上下边框中点，把人像拉成奇怪比例',
+      badLabel: '拖动上下左右四条边的中心控制点调整大小',
+      badDemo: '照片人物严重压扁或拉瘦，一看就是没练过排版的新手作品。',
+      goodLabel: '永远拖四个角点（或按住 Shift 拖），多余部分用「图片裁剪」切掉',
+      goodDemo: '构图始终自然舒展，开篇还要确认「设计 → 幻灯片大小」是 16:9 宽屏。',
+      backTitle: '「裁剪为形状 / 填充」更神',
+      backDesc: '选「图片格式 → 裁剪 → 纵横比 16:9」然后点「填充」，图会自动铺满卡片不变形！',
+      backExample: '小技巧：按住 Ctrl+Shift 拖角点可围绕中心点等比缩放。'
+    },
+    {
+      id: 'fc-excel-pro-7',
+      level: 'pro',
+      subjectId: 'excel',
+      subjectLabel: 'Excel 商业建模',
+      term: 'Ctrl + E 智能填充（Flash Fill）',
+      subtitle: '不写复杂字符串截取公式，照猫画虎 1 秒拆分整列',
+      scenarioTitle: '收到 500 条混乱记录 `"张三(2024001)-软件工程"` 需要单拆出学号',
+      badLabel: '硬写嵌套 `MID(A2, FIND("(", A2)+1, ...)` 反复试错',
+      badDemo: '括号位置不统一时公式还经常报 `#VALUE!` 错误。',
+      goodLabel: '在 B2 手敲一个 `"2024001"` → 点到 B3 直接按 `Ctrl + E`',
+      goodDemo: 'Excel 自动识别模式瞬间补全剩下 499 行学号，手机号脱敏同样 1 秒搞定！',
+      backTitle: '唯一需要注意的限制',
+      backDesc: 'Ctrl+E 生成的是「静态结果值」，如果将来 A 列原数据改动，B 列不会跟着动态重算。',
+      backExample: '定期复用模型建议用 Power Query 或函数；一次性清洗首选 Ctrl + E！'
+    },
+    {
+      id: 'fc-excel-pro-8',
+      level: 'pro',
+      subjectId: 'excel',
+      subjectLabel: 'Excel 商业建模',
+      term: 'Alt + ; 定位仅选可见单元格',
+      subtitle: '筛选与折叠大纲后复制/修改的防灾难保命键',
+      scenarioTitle: '表里筛选出 15 条问题订单想标黄或复制到新表，贴过去发现竟贴出 200 条',
+      badLabel: '筛选后直接拖选粘贴或全表填充，连带着隐藏行一块被改写覆盖',
+      badDemo: '把别人正常的 185 条隐藏数据也覆盖篡改，发回领导简直社死！',
+      goodLabel: '框选目标区后先按下 `Alt + ;`（分号），再 `Ctrl + C` 或设置填充',
+      goodDemo: '屏幕出现细微白线切隔，100% 只操作肉眼看得见的这 15 行！',
+      backTitle: '分类汇总大纲折起来以后同理',
+      backDesc: '只要画面中「行号跳号（有隐藏行/筛选）」，动手复制或赋值前脑子条件反射先按 `Alt + ;`。',
+      backExample: '等价菜单路径：开始 → 查找和选择 → 定位条件 → 可见单元格。'
+    },
+    {
+      id: 'fc-excel-pro-9',
+      level: 'pro',
+      subjectId: 'excel',
+      subjectLabel: 'Excel 商业建模',
+      term: '数据验证（下拉选框防填脏）',
+      subtitle: '从源头堵住“填写花名册全靠自由发挥”的灾难',
+      scenarioTitle: '收各班表格时，「学院」列收回 "计科"、"计算机系"、"CS" 七八种写法',
+      badLabel: '啥限制也不设直接下发空白 Excel，收回来再加班两小时逐行改名',
+      badDemo: '汇总透视表时同一学院被拆成 6 行，根本没法直接出图。',
+      goodLabel: '选中填写列 →「数据 → 数据验证」→ 允许「序列」输入规范选项',
+      goodDemo: '填表人只能从下拉菜单点选，输错直接弹窗拦住，收表零清洗！',
+      backTitle: '还能限制数字区间或日期',
+      backDesc: '比如限制「成绩」只能输入 `0` 到 `100` 的小数，填 `105` 或文字当场报错提醒。',
+      backExample: '注意序列来源之间的逗号请切换为英文半角逗号 `,`。'
+    },
+    {
+      id: 'fc-excel-pro-10',
+      level: 'pro',
+      subjectId: 'excel',
+      subjectLabel: 'Excel 商业建模',
+      term: '身份证号防科学计数法与打印标题',
+      subtitle: '前导英文单引号 \' 保真 18 位 · 打印表每页重现表头',
+      scenarioTitle: '两个高频尴尬：身份证最后 3 位变 `000`；表格打印 20 页后 19 页没表头',
+      badLabel: '直接输入 18 位数字被截断成 `1.10E+17`；直接打印缺头缺尾',
+      badDemo: '身份证最后三位永久丢精度变成 000 找不回来，纸质版翻页全靠猜。',
+      goodLabel: '整列先设「文本」或加英文单引号 \'；在「页面布局→打印标题」设顶端行',
+      goodDemo: '18 位数字一字不差留存，打印 50 页也每一页都干干净净带表头！',
+      backTitle: '区分「冻结窗格」与「打印标题」',
+      backDesc: '「冻结窗格」只在电脑屏幕上下滚动时生效；管纸质打印/导出 PDF 每页重复的是「页面布局 → 打印标题」。',
+      backExample: '顶端标题行框选中第 1 行会自动填成 `$1:$1`。'
+    },
+    {
+      id: 'fc-excel-pro-11',
+      level: 'pro',
+      subjectId: 'excel',
+      subjectLabel: 'Excel 商业建模',
+      term: '次坐标轴组合图 & 自定义万元 `0!.0,"万"`',
+      subtitle: '同时对比百万营收与百分比增速 · 不改原数呈现简洁单位',
+      scenarioTitle: '营收 1200 万跟增速 15% 画同张图线全贴底；财务表数字太长看晕',
+      badLabel: '折线扁死在 X 轴；手写 `/10000` 并删掉真实原数导致汇总偏差',
+      badDemo: '要么图看不出趋势，要么各分项四舍五入加起来不等于合计数。',
+      goodLabel: '组合图勾折线「次坐标轴」；右键「自定义数字格式」设置缩放显示',
+      goodDemo: '左轴看千万营收，右轴看波动增速；后台真实精度一厘不差！',
+      backTitle: '记住逗号缩放规则',
+      backDesc: 'Excel 数字格式末尾 1 个英文逗号 `,` 缩放千位；写 `0!.0,"万"` 则按万展示且原值安全。',
+      backExample: '右键目标数据系列 → 设置数据系列格式 → 系列绘制在「次坐标轴」。'
+    },
+    {
+      id: 'fc-excel-pro-12',
+      level: 'pro',
+      subjectId: 'excel',
+      subjectLabel: 'Excel 商业建模',
+      term: 'DATEDIF 日期差 & 超级表 Ctrl + T',
+      subtitle: 'HR 算工龄/合同到期神函数 · 超级表让图表范围自动成长',
+      scenarioTitle: '每天表里新增 50 条订单，每次都要手动修改 SUM 和透视表区域边界',
+      badLabel: '范围一直写死成 `$A$1:$D$200`，第 201 行新增数据全漏算！',
+      badDemo: '月底核对才发现漏了一周销量，还得手工重拉所有公式和图表。',
+      goodLabel: '按 `Ctrl + T` 转为超级表；用 `=DATEDIF(A2, TODAY(), "Y")` 算年数',
+      goodDemo: '只要在超级表末尾接着输新行，公式、格式和透视表范围自动顺延扩展！',
+      backTitle: 'Ctrl+T 超级表还有滚动钉表头福利',
+      backDesc: '光标点在超级表里面往下滚时，原本的列标 A, B, C 会自动变成你的字段名称！',
+      backExample: '快捷键记忆：Ctrl + T (Table)、Ctrl + E (Flash Fill)、Ctrl + Shift + L (Filter)。'
     }
   ];
 
@@ -6241,6 +8115,54 @@ kbd {
       ],
       answer: 1,
       explain: '这正是 `INDEX + MATCH + MATCH` 吊打 `VLOOKUP` 硬编码列号的最大工程价值：抗表结构调整！'
+    },
+    {
+      id: 'pro-drill-4',
+      level: '🔥 职场/面试高阶',
+      title: '硬核 4 · Word 图片切半惨案与域更新防线',
+      goal: '交毕业论文 PDF 前最后 10 分钟常发生的两大隐蔽灾难：',
+      code: '1. 论文正文「正文」样式设为行距固定值 20 磅，图直接插进正文段落\n2. 改完正文增加 3 页后直接「文件 → 导出 PDF」，未全选更新域\n3. 结果：图片全部只露底边 5 毫米，且目录页码与文中交叉引用全错位！',
+      question: '下面哪种组合能一劳永逸彻底避免这两类排版灾难？',
+      options: [
+        '插图段落设单倍行距，导出前 Ctrl+A 按 F9',
+        '把正文全篇全局字号缩小到小五号并手动修改目录里的所有页码数值',
+        '每次导出前把全部插图改成「浮于文字上方」并逐张拖进页边距空白处',
+        '改用旧版 `.doc` 格式保存文档并在每页末尾手动插入普通分页符'
+      ],
+      answer: 0,
+      explain: '「固定值行距」切图、「漏按 F9 更新域」错页码是论文排版头号事故！建「图段落」样式设单倍行距，交稿前 `Ctrl+A` → `F9` 更新全部目录/题注域。'
+    },
+    {
+      id: 'pro-drill-5',
+      level: '🔥 职场/面试高阶',
+      title: '硬核 5 · PPT 布尔裁图顺序与压缩防线',
+      goal: '在汇报页把团队头像图与正圆叠放后做「合并形状」，却发现图片消失只剩纯色圆，或者 30 页压缩发不出邮件：',
+      code: '// 错误操作记录：\n1. 先点击选中「蓝色正圆」，再按住 Ctrl 加选「团队成员照片」\n2. 点击「形状格式 → 合并形状 → 相交 / 剪除」\n3. 结果：图片纹理丢失，变成了一个蓝色纯色图形！',
+      question: '为什么会丢失照片纹理变成纯色，正确的操作顺序应该怎么调整？',
+      options: [
+        'PPT 合并形状仅支持两个矢量几何形状相加减，照片必须先去 PS 裁圆',
+        '先选照片再按 Ctrl 加选正圆，再点「相交」',
+        '必须在「幻灯片母版」视图里先把正圆置于最底层然后点击「联合」命令',
+        '应该把两张对象先 `Ctrl + G` 打成组合再在图片格式里点击重设图片'
+      ],
+      answer: 1,
+      explain: 'PowerPoint 合并形状的格式（填色/图片纹理）永远继承「第一个被选中的对象」！先点照片再加选几何形状点「相交」即可秒裁任意形状图。'
+    },
+    {
+      id: 'pro-drill-6',
+      level: '🔥 职场/面试高阶',
+      title: '硬核 6 · Excel 万元展示不丢精度 & 可见行保护',
+      goal: '老板要求报表以「万元」保留 1 位小数展示，但同时又要严防汇总计算失真以及筛选后误覆写隐藏行：',
+      code: '// B2 原值为 1254890（精确到元）\n需求 A：展示成 "125.5万"，但 SUM(B2:B20) 依然按精确元求和后再转万\n需求 B：筛选出华东 6 行订单后标色/复制到新表，不得误伤其余 194 条隐藏记录',
+      question: '下面哪套做法在财务和审计场景中完全合规、零失真风险？',
+      options: [
+        '原列 `=B2/10000` 覆盖原值并把筛选后的表格直接全选拖拉复制',
+        '用自定义数字格式改显示，筛选后先按 Alt+; 复制',
+        '把原值用 `ROUND(B2/10000, 1)` 四舍五入后手工合并同省单元格',
+        '勾选「视图 → 冻结窗格」再导出为 PDF，防止筛选行数据发生变动'
+      ],
+      answer: 1,
+      explain: '自定义数字格式做「视觉降噪」绝不改动底层精度，筛选/折叠后先按 `Alt + ;` 仅选可见单元格再操作是保护隐藏数据不被覆盖的铁律！'
     }
   ];
 
@@ -6302,8 +8224,8 @@ kbd {
   Data.ACHIEVEMENTS = Data.ACHIEVEMENTS.concat(PRO_ACHIEVEMENTS);
 })(window);
 
-
-/* === data\beginner.js === */
+  </script>
+  <script>
 /* ==========================================================================
    大学通关斩 UniQuest · Zero-Basis Onboarding & Teach-Before-Test Layer
    Adds Lv.0 (0.0) gentle lessons, 30s pre-lesson micro-classes for 100%
@@ -6691,6 +8613,7 @@ kbd {
       demoCode: '【角色】你是专业助教 + 【输入】基于这段 3000 字讲座\n【任务】提炼 5 条结论 + 【格式】用编号列表输出，每条 ≤ 30 字'
     },
     'word-1': {
+      visualId: 'word-styles-toc',
       headline: '写长论文前先设「标题样式」，千万别手工加粗当标题',
       metaphor: '「标题 1 / 标题 2」就像书的目录标签，Word 只认标签不认字号加粗；贴完网页文字记得用「只保留文本」洗掉灰底色。',
       points: [
@@ -6702,6 +8625,7 @@ kbd {
       demoCode: '1. 标题套用「标题 1 / 标题 2」样式（不要手改加粗）\n2. 引用 -> 自动目录\n3. 改完正文 -> 右键目录「更新域」（或按 F9）'
     },
     'word-2': {
+      visualId: 'word-section-break',
       headline: '毕业论文页码神技：分节符 + 取消「链接到前一节」',
       metaphor: '「分页符」只是在同一个大房间里换一张纸；「下一页分节符」则是砌一堵墙，把封面、摘要、正文隔成 3 个独立房间，各自设自己的页码！',
       points: [
@@ -6713,6 +8637,7 @@ kbd {
       demoCode: '插下一页分节符 -> 进页脚取消「链接到前一节」 -> 起始页码设为 1'
     },
     'excel-1': {
+      visualId: 'excel-abs-ref',
       headline: '拖拽公式不跑偏的秘密：美元符号 `$` 与常见统计函数',
       metaphor: '向下拖动公式时，Excel 默认会顺着往下移动格号。给坐标加上 `$` 就像钉上一颗图钉（例如 `$C$1`），拖到第 100 行它依然牢牢钉在 C1！',
       points: [
@@ -6724,6 +8649,7 @@ kbd {
       demoCode: '=A2*$C$1                   (固定折扣率不跑偏)\n=IF(B2>=60, "通过", "补考") (自动判等级)\n=COUNTIF(C2:C50, "计算机学院")'
     },
     'excel-2': {
+      visualId: 'excel-vlookup-xlookup',
       headline: '班长/实习生必会跨表匹配：`VLOOKUP` 四格口诀',
       metaphor: '`VLOOKUP(找谁, 去哪张表找, 拿第几列, 0)` 就像拿学号去花名册里翻到那一行，然后往右数第 3 格把成绩抄回来。',
       points: [
@@ -6733,6 +8659,138 @@ kbd {
       ],
       demoCaption: '精确匹配标准公式',
       demoCode: '=VLOOKUP(A2, $E$2:$G$40, 3, 0)'
+    },
+    'word-3': {
+      visualId: 'word-review-mailmerge',
+      headline: '交叉引用、PDF 交付与「显示标记 ¶」救命排错',
+      metaphor: '手写「见图 3」一旦前面新插一张图就会全部顺位作废；用「插入题注 + 交叉引用」加上交稿前导出 PDF，彻底告别错页错位！',
+      points: [
+        '给图/表点「插入题注」，正文用「交叉引用」，删改后按 `Ctrl+A` → `F9` 全局同步编号',
+        '去打印店前务必在 Word「导出为 PDF」锁死字体与分页，不能直接把 `.docx` 改后缀',
+        '遇顽固空白页先点亮工具栏「¶」显示隐藏编辑标记，分节符与多余回车瞬间现形'
+      ],
+      demoCaption: '交稿前 10 秒终审三步',
+      demoCode: '1. 点亮 ¶ 检查空页   2. Ctrl+A 按 F9 更新目录/题注   3. 导出为 PDF 去打印'
+    },
+    'word-1b': {
+      visualId: 'word-shortcuts-map',
+      headline: '告别低效鼠标点点点：Word 组合键与批量洗格式',
+      metaphor: '连按十几次空回车换页、一条条手动删空行都是「假勤奋」；学会 `Ctrl+Enter`、`Ctrl+H` 和「清除所有格式」，1 分钟顶别人半小时！',
+      points: [
+        '`Ctrl + Enter` 直接插分页符；`Ctrl + Shift + V` 纯文本粘贴洗掉网页灰底色',
+        '`Ctrl + H` 打开「查找和替换」，查找 `^p^p` 替换为 `^p` 秒删整篇多余空行',
+        '选中有底色杂乱文字时点【开始 → 清除所有格式】一键恢复纯正样式'
+      ],
+      demoCaption: '清理复制杂乱文章 3 招',
+      demoCode: 'Ctrl+H 查找 ^p^p 替换为 ^p  -->  一秒消除段落间多余空行'
+    },
+    'word-2b': {
+      visualId: 'word-table-three-line',
+      headline: '毕业论文三绝学：三线表、单倍行距救图与公式对齐',
+      metaphor: '正文全局设「固定值 20 磅」会把插图砍剩一条底边；三线表则像穿正装——只留 1.5 磅顶底线和 0.75 磅栏目线，清爽高级！',
+      points: [
+        '插图只露一条边？把插图所在那一行段落从「固定值」改成「单倍行距」即可救活',
+        '学术三线表标准：顶底线 `1.5 磅`，表头栏目线 `0.75 磅`，彻底删除所有竖线',
+        '防小标题掉单留在页底：段落「换行和分页」勾选「与下段同页」'
+      ],
+      demoCaption: '论文插图与表格自查口诀',
+      demoCode: '图片段落 = 单倍行距 | 三线表 = 顶底 1.5pt + 栏目 0.75pt + 零竖线'
+    },
+    'ppt-1': {
+      visualId: 'ppt-crap-compare',
+      headline: '告别「Word 搬家」：用母版与四大排版原则秒变高级',
+      metaphor: '好 PPT 不是把报告贴上去，而是像做海报一样「留白、对齐、高亮核心数字」，Logo 统一扔进母版再也不用每页复制！',
+      points: [
+        '四大原则：亲密（同组靠拢）、对齐（找隐形基准线）、对比（拉大数字反差）、重复（风格统一）',
+        '【视图 → 幻灯片母版】统一加校徽与页脚，整套 PPT 自动继承不会拖歪',
+        '60% 留白浅色 + 30% 主色 + 10% 亮色强调数字，避免彩虹拼盘'
+      ],
+      demoCaption: '页面对比核心公式',
+      demoCode: '普通：大段文字从左排到右\n高级：一句话结论标题 + 3 张对齐卡片 + 突出 82% 核心数字'
+    },
+    'ppt-2': {
+      visualId: 'ppt-master-grid',
+      headline: '图文排版心法：精炼卡片 + 数据图表防误导',
+      metaphor: '一张图加一层深色渐变蒙版，白色大字立刻清晰浮现；给图表重点数据上亮色、陪衬数据全变浅灰，观众一眼看懂重点！',
+      points: [
+        '每页建议「1 个核心观点 + 1 组对比视觉」，长篇细则留到演讲者备注里自己看',
+        '亮色杂乱照片上放白字先铺半透明深色蒙版，绝不用刺眼荧光底框',
+        '柱状图突出本季度成绩时，把其余往期柱子全部调成浅灰色做视觉对比'
+      ],
+      demoCaption: '汇报图卡黄金视觉比',
+      demoCode: '次要数据 = 浅灰降噪 | 核心结论 = 品牌亮色突出 + 大号数字标注'
+    },
+    'ppt-3': {
+      visualId: 'ppt-presenter-shortcuts',
+      headline: '让演示像发布会：平滑切换（Morph）与现场控场键',
+      metaphor: '复杂炫技动画最容易翻车，只用「平滑切换」就能做出丝滑转场；答辩时按 B 黑屏把目光拉回你自己，评委立刻觉得你很老练！',
+      points: [
+        '前后两页复制相同物体并调整大小/位置，为后页选【切换 → 平滑】自动生成流畅位移动画',
+        '导出发前检查「保存时将字体嵌入文件」或导出高清 PDF 备份防字体跑偏',
+        '现场按 `F5` 从头播，`B` 键黑屏控场，「演讲者视图」让大屏干净、电脑看讲稿'
+      ],
+      demoCaption: '答辩现场救场三键',
+      demoCode: 'F5 从头播 | Shift+F5 当前页播 | B 黑屏 / W 白屏 | 数字+Enter 跳页'
+    },
+    'ppt-1b': {
+      visualId: 'ppt-boolean-shapes',
+      headline: '像设计师一样操控图层：`Ctrl+D`、选择窗格与布尔运算',
+      metaphor: '不会 Photoshop 也能做圆形头像和精美镂空封面！先选照片按 Ctrl 再选正圆，点【合并形状 → 相交】2 秒切好。',
+      points: [
+        '`Ctrl + D` 记住第 2 张卡片位移后连按，一排卡片瞬间等距排齐',
+        '背景遮罩压住下层元件点不到？打开【开始 → 排列 → 选择窗格】随时隐身或锁定图层',
+        '画面确认选「16:9 宽屏」，拖角点放大缩小写真记得按住 `Shift` 防压扁'
+      ],
+      demoCaption: '布尔裁圆头像两步顺序',
+      demoCode: '1. 先选方形图片   2. 按 Ctrl 加选正圆   3. 形状格式 -> 合并形状 -> 相交'
+    },
+    'ppt-2b': {
+      visualId: 'ppt-align-distribute',
+      headline: '汇报不慌张：双屏演讲者视图、文件瘦身与盲跳页',
+      metaphor: '148MB 的 PPT 发微信传不动，只需选中图点【图片格式 → 压缩图片】一键压成 10MB 内高清版；答辩按 `Alt+F5` 提前演练双屏视角！',
+      points: [
+        '`Shift + F5` 从当前编辑页起播；【幻灯片放映 → 使用演讲者视图】大屏干净、小屏看备注',
+        '选中图 →【图片格式 → 压缩图片】（取消「仅应用于此图片」）1 秒把 4K 原图压到 150ppi',
+        '放映时直接按数字再敲 `Enter`（如 `12` + `Enter`）可直接跳到第 12 页回应评委'
+      ],
+      demoCaption: '演讲瘦身与控场速记',
+      demoCode: '文件太大 -> 图片格式 -> 压缩图片(150ppi)\n盲跳第N页 -> 键盘输入页码 + Enter'
+    },
+    'excel-3': {
+      visualId: 'excel-pivot-drag',
+      headline: '10 秒做完 3000 行统计：数据透视表、条件格式与散点图',
+      metaphor: '数据透视表就像全自动分拣流水线：把「学院」拖进列、把「年级」拖进行，总表瞬间算好；但记住底表千万不能乱合并单元格！',
+      points: [
+        '【插入 → 数据透视表】把字段拖进「行 / 列 / 值」，10 秒完成交叉汇总',
+        '物理/化学实验拟合线性公式和 `R²` 必须插入「XY 散点图」（折线图 X 轴是等距文字）',
+        '用【开始 → 条件格式】按规则自动变色预警，不要手涂油漆桶'
+      ],
+      demoCaption: '底表规范黄金原则',
+      demoCode: '一格一条数据 · 拒绝合并单元格 · 先洗底表再插透视表'
+    },
+    'excel-1b': {
+      visualId: 'excel-flashfill-table',
+      headline: '让老手效率翻倍的三组神键：`Ctrl+E`、`Alt+;` 与数据验证',
+      metaphor: '按 `Ctrl+E` 不用写公式就能拆姓名拆学号；筛选数据后复制前先按 `Alt+;`，就像加了“只改眼前看得到的格子”防误伤保险！',
+      points: [
+        '`Ctrl + E` 智能填充：B2 打好一个示范后，下方一秒批处理提取全部',
+        '`Alt + ;`（分号）仅选可见单元格：筛选或折叠大纲后复制/标色必按，防覆盖隐藏行',
+        '下发登记模板用【数据 → 数据验证】设下拉选项；输 18 位身份证前加英文单引号 `\'`'
+      ],
+      demoCaption: 'Excel 三大神级快捷键',
+      demoCode: 'Ctrl + E 智能拆分  |  Alt + ; 仅选可见单元格  |  Ctrl + T 变超级表'
+    },
+    'excel-2b': {
+      visualId: 'excel-combo-chart',
+      headline: '防错与商业图表：报错诊治、双轴组合图与打印标题',
+      metaphor: '千万营收与 15% 增速放一起就像“大象配蚂蚁”，必须对折线开「次坐标轴」；另外「冻结窗格」只管电脑看，打印每页都带表头靠「打印标题」！',
+      points: [
+        '算工龄用隐藏神函数 `=DATEDIF(入职日, TODAY(), "Y")`；除零/空值用 `=IFERROR(公式, "-")` 兜底',
+        '两列数值量级差很大时插「组合图」并对折线系列勾选「次坐标轴」',
+        '长名单每页打印都要表头：【页面布局 → 打印标题 → 顶端标题行 `$1:$1`】'
+      ],
+      demoCaption: '财务无损展示万元与防错公式',
+      demoCode: '=IFERROR(B2/C2, "-")       (优雅隐藏 #DIV/0!)\n自定义数字格式：0!.0,"万"   (视觉简化不改底层数值)'
     }
   };
 
@@ -6774,6 +8832,12 @@ kbd {
     }
     if (q.type === 'code_build') {
       return '提示第一块从「' + q.solution[0] + '」开始，把多余的干扰块留在外面即可。';
+    }
+    if (q.type === 'office_action') {
+      return '请先切换上方的菜单选项卡（提示中已为你标黄了目标选项卡），再点击对应动作按钮。';
+    }
+    if (q.type === 'shortcut_sim') {
+      return '记住常用功能快捷键通常是「辅助键（Ctrl/Alt/Shift）+ 首字母或功能键」，已帮你先按下一个键！';
     }
     // Extract a gentle clue from explain without leaking option directly
     var exp = String(q.explain || '');
@@ -6844,8 +8908,8 @@ kbd {
   });
 })(window);
 
-
-/* === js\state.js === */
+  </script>
+  <script>
 /* ==========================================================================
    大学通关斩 UniQuest · State Persistence & Multi-Tier Unlock Engine
    ========================================================================== */
@@ -7141,8 +9205,8 @@ kbd {
   };
 })(window);
 
-
-/* === js\components.js === */
+  </script>
+  <script>
 /* ==========================================================================
    大学通关斩 UniQuest · View & Component Renderers
    Zero-to-Pro Multi-Tier Path, code_fill, debug_line & Pro Workbench
@@ -7604,6 +9668,147 @@ kbd {
     );
   }
 
+  function renderVisualDemo(visualId) {
+    if (!visualId || !global.UniQuestVisuals) return '';
+    var vis = global.UniQuestVisuals[visualId];
+    if (!vis) return '';
+    return (
+      '<div class="visual-demo-card">' +
+      '<div class="visual-demo-head">' +
+      '<span>🖼️ ' + escapeHtml(vis.title || '图解示例') + '</span>' +
+      '<span class="pill-tag pill-blue" style="font-size:11px">直观图解</span>' +
+      '</div>' +
+      '<div class="visual-demo-svg">' + vis.svg + '</div>' +
+      (vis.caption ? '<div class="visual-demo-caption">' + escapeHtml(vis.caption) + '</div>' : '') +
+      '</div>'
+    );
+  }
+
+  function findOfficeActionLabel(q, actId) {
+    var tabs = q.tabs || [];
+    for (var ti = 0; ti < tabs.length; ti++) {
+      var acts = tabs[ti].actions || [];
+      for (var ai = 0; ai < acts.length; ai++) {
+        if (acts[ai].id === actId) return tabs[ti].label + ' → ' + acts[ai].label;
+      }
+    }
+    return actId;
+  }
+
+  function renderOfficeActionWindow(q, quizState) {
+    var appTheme = q.officeApp === 'ppt' ? 'theme-ppt' : q.officeApp === 'excel' ? 'theme-excel' : 'theme-word';
+    var appTitle = q.officeApp === 'ppt' ? 'PowerPoint 实操模拟台' : q.officeApp === 'excel' ? 'Excel 实操模拟台' : 'Word 实操模拟台';
+    var tabs = q.tabs || [];
+    var activeTabId = quizState.officeActiveTab || q.defaultTab || (tabs[0] && tabs[0].id) || '';
+    var activeTab = tabs.find(function (t) { return t.id === activeTabId; }) || tabs[0];
+    var steps = quizState.officeSteps || [];
+    var expected = q.expectedSteps || [];
+
+    var tabsHtml = tabs.map(function (t) {
+      var cls = 'office-ribbon-tab';
+      if (t.id === activeTabId) cls += ' active';
+      if (quizState.hintUsed && !quizState.checked && q.hintTab === t.id) cls += ' hint-pulse';
+      return (
+        '<button type="button" class="' + cls + '" data-action="office-tab" data-tab="' + escapeHtml(t.id) + '">' +
+        escapeHtml(t.label) +
+        '</button>'
+      );
+    }).join('');
+
+    var actsHtml = ((activeTab && activeTab.actions) || []).map(function (act) {
+      var isChosen = steps.indexOf(act.id) > -1;
+      var cls = 'office-cmd-btn';
+      if (quizState.checked) {
+        if (expected.indexOf(act.id) > -1) cls += ' correct';
+        else if (isChosen) cls += ' wrong';
+      } else if (isChosen) {
+        cls += ' chosen';
+      }
+      return (
+        '<button type="button" class="' + cls + '" data-action="office-act" data-act="' + escapeHtml(act.id) + '"' +
+        (quizState.checked ? ' disabled' : '') + '>' +
+        escapeHtml(act.label) +
+        '</button>'
+      );
+    }).join('');
+
+    var stepPillsHtml = steps.length === 0
+      ? '<span style="font-size:12.5px;color:var(--color-text-muted)">👆 在上方切换菜单选项卡并点击对应命令按钮' +
+        (expected.length > 1 ? '（需按顺序执行 ' + expected.length + ' 步）' : '') +
+        '</span>'
+      : steps.map(function (sid, idx) {
+          var pCls = 'office-step-pill';
+          if (quizState.checked) {
+            pCls += expected[idx] === sid ? ' correct' : ' wrong';
+          }
+          return '<span class="' + pCls + '">' + (idx + 1) + '. ' + escapeHtml(findOfficeActionLabel(q, sid)) + '</span>';
+        }).join('');
+
+    var stepControlsHtml = (!quizState.checked && steps.length > 0)
+      ? '<div style="display:flex;gap:6px">' +
+        (expected.length > 1 ? '<button type="button" class="btn btn-ghost btn-sm" style="padding:4px 10px;font-size:11.5px" data-action="office-undo">↩ 撤销一步</button>' : '') +
+        '<button type="button" class="btn btn-ghost btn-sm" style="padding:4px 10px;font-size:11.5px" data-action="office-clear">清空</button>' +
+        '</div>'
+      : '';
+
+    return (
+      '<div class="office-sim-window ' + appTheme + '">' +
+      '<div class="office-sim-titlebar">' +
+      '<span>🖥️ ' + appTitle + ' · ' + escapeHtml(q.docName || '文档实操') + '</span>' +
+      '<span style="font-size:11.5px;opacity:0.9">' + (expected.length > 1 ? '按序点击 ' + expected.length + ' 步命令' : '找到并点击正确命令') + '</span>' +
+      '</div>' +
+      '<div class="office-ribbon-tabs">' + tabsHtml + '</div>' +
+      '<div class="office-ribbon-bar">' + actsHtml + '</div>' +
+      (q.taskPreview ? '<div class="office-sim-canvas">' + escapeHtml(q.taskPreview) + '</div>' : '') +
+      '<div class="office-steps-bar">' +
+      '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:4px">' + stepPillsHtml + '</div>' +
+      stepControlsHtml +
+      '</div>' +
+      '</div>'
+    );
+  }
+
+  function renderShortcutSimWindow(q, quizState) {
+    var pressed = quizState.pressedKeys || [];
+    var expected = (q.expectedKeys || []).map(function (k) { return String(k).toLowerCase(); });
+    var comboHtml = pressed.length === 0
+      ? '<span style="font-size:13px;color:var(--color-text-muted)">⌨️ 点击下方按键拼出目标组合键（可点多个键同时组合）</span>'
+      : pressed.map(function (k, idx) {
+          return (idx > 0 ? '<span style="font-weight:800;color:#64748b;margin:0 4px">+</span>' : '') +
+            '<span class="pill-tag pill-blue" style="font-family:var(--font-mono);font-size:13px">' + escapeHtml(k) + '</span>';
+        }).join('');
+
+    var padHtml = (q.keyPool || []).map(function (key) {
+      var isPressed = pressed.indexOf(key) > -1;
+      var cls = 'shortcut-keycap';
+      if (quizState.checked) {
+        var isExpected = expected.indexOf(String(key).toLowerCase()) > -1;
+        if (isExpected) cls += ' correct';
+        else if (isPressed) cls += ' wrong';
+      } else if (isPressed) {
+        cls += ' pressed';
+      }
+      return (
+        '<button type="button" class="' + cls + '" data-action="shortcut-toggle-key" data-key="' + escapeHtml(key) + '"' +
+        (quizState.checked ? ' disabled' : '') + '>' +
+        escapeHtml(key) +
+        '</button>'
+      );
+    }).join('');
+
+    return (
+      '<div class="shortcut-sim-box">' +
+      '<div class="shortcut-combo-slot">' +
+      '<div style="display:flex;align-items:center;flex-wrap:wrap;gap:4px">' + comboHtml + '</div>' +
+      (!quizState.checked && pressed.length > 0
+        ? '<button type="button" class="btn btn-ghost btn-sm" style="padding:4px 10px;font-size:11.5px" data-action="shortcut-clear">清空重置</button>'
+        : '') +
+      '</div>' +
+      '<div class="shortcut-pad">' + padHtml + '</div>' +
+      '</div>'
+    );
+  }
+
   function renderQuizArena(quizState, state) {
     if (quizState.completed) {
       var total = quizState.questions.length;
@@ -7661,6 +9866,7 @@ kbd {
         '<ul class="prelesson-points">' +
         (pl.points || []).map(function (pt) { return '<li>' + escapeHtml(pt) + '</li>'; }).join('') +
         '</ul>' +
+        (pl.visualId ? renderVisualDemo(pl.visualId) : '') +
         (pl.demoCode ? renderCodeWindow(pl.demoCaption || '看一眼例子', '核心示例', pl.demoCode, false) : '') +
         '<div style="display:flex;gap:12px;justify-content:flex-end;margin-top:8px;flex-wrap:wrap">' +
         '<button type="button" class="btn btn-primary btn-lg" data-action="start-quiz-from-teach">我懂了，开始答题！(Enter) →</button>' +
@@ -7688,10 +9894,17 @@ kbd {
     }
 
     var stimulusHtml = '';
+    if (q.visualId) {
+      stimulusHtml += renderVisualDemo(q.visualId);
+    }
     if (q.type === 'code_fill') {
       stimulusHtml += renderCodeFillWindow(q, quizState, state);
     } else if (q.type === 'debug_line') {
       stimulusHtml += renderDebugLineWindow(q, quizState);
+    } else if (q.type === 'office_action') {
+      stimulusHtml += renderOfficeActionWindow(q, quizState);
+    } else if (q.type === 'shortcut_sim') {
+      stimulusHtml += renderShortcutSimWindow(q, quizState);
     } else if (q.code) {
       stimulusHtml += renderCodeWindow(
         q.filename || 'example.py',
@@ -7747,7 +9960,7 @@ kbd {
       interactionHtml =
         '<div class="builder-tray">' + trayHtml + '</div>' +
         '<div class="token-bank">' + bankHtml + '</div>';
-    } else if (q.type !== 'code_fill') {
+    } else if (q.type !== 'code_fill' && q.type !== 'office_action' && q.type !== 'shortcut_sim' && Array.isArray(q.options)) {
       var optsList = quizState.displayOptions || q.options;
       var correctIdx = typeof quizState.displayAnswer === 'number' ? quizState.displayAnswer : q.answer;
       interactionHtml =
@@ -7786,6 +9999,10 @@ kbd {
           return quizState.fillValues && String(quizState.fillValues[idx] || '').trim().length > 0;
         })
       );
+    } else if (q.type === 'office_action') {
+      hasSelection = Boolean(quizState.officeSteps && quizState.officeSteps.length > 0);
+    } else if (q.type === 'shortcut_sim') {
+      hasSelection = Boolean(quizState.pressedKeys && quizState.pressedKeys.length > 0);
     } else if (q.type === 'debug_line') {
       hasSelection = quizState.selectedDebugLine !== null && quizState.selectedOption !== null;
     } else {
@@ -7812,6 +10029,11 @@ kbd {
           solutionExtra = '<div style="margin-top:6px;font-family:var(--font-mono);font-size:12.5px"><strong>参考答案：</strong>' + escapeHtml(ansList) + '</div>';
         } else if (q.type === 'debug_line') {
           solutionExtra = '<div style="margin-top:6px;font-size:12.5px"><strong>正确定位：</strong>第 ' + q.bugLine + ' 行 — ' + escapeHtml(q.options[q.answer]) + '</div>';
+        } else if (q.type === 'office_action') {
+          var expLabels = (q.expectedSteps || []).map(function (sid) { return findOfficeActionLabel(q, sid); }).join('  →  ');
+          solutionExtra = '<div style="margin-top:6px;font-size:12.5px"><strong>正确实操路径：</strong>' + escapeHtml(expLabels) + '</div>';
+        } else if (q.type === 'shortcut_sim') {
+          solutionExtra = '<div style="margin-top:6px;font-family:var(--font-mono);font-size:12.5px"><strong>正确快捷键：</strong>' + escapeHtml((q.expectedKeys || []).join(' + ')) + '</div>';
         }
       }
       feedbackHtml =
@@ -8440,6 +10662,7 @@ kbd {
       '<h2 style="margin:0;font-size:20px;font-weight:800">' + subject.icon + ' ' + escapeHtml(subject.guidebook.title) + '</h2>' +
       '<button type="button" class="quiz-close" data-action="close-modal">✕</button>' +
       '</div>' +
+      (subject.guidebook.visualId ? renderVisualDemo(subject.guidebook.visualId) : '') +
       sectionsHtml +
       '<button type="button" class="btn btn-primary btn-full" data-action="close-modal">记住了，回去闯关！</button>' +
       '</div>' +
@@ -8484,8 +10707,8 @@ kbd {
   };
 })(window);
 
-
-/* === js\app.js === */
+  </script>
+  <script>
 /* ==========================================================================
    大学通关斩 UniQuest · Application Controller & Event Wiring
    Handles Multi-Tier Units, Placement Jumps, code_fill, debug_line & Workbench
@@ -8566,6 +10789,11 @@ kbd {
     quizState.hintUsed = false;
     quizState.eliminatedOptions = [];
     quizState.candidateDebugLines = null;
+    quizState.officeActiveTab = (q && q.type === 'office_action')
+      ? (q.defaultTab || (q.tabs && q.tabs[0] && q.tabs[0].id) || '')
+      : '';
+    quizState.officeSteps = [];
+    quizState.pressedKeys = [];
   }
 
   function startQuizSession(opts) {
@@ -8610,7 +10838,10 @@ kbd {
       lastGain: 0,
       hintUsed: false,
       eliminatedOptions: [],
-      candidateDebugLines: null
+      candidateDebugLines: null,
+      officeActiveTab: '',
+      officeSteps: [],
+      pressedKeys: []
     };
     prepareQuestionRuntime(quizState.questions[0]);
     StateApi.playSound(appState, 'click');
@@ -8787,6 +11018,21 @@ kbd {
       if (quizState.selectedDebugLine === null || quizState.selectedOption === null) return;
       var expectedDbgAns = typeof quizState.displayAnswer === 'number' ? quizState.displayAnswer : q.answer;
       isCorrect = quizState.selectedDebugLine === q.bugLine && quizState.selectedOption === expectedDbgAns;
+      quizState.lastSlashed = false;
+    } else if (q.type === 'office_action') {
+      if (!quizState.officeSteps || quizState.officeSteps.length === 0) return;
+      var expSteps = q.expectedSteps || [];
+      isCorrect =
+        quizState.officeSteps.length === expSteps.length &&
+        quizState.officeSteps.every(function (sid, idx) { return sid === expSteps[idx]; });
+      quizState.lastSlashed = false;
+    } else if (q.type === 'shortcut_sim') {
+      if (!quizState.pressedKeys || quizState.pressedKeys.length === 0) return;
+      var pressedLower = quizState.pressedKeys.map(function (k) { return String(k).toLowerCase(); });
+      var expLower = (q.expectedKeys || []).map(function (k) { return String(k).toLowerCase(); });
+      isCorrect =
+        pressedLower.length === expLower.length &&
+        expLower.every(function (k) { return pressedLower.indexOf(k) > -1; });
       quizState.lastSlashed = false;
     } else {
       if (quizState.selectedOption === null) return;
@@ -9176,6 +11422,17 @@ kbd {
             var firstTokIdx = quizState.shuffledTokens.indexOf(hq.solution[0]);
             if (firstTokIdx > -1) quizState.builtIndices.push(firstTokIdx);
           }
+          if (hq.type === 'office_action' && hq.hintTab) {
+            quizState.officeActiveTab = hq.hintTab;
+          }
+          if (hq.type === 'shortcut_sim' && hq.expectedKeys && hq.expectedKeys.length > 0) {
+            var firstKey = hq.expectedKeys.find(function (ek) {
+              return (quizState.pressedKeys || []).map(function (pk) { return String(pk).toLowerCase(); }).indexOf(String(ek).toLowerCase()) === -1;
+            });
+            if (firstKey && (quizState.pressedKeys || []).length < 4) {
+              quizState.pressedKeys.push(firstKey);
+            }
+          }
           StateApi.playSound(appState, 'click');
           render();
         }
@@ -9212,6 +11469,67 @@ kbd {
       case 'select-debug-line':
         if (quizState && !quizState.checked) {
           quizState.selectedDebugLine = parseInt(actionEl.getAttribute('data-line'), 10);
+          StateApi.playSound(appState, 'click');
+          render();
+        }
+        break;
+
+      case 'office-tab':
+        if (quizState && !quizState.checked) {
+          quizState.officeActiveTab = actionEl.getAttribute('data-tab') || '';
+          StateApi.playSound(appState, 'click');
+          render();
+        }
+        break;
+
+      case 'office-act':
+        if (quizState && !quizState.checked) {
+          var actId = actionEl.getAttribute('data-act');
+          var oq = quizState.questions[quizState.index];
+          var multiLimit = oq && oq.expectedSteps ? Math.max(oq.expectedSteps.length + 2, 4) : 4;
+          if (oq && oq.expectedSteps && oq.expectedSteps.length === 1) {
+            quizState.officeSteps = [actId];
+          } else if (quizState.officeSteps.length < multiLimit) {
+            quizState.officeSteps.push(actId);
+          }
+          StateApi.playSound(appState, 'click');
+          render();
+        }
+        break;
+
+      case 'office-undo':
+        if (quizState && !quizState.checked && quizState.officeSteps.length > 0) {
+          quizState.officeSteps.pop();
+          StateApi.playSound(appState, 'click');
+          render();
+        }
+        break;
+
+      case 'office-clear':
+        if (quizState && !quizState.checked) {
+          quizState.officeSteps = [];
+          StateApi.playSound(appState, 'click');
+          render();
+        }
+        break;
+
+      case 'shortcut-toggle-key':
+        if (quizState && !quizState.checked) {
+          var keyVal = actionEl.getAttribute('data-key');
+          var kIdx = quizState.pressedKeys.indexOf(keyVal);
+          if (kIdx > -1) {
+            quizState.pressedKeys.splice(kIdx, 1);
+          } else if (quizState.pressedKeys.length < 4) {
+            quizState.pressedKeys.push(keyVal);
+          }
+          StateApi.playSound(appState, 'click');
+          render();
+        }
+        break;
+
+      case 'shortcut-clear':
+        if (quizState && !quizState.checked) {
+          quizState.pressedKeys = [];
           StateApi.playSound(appState, 'click');
           render();
         }
@@ -9466,7 +11784,7 @@ kbd {
         return;
       }
       var q = quizState.questions[quizState.index];
-      if (!isTyping && !quizState.checked && q.type !== 'code_build' && q.type !== 'code_fill' && ['1', '2', '3', '4'].indexOf(e.key) > -1) {
+      if (!isTyping && !quizState.checked && Array.isArray(q.options) && q.type !== 'code_build' && q.type !== 'code_fill' && q.type !== 'office_action' && q.type !== 'shortcut_sim' && ['1', '2', '3', '4'].indexOf(e.key) > -1) {
         var idx = parseInt(e.key, 10) - 1;
         var isElim = quizState.eliminatedOptions && quizState.eliminatedOptions.indexOf(idx) > -1;
         if (idx < q.options.length && !isElim) {
