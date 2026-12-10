@@ -367,6 +367,11 @@ align-items: center;
 gap: 6px;
 overflow-x: auto;
 padding: 6px 0;
+scrollbar-width: none;
+-ms-overflow-style: none;
+}
+.subject-tabs::-webkit-scrollbar {
+display: none;
 }
 .subject-tab {
 position: relative;
@@ -2616,100 +2621,73 @@ border-radius: 10px;
 padding: 9px 12px;
 font-weight: 600;
 }
-.syllabus-hero {
+.syllabus-unified-card {
 background: #ffffff;
 border: 1px solid var(--color-border);
 border-radius: var(--radius-lg);
-padding: 18px 20px;
+padding: 16px 18px;
 margin-bottom: 14px;
 box-shadow: var(--shadow-card);
 }
-.syllabus-hero-top {
-display: flex;
-align-items: flex-start;
-justify-content: space-between;
-gap: 14px;
-flex-wrap: wrap;
-}
-.syllabus-kicker {
-font-size: 12px;
-font-weight: 700;
-color: var(--color-primary);
-letter-spacing: 0.02em;
-}
-.chapter-nav-grid {
-display: grid;
-grid-template-columns: repeat(5, minmax(0, 1fr));
-gap: 8px;
-margin-bottom: 14px;
-}
-.chapter-pill-card {
-text-align: left;
-padding: 9px 11px;
-border-radius: var(--radius-md);
-border: 1px solid var(--color-border);
-background: #ffffff;
-color: var(--color-text);
-transition: border-color 0.14s ease, background-color 0.14s ease;
-}
-.chapter-pill-card:hover {
-border-color: var(--color-primary);
-background: #f8fafc;
-}
-.chapter-pill-card.active {
-border-color: var(--color-primary);
-background: var(--color-primary-tint);
-box-shadow: inset 0 0 0 1px var(--color-primary);
-}
-.chapter-pill-card.completed {
-border-color: var(--color-success-border);
-}
-.chapter-pill-card.locked {
-opacity: 0.72;
-background: #f8fafc;
-}
-.chapter-pill-top {
-display: flex;
-align-items: center;
-justify-content: space-between;
-gap: 4px;
-font-size: 11px;
-font-weight: 700;
-color: var(--color-text-muted);
-margin-bottom: 3px;
-}
-.chapter-pill-card.active .chapter-pill-top {
-color: var(--color-primary-deep);
-}
-.chapter-pill-title {
-font-size: 12.5px;
-font-weight: 700;
-white-space: nowrap;
-overflow: hidden;
-text-overflow: ellipsis;
-}
-.chapter-detail-bar {
+.syllabus-top-row {
 display: flex;
 align-items: center;
 justify-content: space-between;
 gap: 12px;
 flex-wrap: wrap;
-background: #0f172a;
-color: #f8fafc;
-border-radius: var(--radius-lg);
-padding: 16px 20px;
-margin-bottom: 14px;
 }
-.chapter-detail-bar .color-muted,
-.chapter-detail-bar div[style*="color:var(--color-text-secondary)"] {
-color: #cbd5e1 !important;
+.chapter-strip {
+display: grid;
+grid-template-columns: repeat(10, minmax(0, 1fr));
+gap: 5px;
+}
+.chapter-tab-btn {
+padding: 7px 4px;
+border-radius: 8px;
+border: 1px solid var(--color-border);
+background: #f8fafc;
+color: var(--color-text-secondary);
+font-size: 12px;
+font-weight: 700;
+text-align: center;
+white-space: nowrap;
+overflow: hidden;
+transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+}
+.chapter-tab-btn:hover {
+border-color: var(--color-primary);
+color: var(--color-text);
+background: #ffffff;
+}
+.chapter-tab-btn.active {
+background: var(--color-primary);
+border-color: var(--color-primary-dark);
+color: #ffffff;
+}
+.chapter-tab-btn.done:not(.active) {
+background: var(--color-success-tint);
+border-color: var(--color-success-border);
+color: var(--color-success);
+}
+.chapter-tab-btn.locked:not(.active) {
+opacity: 0.65;
+}
+.chapter-active-footer {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 12px;
+flex-wrap: wrap;
+margin-top: 12px;
+padding-top: 12px;
+border-top: 1px solid var(--color-border);
 }
 .module-card {
 background: #ffffff;
 border: 1px solid var(--color-border);
 border-radius: var(--radius-lg);
-padding: 16px 18px;
-margin-bottom: 12px;
+padding: 13px 16px;
+margin-bottom: 10px;
 box-shadow: var(--shadow-card);
 }
 .module-card-head {
@@ -2718,7 +2696,12 @@ align-items: flex-start;
 justify-content: space-between;
 gap: 12px;
 flex-wrap: wrap;
-margin-bottom: 12px;
+margin-bottom: 10px;
+}
+@media (max-width: 1120px) {
+.chapter-strip {
+grid-template-columns: repeat(5, minmax(0, 1fr));
+}
 }
 .stage-rail {
 display: grid;
@@ -17000,45 +16983,26 @@ return (
 return (
 '<aside class="right-rail">' +
 '<div class="card">' +
-'<div class="card-header">' +
-'<h3 class="card-title">🎯 今日打卡目标</h3>' +
-'<span class="pill-tag pill-gold">' + state.dailyXp + ' / ' + state.dailyGoal + ' XP</span>' +
+'<div class="card-header" style="margin-bottom:8px">' +
+'<h3 class="card-title">今日目标 · ' + state.dailyXp + '/' + state.dailyGoal + ' XP</h3>' +
+'<span class="pill-tag pill-gold">' + dailyPct + '%</span>' +
 '</div>' +
 '<div class="progress-track" style="margin-bottom:10px">' +
 '<div class="progress-fill" style="width:' + dailyPct + '%"></div>' +
 '</div>' +
-'<div style="font-size:12.5px;color:var(--color-text-muted)">' +
-(remainXp === 0 ? '🎉 太棒了！今日学习目标已圆满达成！' : '再获取 ' + remainXp + ' XP 即可完成今日打卡！') +
-'</div>' +
-'</div>' +
-'<div class="card">' +
-'<div class="card-header">' +
-'<h3 class="card-title">⚡ 每日斩一题</h3>' +
-'<span class="pill-tag pill-blue">' + (dailyCard.level === 'pro' ? '职场高阶' : '百词斩速记') + '</span>' +
-'</div>' +
-'<div class="mini-snippet-box">' +
+'<div class="mini-snippet-box" style="margin-bottom:10px">' +
 '<div class="mini-snippet-code">' + escapeHtml(dailyCard.term) + '</div>' +
 '<div class="mini-snippet-tip">' + escapeHtml(dailyCard.subtitle) + '</div>' +
 '</div>' +
-'<button type="button" class="btn btn-primary btn-full" data-action="quick-slash-card" data-card-id="' + escapeHtml(dailyCard.id) + '">' +
-'立即开斩 ⚡' +
+'<button type="button" class="btn btn-primary btn-sm btn-full" data-action="quick-slash-card" data-card-id="' + escapeHtml(dailyCard.id) + '">' +
+'每日速记开斩 ⚡' +
 '</button>' +
 '</div>' +
 dueBannerHtml +
 '<div class="card">' +
-'<div class="card-header">' +
-'<h3 class="card-title">💼 职场实战工单</h3>' +
-'<span class="pill-tag pill-green">Lv.3 交付</span>' +
-'</div>' +
-'<p style="margin:0 0 12px;font-size:12.5px;color:var(--color-text-secondary)">直达真实企业场景工单：含生产源码模板、验收清单与 BOSS 考核。</p>' +
-'<button type="button" class="btn btn-deep-blue btn-sm btn-full" data-action="open-subject-workbench" data-subject="' + state.activeSubject + '">' +
-'打开本学科工单 →' +
-'</button>' +
-'</div>' +
-'<div class="card">' +
-'<div class="card-header">' +
-'<h3 class="card-title">技能矩阵完成度</h3>' +
-'<span class="pill-tag pill-blue">1 → 200 阶体系</span>' +
+'<div class="card-header" style="margin-bottom:10px">' +
+'<h3 class="card-title">全科进度矩阵</h3>' +
+'<button type="button" class="btn btn-ghost btn-sm" style="padding:4px 10px;font-size:12px" data-action="open-subject-workbench" data-subject="' + state.activeSubject + '">工单 →</button>' +
 '</div>' +
 '<div class="readiness-list">' + readinessRows + '</div>' +
 '</div>' +
@@ -17062,53 +17026,51 @@ if (activeChIdx < 0 || activeChIdx >= units.length) activeChIdx = 0;
 var activeUnit = units[activeChIdx];
 var chapterUnlocked = global.UniQuestState.isUnitUnlocked(state, subject, activeChIdx);
 var overallPct = global.UniQuestState.getSubjectProgress(state, subject);
-var headerHtml =
-'<div class="syllabus-hero">' +
-'<div class="syllabus-hero-top">' +
-'<div>' +
-'<div class="syllabus-kicker">' + subject.icon + ' ' + escapeHtml(subject.name) + ' · 200 阶体系化精讲路线</div>' +
-'<h1 style="margin:4px 0 6px;font-size:22px;font-weight:800;letter-spacing:-0.01em">循序渐进 · 从零基础到工程级专家（共 ' + stats.totalStages + ' 阶）</h1>' +
-'<div style="font-size:13px;color:var(--color-text-secondary)">每个知识点拆分为「概念破冰 → 范例走查 → 引导实操 → 排雷辨错 → 实战巩固」5 阶慢学闭环。当前进度：<strong>第 ' + stats.doneStages + ' / ' + stats.totalStages + ' 阶</strong>（下一步建议：第 ' + stats.nextStageNum + ' 阶）</div>' +
-'</div>' +
-'<div style="display:flex;gap:8px;flex-wrap:wrap">' +
-'<button type="button" class="btn btn-ghost btn-sm" data-action="open-guidebook" data-subject="' + subject.id + '">📖 速查文档</button>' +
-'<button type="button" class="btn btn-primary btn-sm" data-action="open-roadmap" data-subject="' + subject.id + '">▤ 200 阶完整大纲</button>' +
-'</div>' +
-'</div>' +
-'<div class="progress-track" style="margin-top:12px"><div class="progress-fill" style="width:' + overallPct + '%;background:' + subject.accent + '"></div></div>' +
-'</div>';
-var chapterTabsHtml =
-'<div class="chapter-nav-grid">' +
+var chBannerAction = !chapterUnlocked
+? '<button type="button" class="btn btn-tint-gold btn-sm" data-action="start-placement" data-subject="' + subject.id + '" data-unit="' + escapeHtml(activeUnit.id) + '">⚡ 跳级评测解锁</button>'
+: '<span class="pill-tag pill-green">✓ 已开放</span>';
+var chapterStripHtml =
+'<div class="chapter-strip">' +
 units.map(function (u, uIdx) {
 var isUnl = global.UniQuestState.isUnitUnlocked(state, subject, uIdx);
 var uDone = (u.lessons || []).filter(function (l) { return Boolean(state.completedLessons[l.id]); }).length;
 var uTotal = (u.lessons || []).length;
 var isSel = uIdx === activeChIdx;
-var cls = 'chapter-pill-card' + (isSel ? ' active' : '') + (!isUnl ? ' locked' : '') + (uDone === uTotal && uTotal > 0 ? ' completed' : '');
+var cls = 'chapter-tab-btn' + (isSel ? ' active' : '') + (!isUnl ? ' locked' : '') + (uDone === uTotal && uTotal > 0 ? ' done' : '');
 var startS = uIdx * 20 + 1;
 var endS = startS + uTotal - 1;
+var mark = (uDone === uTotal && uTotal > 0) ? ' ✓' : (!isUnl ? ' 🔒' : '');
 return (
-'<button type="button" class="' + cls + '" data-action="select-chapter" data-subject="' + subject.id + '" data-ch-idx="' + uIdx + '">' +
-'<div class="chapter-pill-top">' +
-'<span>第 ' + (u.tier || (uIdx + 1)) + ' 篇 · ' + startS + '–' + endS + '阶</span>' +
-'<span>' + (uDone === uTotal && uTotal > 0 ? '✓' : isUnl ? uDone + '/' + uTotal : '🔒') + '</span>' +
-'</div>' +
-'<div class="chapter-pill-title">' + escapeHtml(u.title) + '</div>' +
+'<button type="button" class="' + cls + '" data-action="select-chapter" data-subject="' + subject.id + '" data-ch-idx="' + uIdx + '" ' +
+'title="第 ' + (u.tier || (uIdx + 1)) + ' 篇（' + startS + '–' + endS + ' 阶）：' + escapeHtml(u.title) + '">' +
+'第' + (u.tier || (uIdx + 1)) + '篇' + mark +
 '</button>'
 );
 }).join('') +
 '</div>';
-var chBannerAction = !chapterUnlocked
-? '<button type="button" class="btn btn-tint-gold btn-sm" data-action="start-placement" data-subject="' + subject.id + '" data-unit="' + escapeHtml(activeUnit.id) + '">⚡ 跳级评测解锁本篇（答对 2/3 即开）</button>'
-: '<span class="pill-tag pill-green">✓ 本篇章已开放学习</span>';
-var chBannerHtml =
-'<div class="chapter-detail-bar">' +
-'<div>' +
-'<div style="font-size:12px;font-weight:700;color:var(--color-primary)">' + escapeHtml(activeUnit.badge) + '</div>' +
-'<h2 style="margin:2px 0 4px;font-size:18px;font-weight:800">' + escapeHtml(activeUnit.title) + '</h2>' +
-'<div style="font-size:13px;color:var(--color-text-secondary)">' + escapeHtml(activeUnit.subtitle) + '</div>' +
+var unifiedHeaderHtml =
+'<div class="syllabus-unified-card">' +
+'<div class="syllabus-top-row">' +
+'<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">' +
+'<h1 style="margin:0;font-size:19px;font-weight:800">' + subject.icon + ' ' + escapeHtml(subject.name) + '</h1>' +
+'<span class="pill-tag pill-blue">第 ' + stats.doneStages + ' / ' + stats.totalStages + ' 阶 · 下一步第 ' + stats.nextStageNum + ' 阶</span>' +
+'</div>' +
+'<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+'<button type="button" class="btn btn-ghost btn-sm" data-action="open-guidebook" data-subject="' + subject.id + '">速查文档</button>' +
+'<button type="button" class="btn btn-primary btn-sm" data-action="open-roadmap" data-subject="' + subject.id + '">200 阶大纲</button>' +
+'</div>' +
+'</div>' +
+'<div class="progress-track" style="height:5px;margin:10px 0 12px"><div class="progress-fill" style="width:' + overallPct + '%;background:' + subject.accent + '"></div></div>' +
+chapterStripHtml +
+'<div class="chapter-active-footer">' +
+'<div style="min-width:0;flex:1">' +
+'<div style="font-size:14.5px;font-weight:800;color:var(--color-text)">' +
+escapeHtml(activeUnit.badge) + ' · ' + escapeHtml(activeUnit.title) +
+'</div>' +
+'<div style="font-size:12.5px;color:var(--color-text-secondary);margin-top:2px">' + escapeHtml(activeUnit.subtitle) + '</div>' +
 '</div>' +
 '<div>' + chBannerAction + '</div>' +
+'</div>' +
 '</div>';
 var chLessons = activeUnit.lessons || [];
 var modulesHtml = '';
@@ -17165,7 +17127,7 @@ modulesHtml +=
 }
 return (
 '<div class="workspace-body">' +
-'<section>' + headerHtml + chapterTabsHtml + chBannerHtml + modulesHtml + '</section>' +
+'<section>' + unifiedHeaderHtml + modulesHtml + '</section>' +
 renderRightRail(state, data) +
 '</div>'
 );
