@@ -2670,7 +2670,9 @@ border-color: var(--color-success-border);
 color: var(--color-success);
 }
 .chapter-tab-btn.locked:not(.active) {
-opacity: 0.65;
+border-style: dashed;
+color: var(--color-text-muted);
+background: #f8fafc;
 }
 .chapter-active-footer {
 display: flex;
@@ -14640,6 +14642,10 @@ var JAVA_CHAPTERS = [
 { ch: 10, title: 'JVM 调优排障与高可用生产实践', subtitle: 'GC 日志分析、OOM 堆转储定位、分布式锁与优雅停机' }
 ];
 var JAVA_SPECS = [
+['类与 `main()` 程序入口方法', '理解 Java 强结构类封装、`public static void main` 与标准控制台输出', 'Java 一切代码必须装进一个与文件名匹配的 `class` 大盒子里，从 `public static void main` 正门启动', 'public class App {\n    public static void main(String[] args) {\n        System.out.println("Hello UniQuest");\n    }\n}', '直接写 print("hi") 而不建任何 class 或忘写 String[] args 参数', '文件名须与 `public class` 同名，`main` 签名固定为 `public static void main(String[] args)`', 'public static ___0___ main(String[] args) {}', 'void', ['void', 'int', 'class', 'func']],
+['8 种基本类型与 `long` 后缀防溢出', '分清 `int`(±21亿)、`long`(加 `L` 后缀)、`boolean` 与字符型 `char`', '写超 21 亿的数字常数不加尾巴 `L` 编译器当场报“整数太大”，两个 int 相乘同样先用 32 位算到溢出', 'long ts = 1_796_900_000_000L;\nlong total = 1L * a * b;', 'long total = a * b; // a 和 b 全是 int，右侧先溢出成负数再赋值给 long！', '大整数乘法先在最左乘 **`1L`**；超长数字字面量可用下划线分隔提高可读性如 `1_000_000L`', 'long views = 3_000_000_000___0___;', 'L', ['L', 'F', 'D', 'I']],
+['现代增强 `for-each` 遍历与防下标越界', '用 `for (Item x : list)` 安全走遍数组集合，避免写错 `<` 与 `<=` 越界抛异常', '只需逐个读取元素时直接用冒号增强遍历，绝不会把 `arr.length` 当下标踩爆最后一道墙', 'for (String s : names) {\n    System.out.println(s);\n}', 'for (int i = 0; i <= arr.length; i++) // 多读 1 位立刻抛 ArrayIndexOutOfBoundsException！', '不需要索引号时优先用 `for (var x : collection)`；需要下标时边界严格写 **`< len`**', 'for (int i = 0; i ___0___ items.size(); i++) {}', '<', ['<', '<=', '==', '>']],
+['现代 Java `switch` 箭头表达式防漏 `break`', '用 `case A -> ...` 新式单行返回语法彻底根除传统 switch 贯穿执行 Accident！', '旧版少写一个 `break;` 就会一泻千里顺带执行下一条 case；现代 `->` 箭头分支自带绝对隔离绝不乱串门', 'String msg = switch (code) {\n    case 200 -> "OK";\n    default -> "ERR";\n};', 'switch (code) { case 200: res = "OK"; case 404: res = "ERR"; } // 漏写 break 覆盖结果！', 'Java 14+ 多分支映射一律首选 **`switch (x) { case ... -> ...; }`** 箭头表达式', 'String label = switch (lvl) {\n    case 1 ___0___ "基础";\n    default -> "高阶";\n};', '->', ['->', '=>', '::', ':=']],
 ['严格 `equals()` 比较字符串，永不拿 `==` 踩坑', '`==` 比较两张变量指向的内存地址编号是否同一块；`Objects.equals(a, b)` 才安稳对比内容文字！', '两个双胞胎拿着同样写着 `"admin"` 的两张不同纸片，`==` 只看是不是同一张纸片返回 `false`，`equals()` 才比上面写的字一样不一样！', 'if (Objects.equals(role, "ADMIN")) {} // 即使 role 为 null 也不抛 NPE！', 'if (role == "ADMIN") // 动态拼出来或接口传来的字符串必返回 false！', '永远用 **`Objects.equals(a, b)`** 或把确定非空常量放前面 `"ADMIN".equals(role)` 彻底兼顾准确比较与防 NPE 空指针', 'if (___0___.equals(input, "OK")) {}', 'Objects', ['Objects', 'Math', 'System', 'Arrays']],
 ['`Integer` 缓存区陷阱：-128 到 127 用 `==` 刚好对，128 立刻炸错！', 'Java 只在内部缓存了 -128~127 的小 Integer 对象！写测试拿 100 全对，一上真实用户 ID=1000 当场失败！', '小超市零钱盒缓存了 100 块以下钞票都拿同一张；超出 127 块每次给你印一张新票号纸币，你用 `==` 比地址当场全错！', 'Integer a = 200, b = 200;\nboolean same = Objects.equals(a, b); // true!', 'if (userIdA == userIdB) // 100 时 true，一过 128 瞬间变成 false！', '凡是任何包装类 (`Integer / Long / Double`) 之间对比数值大小一律走 **`.equals()` 或 `Objects.equals()`**！', 'boolean eq = Objects.___0___(id1, id2);', 'equals', ['equals', 'compare', 'same', 'sameRef']],
 ['大整数精确金额禁用 `double`，必须用 `BigDecimal(String)`', '用字符串构造 `new BigDecimal("0.1")` 进行金融核算，忌用带 IEEE 误差的 `new BigDecimal(0.1)`！', '把带毛刺的 `double` 数字丢进精密秤秤金子照样带着原始浮点尾数误差（`0.10000000000000000555...`），要用引号装进纯粹精确十进制字符串进去构造！', 'BigDecimal price = new BigDecimal("19.90");\nBigDecimal tot = price.multiply(new BigDecimal("3"));', 'BigDecimal p = new BigDecimal(0.1); // 把浮点自带的误差完整复制进去了！', '金额计算统一：`new BigDecimal("字符串")` 或 `BigDecimal.valueOf(val)`，最后除法务必指明舍入模式 `RoundingMode.HALF_UP`！', 'BigDecimal fee = new ___0___("0.05");', 'BigDecimal', ['BigDecimal', 'Double', 'Float', 'Integer']],
@@ -14673,7 +14679,7 @@ var JAVA_SPECS = [
 ['把重 HTTP 远程调用 / 邮件发信彻底移出数据库 `@Transactional` 事务外！', '在事务里面调第三方耗时 3 秒支付或发送短信接口，会把昂贵珍贵的 MySQL 连接与行锁死死霸占 3 秒拖垮全站雪崩！', '在收费窗口开着单子霸占车道结果自己拿出手机打电话订外卖等十分钟，后面排了一百辆等待结账的车全被你堵瘫痪！', 'Order o = orderTxSvc.createPendingOrder(); // 极快纯DB短事务(5ms)\npayClient.charge(o); // 在事务外发网络请求！', '一个 `@Transactional` 事务方法里：先查 DB -> 阻塞调外部微信 API 耗时 2 秒 -> 改库状态（连接池被瞬间耗尽崩溃！）', '企业级高并发铁律：**缩小事务粒度（编程式 `TransactionTemplate` 只包 DB 纯操作）**，绝不在锁着 DB 连接事务内做远程 RPC 与文件 IO！', '// 使用编程式窄事务只包裹最小数据库提交单元：\ntransactionTemplate.___0___(status -> { ... });', 'execute', ['execute', 'sleep', 'hold', 'lockAll']],
 ['使用参数化 DTO 隔离数据库实体 Entity，切忌直接把 Entity 暴露给接口前端！', '防止多余敏感列（密码哈希、成本价、风控备注）意外泄露给接口 JSON 返参，以及前端多传 `isAdmin: true` 恶意越权更新入库！', '厨房后厨进货账单原件直接当成菜单递给客户看，结果连供应商进价和保密内部评价全露馅，还允许客户顺手在单子上改一个特权字段写回厨房系统！', 'public record OrderResp(String orderNo, BigDecimal total) {} // 精准 DTO 字段映射输出', '控制器 Controller 直接写 `@PostMapping public User save(@RequestBody User entity)` 直接原样把传来的 JSON 全属性映射存进数据库表！', '坚持**分界清晰的四层模型：ReqDTO（入参仅收必改字段） -> Domain/Entity -> RespVO（出参仅含脱敏展示字段）**', 'public ___0___ UserVO(Long id, String nickname) {}', 'record', ['record', 'entity', 'table', 'proxy']],
 ['线上配置参数 `-Xms` == `-Xmx` 与必挂 OOM 堆栈自动抓拍参数', '启动参数配好 `-XX:+HeapDumpOnOutOfMemoryError`，让服务真崩那一刻自动留下完整案发现场供 MAT 排查！', '飞机失事一定要有抗摔黑匣子录下最后一秒全部传感器状态；生产没配 HeapDump 一旦半夜重启后连谁吃光了 8GB 内存的线索都没了！', 'java -Xms4g -Xmx4g -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=/logs/oom.hprof -jar app.jar', '生产启动命令裸写 `java -jar app.jar`，没限内存天花板也没留任何 GC 与 OOM 故障现场转储文件', '容器化 Docker 部署跑 Java 必设 `-XX:MaxRAMPercentage=75.0` 防止踩破容器内存限额被 Linux OOM-Killer 静默杀掉！', '-XX:+___0___', 'HeapDumpOnOutOfMemoryError', ['HeapDumpOnOutOfMemoryError', 'IgnoreMemoryOverflow', 'DisableGarbageCollector', 'InfiniteStack']],
-['`jstack` 秒抓生产服务 CPU 100% 死循环或死锁线程现场', '先用 `top -Hp pid` 锁定飙高线程 ID 转成十六进制，再进 `jstack pid | grep -A 20 hexId` 精确点名到故障代码第几行！', '一栋大楼电表狂转不知哪个房间开着大功率违章电器，电工一测分路电流表十秒直冲门口查到准确插座代码行！', 'printf "%x\\n" <tid>\njstack <pid> | grep -A 25 <hex_tid>', '线上 CPU 飙到 400% 一看不知道怎么查，直接拍脑门强行粗暴重启覆盖现场下次继续崩', '排查高 CPU 与卡死停顿必背四斧头：**`top -Hp` -> 转 16 进制 -> `jstack` 找卡点行 / `Arthas` 热追踪方法耗时**', 'jstack <pid> ___0___ 2>&1 | grep -A 20 <hex>', '', ['', '>', '<', '&&']],
+['`jstack` 秒抓生产服务 CPU 100% 死循环或死锁线程现场', '先用 `top -Hp pid` 锁定飙高线程 ID 转成十六进制，再进 `jstack pid | grep -A 20 hexId` 精确点名到故障代码第几行！', '一栋大楼电表狂转不知哪个房间开着大功率违章电器，电工一测分路电流表十秒直冲门口查到准确插座代码行！', 'printf "%x\\n" <tid>\njstack <pid> | grep -A 25 <hex_tid>', '线上 CPU 飙到 400% 一看不知道怎么查，直接拍脑门强行粗暴重启覆盖现场下次继续崩', '排查高 CPU 与卡死停顿必背四斧头：**`top -Hp` -> 转 16 进制 -> `jstack` 找卡点行 / `Arthas` 热追踪方法耗时**', 'jstack -l ___0___ > thread_dump.txt', 'pid', ['pid', 'port', 'ip', 'cpu']],
 ['分布式定时任务与分布式锁幂等防重（Redisson Watchdog 锁防提前过期）', '在多副本微服务集群部署时，用分布式锁或状态机乐观锁防止同一分钟并发发出双倍红包与扣双倍款！', '两台服务器一齐看见早上 8 点整闹钟响了各自同时跑去发一遍优惠券给全部一百万用户，公司瞬间亏惨！', 'RLock lock = redisson.getLock("payout:" + orderId);\nif (lock.tryLock(0, TimeUnit.SECONDS)) { try { ... } finally { if (lock.isHeldByCurrentThread()) lock.unlock(); } }', '用 `redis.set(k, "1", EX 10)` 手搓裸锁：业务万一慢了一步 12 秒才跑完，第 10 秒锁早自动过期放进第 2 个人进来，最后自己完事还顺手把别人新上的锁给删了！', '分布式并发终极双防：**Redis 分布式锁防重复并发触发 + 数据库唯一索引/乐观锁状态流转 (`UPDATE ... WHERE status = 0`) 做最终兜底**！', 'UPDATE orders SET status=1 WHERE id=? AND ___0___=0', 'status', ['status', 'amount', 'random', 'true']],
 ['Spring Boot Graceful Shutdown 优雅停机确保发布零报错', '发布重启发版收到 `SIGTERM` 信号时停止接收新流量，同时稳稳等手里正在运行完的订单请求结清再退出进程！', '商超晚十点要关门打烊：先把卷帘门拉下来半截“只出不进”贴告示（摘除负载均衡健康节点），耐心等收银台最后三位顾客结完账走人后再拉总闸关灯！', 'server:\n  shutdown: graceful\nspring.lifecycle.timeout-per-shutdown-phase: 30s', '发布新版代码直接运行粗暴 `kill -9 <pid>` 当场生生截断正处理一半的几十个支付写库请求造成数据半残撕裂！', '生产部署严禁一上来就 **`kill -9`**，标准发布流程：下线摘流量（`SIGTERM`）-> 等待在途请求处理收尾优雅退出 (`shutdown: graceful`)', 'server.shutdown=___0___', 'graceful', ['graceful', 'instant', 'force', 'kill9']]
 ];
@@ -17039,10 +17045,10 @@ var isSel = uIdx === activeChIdx;
 var cls = 'chapter-tab-btn' + (isSel ? ' active' : '') + (!isUnl ? ' locked' : '') + (uDone === uTotal && uTotal > 0 ? ' done' : '');
 var startS = uIdx * 20 + 1;
 var endS = startS + uTotal - 1;
-var mark = (uDone === uTotal && uTotal > 0) ? ' ✓' : (!isUnl ? ' 🔒' : '');
+var mark = (uDone === uTotal && uTotal > 0) ? ' ✓' : '';
 return (
 '<button type="button" class="' + cls + '" data-action="select-chapter" data-subject="' + subject.id + '" data-ch-idx="' + uIdx + '" ' +
-'title="第 ' + (u.tier || (uIdx + 1)) + ' 篇（' + startS + '–' + endS + ' 阶）：' + escapeHtml(u.title) + '">' +
+'title="第 ' + (u.tier || (uIdx + 1)) + ' 篇（' + startS + '–' + endS + ' 阶）：' + escapeHtml(u.title) + (isUnl ? '' : '（未解锁，点击预览或跳级评测）') + '">' +
 '第' + (u.tier || (uIdx + 1)) + '篇' + mark +
 '</button>'
 );
