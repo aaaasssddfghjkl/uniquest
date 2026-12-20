@@ -3346,6 +3346,253 @@ kbd {
   color: var(--color-text-secondary);
 }
 
+/* Smart Spaced-Repetition Review Hub (`review`) */
+.nav-badge-amber {
+  background: #d97706;
+  color: #ffffff;
+}
+
+.review-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.review-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.review-kpi-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 15px 16px;
+  box-shadow: var(--shadow-card);
+}
+
+.review-kpi-lbl {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-text-muted);
+  margin-bottom: 4px;
+}
+
+.review-kpi-val {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 4px;
+  letter-spacing: -0.02em;
+}
+
+.review-kpi-sub {
+  font-size: 11.5px;
+  color: var(--color-text-secondary);
+}
+
+.review-mode-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.review-mode-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.review-mode-card.primary {
+  border-color: var(--color-primary-tint-border);
+  background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+}
+
+.review-mode-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.review-mode-meta {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+
+.review-mode-title {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--color-text);
+}
+
+.review-mode-desc {
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  line-height: 1.55;
+}
+
+.review-curve-card {
+  margin-bottom: 16px;
+}
+
+.review-forecast-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.review-fc-chip {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  background: #f1f5f9;
+  border: 1px solid var(--color-border);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.review-buckets-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  align-items: end;
+}
+
+.review-bucket-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.review-bucket-count {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--color-text);
+}
+
+.review-bucket-track {
+  width: 100%;
+  max-width: 68px;
+  height: 76px;
+  border-radius: 10px;
+  background: #f1f5f9;
+  border: 1px solid var(--color-border);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  padding: 2px;
+}
+
+.review-bucket-fill {
+  width: 100%;
+  border-radius: 7px;
+  transition: height 0.25s ease;
+}
+
+.review-bucket-lbl {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+.review-empty-state {
+  text-align: center;
+  padding: 36px 20px;
+  background: #f8fafc;
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-md);
+}
+
+.review-queue-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.review-queue-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 13px 15px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: #f8fafc;
+  flex-wrap: wrap;
+}
+
+.review-queue-row:hover {
+  border-color: var(--color-primary-tint-border);
+  background: #ffffff;
+}
+
+.review-queue-main {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.review-queue-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 5px;
+}
+
+.review-queue-title {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--color-text);
+}
+
+.review-queue-sub {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  margin-top: 2px;
+}
+
+.review-result-callout {
+  margin: 14px 0 6px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  color: #0c4a6e;
+  font-size: 13px;
+  line-height: 1.7;
+  text-align: left;
+}
+
+.review-next-chip {
+  margin: 12px 0 4px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: var(--color-gold-tint);
+  border: 1px solid #fde68a;
+  color: var(--color-gold-dark);
+  font-size: 12.5px;
+  font-weight: 700;
+  display: inline-block;
+}
+
 @media (max-width: 1080px) {
   .chapter-nav-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -3355,6 +3602,15 @@ kbd {
   }
   .teach-stepper {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .review-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .review-mode-grid {
+    grid-template-columns: 1fr;
+  }
+  .review-buckets-grid {
+    gap: 8px;
   }
 }
 
@@ -17546,7 +17802,9 @@ kbd {
       { id: 'badge-stage-200', icon: '🚀', title: '二百阶体系贯通', desc: '累计通关 200 个细分阶梯，形成跨章节工程思维', ruleText: '累计通关 ≥ 200 阶' },
       { id: 'badge-stage-300', icon: '🌟', title: '三百阶体系精进', desc: '累计通关 300 个细分阶梯，攻克跨章节工程核心知识网', ruleText: '累计通关 ≥ 300 阶' },
       { id: 'badge-stage-400', icon: '🔥', title: '四百阶工程跃迁', desc: '累计通关 400 个阶梯，具备独立架构与调优实战深度', ruleText: '累计通关 ≥ 400 阶' },
-      { id: 'badge-stage-450', icon: '👑', title: '四百五十阶大满贯', desc: '累计通关 450 个阶梯，走完单科从零到精通全部精细路线', ruleText: '累计通关 ≥ 450 阶' }
+      { id: 'badge-stage-450', icon: '👑', title: '四百五十阶大满贯', desc: '累计通关 450 个阶梯，走完单科从零到精通全部精细路线', ruleText: '累计通关 ≥ 450 阶' },
+      { id: 'badge-review-1', icon: '↻', title: '温故知新', desc: '完成首次艾宾浩斯智能复习，巩固已学知识点', ruleText: '完成复习 ≥ 1 次' },
+      { id: 'badge-review-5', icon: '🧠', title: '艾宾浩斯践行者', desc: '累计完成 5 次智能复习，打造稳固长期记忆', ruleText: '完成复习 ≥ 5 次' }
     ];
     stageBadges.forEach(function (sb) {
       if (!Data.ACHIEVEMENTS.some(function (a) { return a.id === sb.id; })) {
@@ -17593,6 +17851,11 @@ kbd {
       lastStudyDate: todayStr(),
       studyLog: {},
       srSchedule: {},
+      stageSrSchedule: {},
+      reviewSessions: 0,
+      reviewQuestionsDone: 0,
+      reviewSubjectFilter: 'all',
+      reviewCountChoice: 5,
       sandboxSolved: [],
       hearts: MAX_HEARTS,
       completedLessons: {},
@@ -17646,6 +17909,13 @@ kbd {
       if (!base.srSchedule || typeof base.srSchedule !== 'object') {
         base.srSchedule = {};
       }
+      if (!base.stageSrSchedule || typeof base.stageSrSchedule !== 'object') {
+        base.stageSrSchedule = {};
+      }
+      if (typeof base.reviewSessions !== 'number') base.reviewSessions = 0;
+      if (typeof base.reviewQuestionsDone !== 'number') base.reviewQuestionsDone = 0;
+      if (!base.reviewSubjectFilter) base.reviewSubjectFilter = 'all';
+      if (base.reviewCountChoice !== 5 && base.reviewCountChoice !== 10) base.reviewCountChoice = 5;
       if (!base.studyLog || typeof base.studyLog !== 'object') {
         base.studyLog = {};
       }
@@ -17753,6 +18023,130 @@ kbd {
       if (slashedList.indexOf(c.id) > -1 && !rec) return false;
       return false;
     });
+  }
+
+  function scheduleLessonReview(state, lessonId, outcome) {
+    if (!lessonId) return null;
+    if (!state.stageSrSchedule || typeof state.stageSrSchedule !== 'object') {
+      state.stageSrSchedule = {};
+    }
+    var today = todayStr();
+    var prev = state.stageSrSchedule[lessonId];
+    var stageIdx = 0;
+    if (outcome === 'pass-high') {
+      stageIdx = prev ? Math.min(SR_INTERVALS.length - 1, (typeof prev.stage === 'number' ? prev.stage : 0) + 1) : 1;
+    } else if (outcome === 'pass' || outcome === true) {
+      stageIdx = prev ? Math.min(SR_INTERVALS.length - 1, (typeof prev.stage === 'number' ? prev.stage : 0) + 1) : 0;
+    } else {
+      state.stageSrSchedule[lessonId] = {
+        stage: 0,
+        intervalDays: 0,
+        lastReviewed: today,
+        nextDue: today,
+        reviews: prev ? (prev.reviews || 0) + 1 : 1
+      };
+      return state.stageSrSchedule[lessonId];
+    }
+    var days = SR_INTERVALS[stageIdx];
+    state.stageSrSchedule[lessonId] = {
+      stage: stageIdx,
+      intervalDays: days,
+      lastReviewed: today,
+      nextDue: addDays(today, days),
+      reviews: prev ? (prev.reviews || 0) + 1 : 1
+    };
+    return state.stageSrSchedule[lessonId];
+  }
+
+  function getReviewSummary(state, data, subjectFilter) {
+    var today = todayStr();
+    var filter = subjectFilter || 'all';
+    var sched = state.stageSrSchedule || {};
+    var completed = state.completedLessons || {};
+    var dueStages = [];
+    var weakStages = [];
+    var upcomingStages = [];
+    var memoryBuckets = [0, 0, 0, 0, 0];
+    var tomorrowStr = addDays(today, 1);
+    var day3Str = addDays(today, 3);
+    var day7Str = addDays(today, 7);
+    var forecast = { tomorrow: 0, within3d: 0, within7d: 0, later: 0 };
+    var totalCompleted = 0;
+    var masteredLongTerm = 0;
+
+    ((data && data.SUBJECTS) || []).forEach(function (sub) {
+      if (filter !== 'all' && sub.id !== filter) return;
+      (sub.lessons || []).forEach(function (les) {
+        if (les.isChest || !completed[les.id]) return;
+        totalCompleted += 1;
+        var comp = completed[les.id];
+        var rec = sched[les.id];
+        var stageIdx = rec && typeof rec.stage === 'number' ? Math.max(0, Math.min(4, rec.stage)) : 0;
+        memoryBuckets[stageIdx] += 1;
+        if (stageIdx >= 3) masteredLongTerm += 1;
+        var item = {
+          subject: sub,
+          lesson: les,
+          completed: comp,
+          sr: rec || null,
+          stageIdx: stageIdx,
+          intervalDays: rec ? (rec.intervalDays || 0) : 0,
+          nextDue: rec && rec.nextDue ? rec.nextDue : today,
+          isDue: !rec || !rec.nextDue || rec.nextDue <= today,
+          isWeak: (typeof comp.bestAccuracy === 'number' && comp.bestAccuracy < 100) || (typeof comp.stars === 'number' && comp.stars < 3)
+        };
+        if (item.isWeak) weakStages.push(item);
+        if (item.isDue) {
+          dueStages.push(item);
+        } else {
+          upcomingStages.push(item);
+          if (item.nextDue <= tomorrowStr) forecast.tomorrow += 1;
+          else if (item.nextDue <= day3Str) forecast.within3d += 1;
+          else if (item.nextDue <= day7Str) forecast.within7d += 1;
+          else forecast.later += 1;
+        }
+      });
+    });
+
+    function sortPriority(a, b) {
+      var accA = typeof a.completed.bestAccuracy === 'number' ? a.completed.bestAccuracy : 100;
+      var accB = typeof b.completed.bestAccuracy === 'number' ? b.completed.bestAccuracy : 100;
+      if (accA !== accB) return accA - accB;
+      if (a.nextDue !== b.nextDue) return a.nextDue < b.nextDue ? -1 : 1;
+      return (a.lesson.stageNum || 0) - (b.lesson.stageNum || 0);
+    }
+
+    dueStages.sort(sortPriority);
+    weakStages.sort(sortPriority);
+    upcomingStages.sort(function (a, b) {
+      if (a.nextDue !== b.nextDue) return a.nextDue < b.nextDue ? -1 : 1;
+      return (a.lesson.stageNum || 0) - (b.lesson.stageNum || 0);
+    });
+
+    var dueCardsAll = getDueReviewCards(state, (data && data.FLASHCARDS) || []);
+    var dueCards = filter === 'all'
+      ? dueCardsAll
+      : dueCardsAll.filter(function (c) { return c.subjectId === filter; });
+
+    var mistakes = (state.mistakes || []).filter(function (m) {
+      return filter === 'all' || m.subjectId === filter;
+    });
+
+    return {
+      today: today,
+      filter: filter,
+      totalCompleted: totalCompleted,
+      masteredLongTerm: masteredLongTerm,
+      dueStages: dueStages,
+      weakStages: weakStages,
+      upcomingStages: upcomingStages,
+      dueCards: dueCards,
+      dueCardsAllCount: dueCardsAll.length,
+      mistakes: mistakes,
+      memoryBuckets: memoryBuckets,
+      forecast: forecast,
+      totalDueCount: dueStages.length + dueCards.length + mistakes.length
+    };
   }
 
   function exportProgressCode(state) {
@@ -17949,6 +18343,10 @@ kbd {
     if (completedCount >= 400) unlock('badge-stage-400');
     if (completedCount >= 450) unlock('badge-stage-450');
 
+    // Review milestones
+    if ((state.reviewSessions || 0) >= 1) unlock('badge-review-1');
+    if ((state.reviewSessions || 0) >= 5) unlock('badge-review-5');
+
     // Workbench capstone check
     if (Array.isArray(data.WORKBENCH_PROJECTS)) {
       var anyWbDone = data.WORKBENCH_PROJECTS.some(function (wb) {
@@ -18036,6 +18434,9 @@ kbd {
     addXp: addXp,
     scheduleCardReview: scheduleCardReview,
     getDueReviewCards: getDueReviewCards,
+    scheduleLessonReview: scheduleLessonReview,
+    getReviewSummary: getReviewSummary,
+    SR_INTERVALS: SR_INTERVALS,
     exportProgressCode: exportProgressCode,
     importProgressCode: importProgressCode,
     getSubjectProgress: getSubjectProgress,
@@ -19484,6 +19885,7 @@ kbd {
 
   var NAV_ITEMS = [
     { id: 'map', icon: '◈', label: '450 阶路线' },
+    { id: 'review', icon: '↻', label: '智能复习' },
     { id: 'flashcards', icon: '⚡', label: '速记词卡' },
     { id: 'exams', icon: '◉', label: '计算机考证' },
     { id: 'workbench', icon: '▣', label: '企业实战工单' },
@@ -19492,16 +19894,22 @@ kbd {
     { id: 'achievements', icon: '◎', label: '统计与成就' }
   ];
 
-  function renderSidebar(state) {
+  function renderSidebar(state, data) {
     var level = global.UniQuestState.getLearnerLevel(state.xp);
     var mistakeCount = state.mistakes.length;
+    var reviewSummary = data && global.UniQuestState.getReviewSummary
+      ? global.UniQuestState.getReviewSummary(state, data, 'all')
+      : null;
+    var reviewDueCount = reviewSummary ? reviewSummary.totalDueCount : 0;
 
     var navHtml = NAV_ITEMS.map(function (item) {
       var activeClass = state.activeView === item.id ? ' active' : '';
-      var badgeHtml =
-        item.id === 'mistakes' && mistakeCount > 0
-          ? '<span class="nav-badge">' + mistakeCount + '</span>'
-          : '';
+      var badgeHtml = '';
+      if (item.id === 'mistakes' && mistakeCount > 0) {
+        badgeHtml = '<span class="nav-badge">' + mistakeCount + '</span>';
+      } else if (item.id === 'review' && reviewDueCount > 0) {
+        badgeHtml = '<span class="nav-badge nav-badge-amber">' + reviewDueCount + '</span>';
+      }
       return (
         '<button type="button" class="nav-item' + activeClass + '" data-action="nav" data-view="' + item.id + '">' +
         '<span class="nav-icon">' + item.icon + '</span>' +
@@ -19533,7 +19941,7 @@ kbd {
   }
 
   function renderMobileDock(state) {
-    var dockIds = ['map', 'flashcards', 'exams', 'workbench', 'mistakes'];
+    var dockIds = ['map', 'review', 'flashcards', 'exams', 'mistakes'];
     var dockItems = dockIds.map(function (id) {
       return NAV_ITEMS.find(function (it) { return it.id === id; });
     }).filter(Boolean);
@@ -19612,22 +20020,33 @@ kbd {
     var remainXp = Math.max(0, state.dailyGoal - state.dailyXp);
 
     var dueCards = global.UniQuestState.getDueReviewCards(state, data.FLASHCARDS);
+    var revSum = global.UniQuestState.getReviewSummary
+      ? global.UniQuestState.getReviewSummary(state, data, 'all')
+      : null;
+    var revDueTotal = revSum ? revSum.totalDueCount : dueCards.length;
+    var revDueStages = revSum ? revSum.dueStages.length : 0;
     var dailyCard = dueCards[0] || data.FLASHCARDS.find(function (c) {
       return state.slashedCards.indexOf(c.id) === -1 && c.subjectId === state.activeSubject;
     }) || data.FLASHCARDS.find(function (c) {
       return state.slashedCards.indexOf(c.id) === -1;
     }) || data.FLASHCARDS[0];
 
-    var dueBannerHtml = dueCards.length > 0
-      ? '<div class="card sr-due-card">' +
-        '<div class="card-header">' +
-        '<h3 class="card-title">⏰ 艾宾浩斯到期复习</h3>' +
-        '<span class="pill-tag pill-red">今日待复盘 ' + dueCards.length + ' 张</span>' +
-        '</div>' +
-        '<p style="margin:0 0 10px;font-size:12.5px;color:var(--color-text-secondary)">根据遗忘曲线安排到期的核心词条，趁热打铁巩固长期记忆。</p>' +
-        '<button type="button" class="btn btn-tint-gold btn-sm btn-full" data-action="open-due-cards">立即清理到期词卡 (' + dueCards.length + ') →</button>' +
-        '</div>'
-      : '';
+    var dueBannerHtml =
+      '<div class="card sr-due-card">' +
+      '<div class="card-header" style="margin-bottom:6px">' +
+      '<h3 class="card-title">↻ 艾宾浩斯智能复习</h3>' +
+      '<span class="pill-tag ' + (revDueTotal > 0 ? 'pill-red' : 'pill-green') + '">' +
+      (revDueTotal > 0 ? ('待复盘 ' + revDueTotal) : '今日已清零') + '</span>' +
+      '</div>' +
+      '<p style="margin:0 0 10px;font-size:12.5px;color:var(--color-text-secondary)">' +
+      (revDueTotal > 0
+        ? ('阶梯 ' + revDueStages + ' · 词卡 ' + dueCards.length + ' · 错题 ' + state.mistakes.length + '，按遗忘曲线精准巩固。')
+        : '通关关卡会自动按 1→3→7→15→30 天排期进入复习队列，也可随时发起热身抽测。') +
+      '</p>' +
+      '<button type="button" class="btn ' + (revDueTotal > 0 ? 'btn-tint-gold' : 'btn-ghost') + ' btn-sm btn-full" data-action="nav" data-view="review">' +
+      (revDueTotal > 0 ? ('打开智能复习中心 (' + revDueTotal + ') →') : '打开智能复习 / 热身抽测 →') +
+      '</button>' +
+      '</div>';
 
     var readinessRows = data.SUBJECTS.map(function (sub) {
       var stats = global.UniQuestState.getSubjectStageStats ? global.UniQuestState.getSubjectStageStats(state, sub) : null;
@@ -20092,6 +20511,10 @@ kbd {
       var title = '恭喜通关本节！';
       var emoji = stars === 3 ? '🏆' : '🎉';
       if (quizState.mode === 'mistakes') title = '错题强化完成！';
+      else if (quizState.mode === 'review') {
+        title = quizState.reviewKind === 'warmup' ? '零基础热身抽测完成！' : '艾宾浩斯复习巩固完成！';
+        emoji = acc >= 80 ? '🧠' : '↻';
+      }
       else if (quizState.mode === 'hearts') title = '红心恢复挑战通关！';
       else if (quizState.mode === 'exam-mock' || quizState.mode === 'exam-practice') {
         title = quizState.mode === 'exam-mock' ? '📝 考证全真模考交卷！' : '🌱 考证专项训练完成！';
@@ -20157,6 +20580,18 @@ kbd {
           '</div>';
       }
 
+      var srNoteHtml = '';
+      if (quizState.mode === 'review') {
+        srNoteHtml =
+          '<div class="review-result-callout">' +
+          '<div><strong>🧠 间隔已延长：</strong>' + (quizState.reviewPromotedCount || 0) + ' 题晋升至下一复习周期（1→3→7→15→30 天）</div>' +
+          '<div><strong>↻ 待重点回炉：</strong>' + (quizState.reviewResetCount || 0) + ' 题已重置到今日队列并收录错题本</div>' +
+          '</div>';
+      } else if (quizState.mode === 'lesson' && quizState.nextReviewDate) {
+        srNoteHtml =
+          '<div class="review-next-chip">↻ 已自动纳入艾宾浩斯复习计划 · 下次建议温故：<strong>' + escapeHtml(quizState.nextReviewDate) + '</strong></div>';
+      }
+
       return (
         '<div class="quiz-shell">' +
         '<div class="quiz-stage">' +
@@ -20165,15 +20600,21 @@ kbd {
         '<h1 style="margin:0 0 8px;font-size:26px;font-weight:800">' + title + '</h1>' +
         '<p style="margin:0;color:var(--color-text-secondary)">' + escapeHtml(quizState.lessonTitle) + '</p>' +
         examCalloutHtml +
+        srNoteHtml +
         '<div class="celebration-stats">' +
         '<div class="c-stat-box"><div class="c-stat-val">+' + quizState.earnedXp + '</div><div class="c-stat-lbl">获得 XP</div></div>' +
         '<div class="c-stat-box"><div class="c-stat-val">' + acc + '%</div><div class="c-stat-lbl">正确率</div></div>' +
         '<div class="c-stat-box"><div class="c-stat-val">' + '★'.repeat(stars) + '☆'.repeat(3 - stars) + '</div><div class="c-stat-lbl">关卡星级</div></div>' +
         '</div>' +
         diagnosticHtml +
-        '<button type="button" class="btn btn-primary btn-lg btn-full" data-action="exit-quiz">' +
-        (quizState.examResult ? '返回考证冲刺馆 →' : '返回闯关地图 →') +
-        '</button>' +
+        (quizState.mode === 'review'
+          ? '<div style="display:flex;gap:10px;flex-wrap:wrap">' +
+            '<button type="button" class="btn btn-ghost btn-lg" style="flex:1;min-width:160px" data-action="replay-review-session" data-kind="' + escapeHtml(quizState.reviewKind || 'smart') + '">↻ 再刷一轮复习</button>' +
+            '<button type="button" class="btn btn-primary btn-lg" style="flex:1.4;min-width:180px" data-action="exit-quiz">返回智能复习中心 →</button>' +
+            '</div>'
+          : '<button type="button" class="btn btn-primary btn-lg btn-full" data-action="exit-quiz">' +
+            (quizState.examResult ? '返回考证冲刺馆 →' : '返回闯关地图 →') +
+            '</button>') +
         '</div>' +
         '</div>' +
         '</div>'
@@ -21392,6 +21833,249 @@ kbd {
     return q.options ? q.options[q.answer] : '';
   }
 
+  /* ------------------------------------------------------------------------
+     Smart Spaced-Repetition Review Hub (`review`)
+     ------------------------------------------------------------------------ */
+  function renderReviewView(state, data, uiState) {
+    var filter = state.reviewSubjectFilter || 'all';
+    var countChoice = state.reviewCountChoice === 10 ? 10 : 5;
+    var listTab = (uiState && uiState.reviewListTab) || 'due';
+    var summary = global.UniQuestState.getReviewSummary(state, data, filter);
+    var intervals = global.UniQuestState.SR_INTERVALS || [1, 3, 7, 15, 30];
+
+    var filterPills = [{ id: 'all', label: '全部 (9)' }].concat(
+      (data.SUBJECTS || []).map(function (s) {
+        return { id: s.id, label: s.icon + ' ' + (s.shortName || s.name) };
+      })
+    );
+
+    var filterHtml =
+      '<div class="review-toolbar">' +
+      '<div class="filter-pills">' +
+      filterPills.map(function (p) {
+        return (
+          '<button type="button" class="filter-pill' + (filter === p.id ? ' active' : '') + '" ' +
+          'data-action="review-subject-filter" data-subject="' + escapeHtml(p.id) + '">' + escapeHtml(p.label) + '</button>'
+        );
+      }).join('') +
+      '</div>' +
+      '<div class="seg-tabs" title="每轮复习抽题数量">' +
+      '<button type="button" class="seg-tab' + (countChoice === 5 ? ' active' : '') + '" data-action="review-count" data-count="5">5 题速刷</button>' +
+      '<button type="button" class="seg-tab' + (countChoice === 10 ? ' active' : '') + '" data-action="review-count" data-count="10">10 题巩固</button>' +
+      '</div>' +
+      '</div>';
+
+    var kpiHtml =
+      '<div class="review-kpi-grid">' +
+      '<div class="review-kpi-card">' +
+      '<div class="review-kpi-lbl">待复习阶梯</div>' +
+      '<div class="review-kpi-val" style="color:' + (summary.dueStages.length > 0 ? 'var(--color-primary)' : 'var(--color-success)') + '">' + summary.dueStages.length + '</div>' +
+      '<div class="review-kpi-sub">已通关 ' + summary.totalCompleted + ' 阶 · 薄弱 ' + summary.weakStages.length + '</div>' +
+      '</div>' +
+      '<div class="review-kpi-card">' +
+      '<div class="review-kpi-lbl">到期速记词卡</div>' +
+      '<div class="review-kpi-val" style="color:' + (summary.dueCards.length > 0 ? 'var(--color-gold-dark)' : 'var(--color-success)') + '">' + summary.dueCards.length + '</div>' +
+      '<div class="review-kpi-sub">全站词卡总库 ' + (data.FLASHCARDS || []).length + ' 张</div>' +
+      '</div>' +
+      '<div class="review-kpi-card">' +
+      '<div class="review-kpi-lbl">待消灭错题</div>' +
+      '<div class="review-kpi-val" style="color:' + (summary.mistakes.length > 0 ? 'var(--color-danger)' : 'var(--color-success)') + '">' + summary.mistakes.length + '</div>' +
+      '<div class="review-kpi-sub">答对即自动移出错题本</div>' +
+      '</div>' +
+      '<div class="review-kpi-card">' +
+      '<div class="review-kpi-lbl">长效记忆 (15–30天)</div>' +
+      '<div class="review-kpi-val" style="color:var(--color-success)">' + summary.masteredLongTerm + '</div>' +
+      '<div class="review-kpi-sub">累计完成复习 ' + (state.reviewSessions || 0) + ' 次</div>' +
+      '</div>' +
+      '</div>';
+
+    var hasLearned = summary.totalCompleted > 0;
+    var smartBtnText = hasLearned
+      ? ('开始综合混练 (' + countChoice + ' 题)')
+      : ('开始第 1 篇热身抽测 (' + countChoice + ' 题)');
+    var smartKind = hasLearned ? 'smart' : 'warmup';
+    var smartDesc = hasLearned
+      ? '按优先级混合错题、到期阶梯与薄弱概念，不扣红心；答对自动拉长复习间隔。'
+      : '尚未通关关卡，可先从第 1 篇零基础微题中随机抽 ' + countChoice + ' 题热身，不扣红心不影响进度。';
+
+    var modeCardsHtml =
+      '<div class="review-mode-grid">' +
+      '<div class="review-mode-card primary">' +
+      '<div>' +
+      '<div class="review-mode-head">' +
+      '<span class="pill-tag pill-blue">' + (hasLearned ? '⚡ 推荐' : '🌱 热身') + '</span>' +
+      '<span class="review-mode-meta">无红心惩罚 · +XP</span>' +
+      '</div>' +
+      '<h3 class="review-mode-title">' + (hasLearned ? '综合智能混练' : '零基础热身抽测') + '</h3>' +
+      '<p class="review-mode-desc">' + escapeHtml(smartDesc) + '</p>' +
+      '</div>' +
+      '<button type="button" class="btn btn-primary btn-full" data-action="start-review-session" data-kind="' + smartKind + '">' + smartBtnText + ' →</button>' +
+      '</div>' +
+
+      '<div class="review-mode-card">' +
+      '<div>' +
+      '<div class="review-mode-head">' +
+      '<span class="pill-tag pill-gold">📉 定点提分</span>' +
+      '<span class="review-mode-meta">' + summary.weakStages.length + ' 阶可练</span>' +
+      '</div>' +
+      '<h3 class="review-mode-title">薄弱关卡专练</h3>' +
+      '<p class="review-mode-desc">专攻历史正确率低于 100% 或未拿满 3 星的已通关阶梯，快速补齐短板。</p>' +
+      '</div>' +
+      '<button type="button" class="btn btn-tint-gold btn-full" data-action="start-review-session" data-kind="weak"' + (summary.weakStages.length === 0 ? ' disabled' : '') + '>' +
+      (summary.weakStages.length > 0 ? ('专练薄弱阶梯 (' + Math.min(countChoice, summary.weakStages.length) + ' 题)') : '暂无薄弱阶梯') +
+      '</button>' +
+      '</div>' +
+
+      '<div class="review-mode-card">' +
+      '<div>' +
+      '<div class="review-mode-head">' +
+      '<span class="pill-tag pill-red">📕 错题清零</span>' +
+      '<span class="review-mode-meta">' + summary.mistakes.length + ' 题待消灭</span>' +
+      '</div>' +
+      '<h3 class="review-mode-title">错题本专项重刷</h3>' +
+      '<p class="review-mode-desc">集中重做闯关、复习与模考中做错的题目，答对一次即从错题本永久清除。</p>' +
+      '</div>' +
+      '<button type="button" class="btn btn-tint-danger btn-full" data-action="start-review-mistakes"' + (summary.mistakes.length === 0 ? ' disabled' : '') + '>' +
+      (summary.mistakes.length > 0 ? ('重刷错题 (' + summary.mistakes.length + ' 题)') : '错题本已清空') +
+      '</button>' +
+      '</div>' +
+
+      '<div class="review-mode-card">' +
+      '<div>' +
+      '<div class="review-mode-head">' +
+      '<span class="pill-tag pill-green">🗂️ 词卡记忆</span>' +
+      '<span class="review-mode-meta">' + summary.dueCards.length + ' 张到期</span>' +
+      '</div>' +
+      '<h3 class="review-mode-title">到期词卡速斩</h3>' +
+      '<p class="review-mode-desc">打开百词斩式正反对比词卡队列，优先清理艾宾浩斯到期及标记为「需强化」的词条。</p>' +
+      '</div>' +
+      '<button type="button" class="btn btn-deep-blue btn-full" data-action="open-due-cards" data-subject="' + escapeHtml(filter) + '">' +
+      (summary.dueCards.length > 0 ? ('清理到期词卡 (' + summary.dueCards.length + ' 张) →') : '进入词卡复习队列 →') +
+      '</button>' +
+      '</div>' +
+      '</div>';
+
+    var maxBucket = 1;
+    summary.memoryBuckets.forEach(function (v) { if (v > maxBucket) maxBucket = v; });
+    var curveLabels = ['1 天 · 刚学', '3 天 · 初固', '7 天 · 熟记', '15 天 · 牢记', '30 天 · 长效'];
+    var curveColors = ['#f59e0b', '#3b82f6', '#0284c7', '#10b981', '#059669'];
+    var memoryBarHtml =
+      '<div class="card review-curve-card">' +
+      '<div class="card-header" style="margin-bottom:12px">' +
+      '<div>' +
+      '<h3 class="card-title">🧠 艾宾浩斯记忆阶梯分布</h3>' +
+      '<div style="font-size:12px;color:var(--color-text-muted);margin-top:2px">每次复习答对自动升一级，答错则重置回「1 天」重新巩固</div>' +
+      '</div>' +
+      '<div class="review-forecast-row">' +
+      '<span class="review-fc-chip">明日 <strong>' + summary.forecast.tomorrow + '</strong></span>' +
+      '<span class="review-fc-chip">3天内 <strong>' + summary.forecast.within3d + '</strong></span>' +
+      '<span class="review-fc-chip">7天内 <strong>' + summary.forecast.within7d + '</strong></span>' +
+      '<span class="review-fc-chip">更远 <strong>' + summary.forecast.later + '</strong></span>' +
+      '</div>' +
+      '</div>' +
+      '<div class="review-buckets-grid">' +
+      intervals.map(function (_, bi) {
+        var cnt = summary.memoryBuckets[bi] || 0;
+        var hPct = summary.totalCompleted > 0 ? Math.max(cnt > 0 ? 12 : 4, Math.round((cnt / maxBucket) * 100)) : 4;
+        return (
+          '<div class="review-bucket-col">' +
+          '<div class="review-bucket-count">' + cnt + '</div>' +
+          '<div class="review-bucket-track"><div class="review-bucket-fill" style="height:' + hPct + '%;background:' + curveColors[bi] + '"></div></div>' +
+          '<div class="review-bucket-lbl">' + curveLabels[bi] + '</div>' +
+          '</div>'
+        );
+      }).join('') +
+      '</div>' +
+      '</div>';
+
+    var activeList = listTab === 'weak'
+      ? summary.weakStages
+      : listTab === 'upcoming'
+      ? summary.upcomingStages
+      : summary.dueStages;
+
+    var listHtml = '';
+    if (summary.totalCompleted === 0) {
+      listHtml =
+        '<div class="review-empty-state">' +
+        '<div style="font-size:36px;margin-bottom:8px">↻</div>' +
+        '<h3 style="margin:0 0 6px;font-size:17px">艾宾浩斯复习队列准备就绪</h3>' +
+        '<p style="margin:0 auto 16px;max-width:520px;color:var(--color-text-secondary);font-size:13.5px;line-height:1.6">每当你通关任意一阶课程，系统会自动按 <strong>1 → 3 → 7 → 15 → 30 天</strong> 间隔安排复习。现在可以先做一轮第 1 篇热身抽测，或去路线图开始闯关。</p>' +
+        '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">' +
+        '<button type="button" class="btn btn-primary" data-action="start-review-session" data-kind="warmup">🌱 先做 ' + countChoice + ' 题热身抽测</button>' +
+        '<button type="button" class="btn btn-ghost" data-action="nav" data-view="map">去 450 阶路线闯关 →</button>' +
+        '</div>' +
+        '</div>';
+    } else if (activeList.length === 0) {
+      listHtml =
+        '<div class="review-empty-state">' +
+        '<div style="font-size:34px;margin-bottom:6px">✅</div>' +
+        '<h3 style="margin:0 0 6px;font-size:16px">' +
+        (listTab === 'due' ? '今日待复习阶梯已全部清空！' : listTab === 'weak' ? '当前筛选下没有薄弱阶梯！' : '暂无未来排期中的阶梯') +
+        '</h3>' +
+        '<p style="margin:0;color:var(--color-text-muted);font-size:13px">可以切换上方学科或页签，也可以直接继续挑战新章节。</p>' +
+        '</div>';
+    } else {
+      listHtml = '<div class="review-queue-list">' +
+        activeList.slice(0, 15).map(function (it) {
+          var acc = typeof it.completed.bestAccuracy === 'number' ? it.completed.bestAccuracy : 100;
+          var stars = typeof it.completed.stars === 'number' ? it.completed.stars : 3;
+          var intervalLabel = it.intervalDays > 0 ? (it.intervalDays + ' 天周期') : '待首次复习';
+          return (
+            '<div class="review-queue-row">' +
+            '<div class="review-queue-main">' +
+            '<div class="review-queue-badges">' +
+            '<span class="pill-tag pill-blue">' + it.subject.icon + ' ' + escapeHtml(it.subject.shortName || it.subject.name) + '</span>' +
+            '<span class="pill-tag" style="background:#f1f5f9;color:#334155">' + escapeHtml(it.lesson.code) + '</span>' +
+            '<span class="pill-tag ' + (acc < 90 ? 'pill-red' : 'pill-green') + '">最高 ' + acc + '% · ' + '★'.repeat(stars) + '</span>' +
+            '<span class="pill-tag pill-gold">' + (it.isDue ? ('⏰ ' + intervalLabel) : ('📅 ' + escapeHtml(it.nextDue))) + '</span>' +
+            '</div>' +
+            '<div class="review-queue-title">' + escapeHtml(it.lesson.topicTitle || it.lesson.title) + '</div>' +
+            '<div class="review-queue-sub">' + escapeHtml(it.lesson.stageKindLabel || it.lesson.desc || '') + '</div>' +
+            '</div>' +
+            '<button type="button" class="btn btn-ghost btn-sm" data-action="review-single-stage" data-subject="' + escapeHtml(it.subject.id) + '" data-lesson="' + escapeHtml(it.lesson.id) + '">↻ 重练本阶</button>' +
+            '</div>'
+          );
+        }).join('') +
+        (activeList.length > 15
+          ? '<div style="text-align:center;font-size:12.5px;color:var(--color-text-muted);padding-top:6px">仅展示优先级最高的 15 项（共 ' + activeList.length + ' 项）</div>'
+          : '') +
+        '</div>';
+    }
+
+    var queueCardHtml =
+      '<div class="card">' +
+      '<div class="card-header" style="margin-bottom:14px;flex-wrap:wrap;gap:10px">' +
+      '<h3 class="card-title">📋 复习排期清单</h3>' +
+      '<div class="seg-tabs">' +
+      '<button type="button" class="seg-tab' + (listTab === 'due' ? ' active' : '') + '" data-action="review-list-tab" data-tab="due">今日待复习 (' + summary.dueStages.length + ')</button>' +
+      '<button type="button" class="seg-tab' + (listTab === 'weak' ? ' active' : '') + '" data-action="review-list-tab" data-tab="weak">薄弱阶梯 (' + summary.weakStages.length + ')</button>' +
+      '<button type="button" class="seg-tab' + (listTab === 'upcoming' ? ' active' : '') + '" data-action="review-list-tab" data-tab="upcoming">未来排期 (' + summary.upcomingStages.length + ')</button>' +
+      '</div>' +
+      '</div>' +
+      listHtml +
+      '</div>';
+
+    return (
+      '<div class="workspace-body single-col">' +
+      '<div>' +
+      '<div class="page-header-card">' +
+      '<div>' +
+      '<h1 style="margin:0 0 4px;font-size:22px;font-weight:800">↻ 智能复习中心</h1>' +
+      '<p style="margin:0;color:var(--color-text-secondary);font-size:13.5px">统一调度艾宾浩斯遗忘曲线阶梯、到期速记词卡与错题本，无红心惩罚放心反复巩固。</p>' +
+      '</div>' +
+      '<span class="pill-tag pill-blue">1 → 3 → 7 → 15 → 30 天记忆周期</span>' +
+      '</div>' +
+      filterHtml +
+      kpiHtml +
+      modeCardsHtml +
+      memoryBarHtml +
+      queueCardHtml +
+      '</div>' +
+      '</div>'
+    );
+  }
+
   function renderMistakesView(state, data) {
     var itemsHtml = '';
     if (state.mistakes.length === 0) {
@@ -21811,6 +22495,7 @@ kbd {
     renderWorkbenchView: renderWorkbenchView,
     renderPythonLabView: renderPythonLabView,
     renderMistakesView: renderMistakesView,
+    renderReviewView: renderReviewView,
     renderAchievementsView: renderAchievementsView,
     renderGuidebookModal: renderGuidebookModal,
     renderHeartsModal: renderHeartsModal,
@@ -21849,7 +22534,8 @@ kbd {
     sandboxDrafts: {},
     sandboxResults: {},
     sandboxHints: {},
-    drillAnswers: {}
+    drillAnswers: {},
+    reviewListTab: 'due'
   };
   var toastTimer = null;
 
@@ -22023,7 +22709,12 @@ kbd {
       officeSteps: [],
       pressedKeys: [],
       examItems: null,
-      examBreakdown: null
+      examBreakdown: null,
+      reviewKind: opts.reviewKind || null,
+      reviewLessonByQid: opts.reviewLessonByQid || {},
+      reviewPromotedCount: 0,
+      reviewResetCount: 0,
+      nextReviewDate: null
     };
     if (quizState.mode === 'exam-mock') {
       quizState.examItems = quizState.questions.map(function (qq) {
@@ -22486,12 +23177,27 @@ kbd {
       quizState.earnedXp += gain;
       if (quizState.mode === 'mistakes') {
         resolveMistake(q.id);
+      } else if (quizState.mode === 'review') {
+        resolveMistake(q.id);
+        var revLidOk = quizState.reviewLessonByQid && quizState.reviewLessonByQid[q.id];
+        if (revLidOk && StateApi.scheduleLessonReview) {
+          StateApi.scheduleLessonReview(appState, revLidOk, true);
+        }
+        quizState.reviewPromotedCount = (quizState.reviewPromotedCount || 0) + 1;
+        appState.reviewQuestionsDone = (appState.reviewQuestionsDone || 0) + 1;
       }
       StateApi.playSound(appState, isQuickSlash ? 'slash' : 'correct');
     } else {
       quizState.combo = 0;
       quizState.lastGain = 0;
       recordMistake(q);
+      if (quizState.mode === 'review') {
+        var revLidBad = quizState.reviewLessonByQid && quizState.reviewLessonByQid[q.id];
+        if (revLidBad && StateApi.scheduleLessonReview) {
+          StateApi.scheduleLessonReview(appState, revLidBad, false);
+        }
+        quizState.reviewResetCount = (quizState.reviewResetCount || 0) + 1;
+      }
       if (quizState.mode === 'lesson' && (appState.difficultyMode || 'beginner') !== 'beginner') {
         appState.hearts = Math.max(0, appState.hearts - 1);
       }
@@ -22549,6 +23255,14 @@ kbd {
           bestAccuracy: prev ? Math.max(prev.bestAccuracy, acc) : acc,
           attempts: prev ? prev.attempts + 1 : 1
         };
+        if (StateApi.scheduleLessonReview) {
+          var srNext = StateApi.scheduleLessonReview(appState, quizState.lessonId, acc >= 90 ? 'pass-high' : 'pass');
+          quizState.nextReviewDate = srNext ? srNext.nextDue : null;
+        }
+      } else if (quizState.mode === 'review') {
+        var revBonus = total >= 8 ? 30 : 20;
+        quizState.earnedXp += revBonus;
+        appState.reviewSessions = (appState.reviewSessions || 0) + 1;
       } else if (quizState.mode === 'hearts') {
         appState.hearts = StateApi.MAX_HEARTS;
       } else if (quizState.mode === 'placement') {
@@ -22627,22 +23341,136 @@ kbd {
     render();
   }
 
-  function startMistakeQuiz() {
+  function startReviewSession(kind) {
+    var filter = appState.reviewSubjectFilter || 'all';
+    var targetCount = appState.reviewCountChoice === 10 ? 10 : 5;
+    var summary = StateApi.getReviewSummary(appState, Data, filter);
+    var actualKind = kind || 'smart';
+    if (actualKind === 'smart' && summary.totalCompleted === 0 && summary.mistakes.length === 0) {
+      actualKind = 'warmup';
+    }
+
+    var picked = [];
+    var seen = {};
+    var lessonByQid = {};
+
+    function addQuestion(q, lessonId) {
+      if (!q || !q.id || seen[q.id] || picked.length >= targetCount) return;
+      seen[q.id] = true;
+      picked.push(q);
+      if (lessonId) lessonByQid[q.id] = lessonId;
+    }
+
+    if (actualKind === 'warmup') {
+      var warmupPool = [];
+      (Data.SUBJECTS || []).forEach(function (sub) {
+        if (filter !== 'all' && sub.id !== filter) return;
+        var ch1 = sub.units && sub.units[0];
+        if (!ch1 || !Array.isArray(ch1.lessons)) return;
+        ch1.lessons.forEach(function (les) {
+          if (!les.isChest && Array.isArray(les.questions) && les.questions.length > 0) {
+            warmupPool.push(les.questions[0]);
+          }
+        });
+      });
+      shuffleArray(warmupPool).forEach(function (q) { addQuestion(q, null); });
+    } else if (actualKind === 'weak') {
+      summary.weakStages.forEach(function (it) {
+        if (it.lesson.questions && it.lesson.questions.length > 0) {
+          addQuestion(it.lesson.questions[0], it.lesson.id);
+        }
+      });
+    } else {
+      // Priority 1: mistakes
+      summary.mistakes.forEach(function (m) {
+        var ctx = findQuestionContext(m.questionId);
+        if (ctx) addQuestion(ctx.question, ctx.lessonId);
+      });
+      // Priority 2: due completed stages
+      summary.dueStages.forEach(function (it) {
+        if (it.lesson.questions && it.lesson.questions.length > 0) {
+          addQuestion(it.lesson.questions[0], it.lesson.id);
+        }
+      });
+      // Priority 3: weak completed stages
+      summary.weakStages.forEach(function (it) {
+        if (it.lesson.questions && it.lesson.questions.length > 0) {
+          addQuestion(it.lesson.questions[0], it.lesson.id);
+        }
+      });
+      // Priority 4: fill remaining from other completed stages
+      if (picked.length < targetCount) {
+        shuffleArray(summary.upcomingStages).forEach(function (it) {
+          if (it.lesson.questions && it.lesson.questions.length > 0) {
+            addQuestion(it.lesson.questions[0], it.lesson.id);
+          }
+        });
+      }
+    }
+
+    if (picked.length === 0) {
+      showToast('当前筛选下暂无可复习题目，可切换学科或开始第 1 篇热身抽测');
+      return;
+    }
+
+    var filterSub = filter === 'all' ? null : Data.SUBJECTS.find(function (s) { return s.id === filter; });
+    var scopeLabel = filterSub ? filterSub.name : '全科混合';
+    var kindLabel = actualKind === 'warmup' ? '零基础热身抽测' : actualKind === 'weak' ? '薄弱关卡专练' : '艾宾浩斯智能复习';
+
+    startQuizSession({
+      mode: 'review',
+      reviewKind: actualKind,
+      reviewLessonByQid: lessonByQid,
+      subjectId: filterSub ? filterSub.id : appState.activeSubject,
+      lessonTitle: scopeLabel + ' · ' + kindLabel + '（' + picked.length + ' 题）',
+      baseXp: targetCount >= 10 ? 35 : 25,
+      questions: picked
+    });
+  }
+
+  function startReviewMistakes(subjectFilter) {
+    var filter = subjectFilter || 'all';
     var qs = [];
     for (var i = 0; i < appState.mistakes.length; i++) {
-      var ctx = findQuestionContext(appState.mistakes[i].questionId);
+      var m = appState.mistakes[i];
+      if (filter !== 'all' && m.subjectId !== filter) continue;
+      var ctx = findQuestionContext(m.questionId);
       if (ctx) qs.push(ctx.question);
     }
     if (qs.length === 0) {
-      showToast('暂无可强化的错题');
+      showToast('当前筛选下没有待强化的错题');
       return;
     }
     startQuizSession({
       mode: 'mistakes',
-      lessonTitle: '高频错题强化营（共 ' + qs.length + ' 题）',
+      lessonTitle: (filter === 'all' ? '全部学科' : filter.toUpperCase()) + ' · 错题清零挑战（共 ' + qs.length + ' 题）',
       baseXp: 30,
       questions: qs
     });
+  }
+
+  function startReviewSingleStage(subjectId, lessonId) {
+    var sub = Data.SUBJECTS.find(function (s) { return s.id === subjectId; });
+    var les = sub && sub.lessons ? sub.lessons.find(function (l) { return l.id === lessonId; }) : null;
+    if (!les || !Array.isArray(les.questions) || les.questions.length === 0) {
+      showToast('未找到该阶梯题目');
+      return;
+    }
+    var map = {};
+    les.questions.forEach(function (q) { map[q.id] = les.id; });
+    startQuizSession({
+      mode: 'review',
+      reviewKind: 'single',
+      reviewLessonByQid: map,
+      subjectId: sub.id,
+      lessonTitle: sub.name + ' · ' + les.code + ' 温故重练',
+      baseXp: 20,
+      questions: les.questions
+    });
+  }
+
+  function startMistakeQuiz() {
+    startReviewMistakes('all');
   }
 
   function startHeartPractice() {
@@ -22690,6 +23518,8 @@ kbd {
     var bodyHtml = '';
     if (appState.activeView === 'map') {
       bodyHtml = UI.renderLearningMap(appState, Data);
+    } else if (appState.activeView === 'review') {
+      bodyHtml = UI.renderReviewView(appState, Data, uiState);
     } else if (appState.activeView === 'flashcards') {
       bodyHtml = UI.renderFlashcardsView(appState, Data, uiState);
     } else if (appState.activeView === 'exams') {
@@ -22721,7 +23551,7 @@ kbd {
 
     root.innerHTML =
       '<div class="app-shell">' +
-      UI.renderSidebar(appState) +
+      UI.renderSidebar(appState, Data) +
       '<div class="main-area">' +
       UI.renderTopbar(appState, Data) +
       bodyHtml +
@@ -22884,8 +23714,9 @@ kbd {
         break;
 
       case 'open-due-cards':
+        var dueSub = actionEl.getAttribute('data-subject') || 'all';
         appState.activeView = 'flashcards';
-        appState.flashcardFilter = 'all';
+        appState.flashcardFilter = dueSub;
         appState.flashcardLevel = 'all';
         appState.flashcardTab = 'due';
         uiState.cardIndex = 0;
@@ -22893,6 +23724,42 @@ kbd {
         uiState.focusCardId = null;
         StateApi.saveState(appState);
         render();
+        break;
+
+      case 'review-subject-filter':
+        appState.reviewSubjectFilter = actionEl.getAttribute('data-subject') || 'all';
+        StateApi.saveState(appState);
+        StateApi.playSound(appState, 'click');
+        render();
+        break;
+
+      case 'review-count':
+        appState.reviewCountChoice = parseInt(actionEl.getAttribute('data-count'), 10) === 10 ? 10 : 5;
+        StateApi.saveState(appState);
+        StateApi.playSound(appState, 'click');
+        render();
+        break;
+
+      case 'review-list-tab':
+        uiState.reviewListTab = actionEl.getAttribute('data-tab') || 'due';
+        StateApi.playSound(appState, 'click');
+        render();
+        break;
+
+      case 'start-review-session':
+        startReviewSession(actionEl.getAttribute('data-kind') || 'smart');
+        break;
+
+      case 'replay-review-session':
+        startReviewSession(actionEl.getAttribute('data-kind') || 'smart');
+        break;
+
+      case 'start-review-mistakes':
+        startReviewMistakes(appState.reviewSubjectFilter || 'all');
+        break;
+
+      case 'review-single-stage':
+        startReviewSingleStage(actionEl.getAttribute('data-subject'), actionEl.getAttribute('data-lesson'));
         break;
 
       case 'speak-text':
